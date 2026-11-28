@@ -1087,8 +1087,8 @@ bdi.saw.saw-long{white-space:normal;display:inline;line-height:1.9;font-size:1.1
 .q13-l.q13-c{justify-content:center;gap:.32em}
 .q13-l .qa{border-radius:5px;padding:0 .02em}
 .q13-l .q13-end{display:inline-flex;align-items:center}
-.q13-l.q13-head{height:calc(var(--lh) - 6px);margin:3px 0;font-size:.8em;border-radius:999px;padding:0 8px;gap:8px}
-.q13-head .qm-ht{font-size:1.1em;line-height:1}.q13-head .qm-hn{width:1.7em;height:1.7em;font-size:.55em;line-height:1}
+.q13-l.q13-head{height:calc(var(--lh)*.6);margin:calc(var(--lh)*.2) 9%;font-size:.62em;border-radius:999px;padding:0 6px;gap:6px;box-sizing:border-box}
+.q13-head .qm-ht{font-size:1.1em;line-height:1}.q13-head .qm-hn{min-width:1.9em;width:auto;height:1.9em;padding:0 .2em;font-size:.62em;line-height:1;border-width:1px;box-sizing:border-box}
 .q13-in-l{animation:q13l .22s ease}.q13-in-r{animation:q13r .22s ease}
 @keyframes q13l{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}@keyframes q13r{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.q13-in-l,.q13-in-r{animation:none}}
@@ -7388,5 +7388,5 @@ function bindQ13(app){
 window.addEventListener("resize", () => { if (view.name === "quran" && !QR().tr && (QR().lines || 13) === 13 && P13) { clearTimeout(_qmResize); _qmResize = setTimeout(() => render(), 250); } });
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=0fa2eff915");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=6aef4d6b47");</script></body>
 </html>
