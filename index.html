@@ -1060,6 +1060,26 @@ bdi.saw.saw-long{white-space:normal;display:inline;line-height:1.9;font-size:1.1
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .q-page{background:#191B17;color:#ECE6D6;box-shadow:0 0 0 4px #191B17,0 0 0 6px #8C7420,0 0 0 10px #1E5B3A}:root:not([data-theme=light]) .q-sub{color:#a99f88}:root:not([data-theme=light]) .q-end{border-color:#8FCB9F;color:#8FCB9F}:root:not([data-theme=light]) .q-row{border-color:rgba(255,255,255,.08)}:root:not([data-theme=light]) .q-en b{color:#8FCB9F}:root:not([data-theme=light]) .tj-ghunna{color:#FFA94D}:root:not([data-theme=light]) .tj-ikhfa{color:#5FC3F0}:root:not([data-theme=light]) .tj-idgham{color:#6BD37F}:root:not([data-theme=light]) .tj-iqlab{color:#B595F5}:root:not([data-theme=light]) .tj-ikhfa-m{color:#F27CB5}:root:not([data-theme=light]) .tj-idgham-m{color:#4FD1C5}:root:not([data-theme=light]) .tj-qalqala{color:#FF7A7A}}
 .bw-goal{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.bw-goal input[type=range]{width:100%;margin-top:10px;accent-color:var(--brand)}.bw-deck{margin-top:14px}
 .q-alt{font-size:.42em;vertical-align:.35em;color:#1E5B3A;margin:0 .05em}
+.rf-naskh .ar-read{font-family:"Scheherazade New","Noto Naskh Arabic",Amiri,serif;line-height:2.15}
+
+.qm-wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--soft);overflow:hidden;overscroll-behavior:none}
+.qm-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 0}
+.qm-frame{background:#fff;border:1.5px solid #1E5B3A;outline:3px double #C9A227;outline-offset:2px;border-radius:4px;padding:5px;box-shadow:0 4px 18px rgba(0,0,0,.10)}
+.qm-vp{overflow:hidden;position:relative;touch-action:pan-y}
+.qm-flow{font-family:"IndoPak","Amiri",serif;color:#111;column-fill:auto;text-align:justify;text-align-last:justify;word-spacing:.04em;transition:transform .28s ease;will-change:transform}
+@media (prefers-reduced-motion:reduce){.qm-flow{transition:none}}
+.qm-flow .qa{border-radius:4px}.qm-flow .q-end{height:1.35em;min-width:1.35em;font-size:.5em;vertical-align:.3em}
+.qm-head{height:calc(var(--lh) * 2);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;break-inside:avoid;box-sizing:border-box;
+  background:linear-gradient(90deg,#1E5B3A,#2F7A4F 50%,#1E5B3A);color:#F6E7B4;border:2px solid #C9A227;border-radius:999px;margin:0;text-align-last:auto;line-height:1.4}
+.qm-ht{font-size:1.05em}.qm-hn{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;border:1.5px solid #C9A227;font-family:"Amiri",serif;font-size:.6em}
+.qm-basm{height:var(--lh);text-align:center;text-align-last:center;break-inside:avoid;overflow:hidden}
+.qm-foot{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px 0 calc(8px + env(safe-area-inset-bottom));font-size:.85rem;color:var(--muted)}
+.qm-foot .q-tb{font-size:1.3rem}
+#qlines{font-weight:800;font-size:.9rem}
+.qm-flow .tj-ghunna{color:#E07B00}.qm-flow .tj-ikhfa{color:#1C7FB0}.qm-flow .tj-idgham{color:#2E9E46}.qm-flow .tj-iqlab{color:#7B4FC9}.qm-flow .tj-ikhfa-m{color:#D0287A}.qm-flow .tj-idgham-m{color:#0E8F86}.qm-flow .tj-qalqala{color:#D32F2F}
+.qm-flow .q-end{border-color:#1E5B3A;color:#1E5B3A}
+.qm-run{display:block;text-align:justify;text-align-last:center}
+.ti-quran svg,.qtile svg{width:100%;height:100%}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -2555,11 +2575,11 @@ function readView(b, i){
   const enBook = !hasAr(ar.slice(0, 3).join(" "));
   const paras = ar.map((t,j) => enBook ? `<div class="para" data-pj="${j}"><p class="en-read en-only" dir="ltr">${esc(t)}</p></div>` : `<div class="para" data-pj="${j}"><p class="ar-read">${esc(t)}</p>${tlLine(t, "tl-read")}${P.english && s.en && s.en[j] ? `<p class="en-read">${esc(s.en[j])}</p>` : ""}</div>`).join("");
   return `<div class="player"><div class="player-in"><div class="phead"><button class="x" id="rquit" aria-label="Close">${ICON.x}</button><div class="bar"><i style="width:${(i+1)/T.sections.length*100}%;background:${b.color}"></i></div><span class="count">${i+1}/${T.sections.length}</span></div>
-    <div class="pbody reader"><div class="kicker">${esc(b.title)}${s.parent?` · <span class="${hasAr(s.parent)?"ar":""}">${esc(s.parent)}</span>`:""}</div>
+    <div class="pbody reader rf-${P.font || "naskh"}"><div class="kicker">${esc(b.title)}${s.parent?` · <span class="${hasAr(s.parent)?"ar":""}">${esc(s.parent)}</span>`:""}</div>
       ${hasAr(s.h)?`<h2 class="ar" style="text-align:right;font-size:1.5rem;margin:4px 0 2px">${esc(s.h)}</h2>`:`<h2 style="font-size:1.25rem;margin:4px 0 2px">${esc(s.h)}</h2>`}${s.he?`<p class="muted" style="margin:0 0 8px">${esc(s.he)}</p>`:""}
       <div class="tools" style="margin:6px 0 10px">${enBook ? "" : `<button class="tool listen ${AUD.on?"on":""}" id="listen">${AUD.on?ICON.pause+" Pause":ICON.play+" Listen"}</button>`}
         ${/[\u064B-\u0652]/.test(ar.join(" ").slice(0, 400)) ? `<button class="tool ${tlOn()?"on":""}" id="tg-tl" aria-pressed="${tlOn()}">Aa Transliteration</button>` : ""}${s.en?`<button class="tool ${P.english?"on":""}" id="tg-e">EN English</button>`:""}
-        <button class="tool ${P.book !== false ? "on" : ""}" id="tg-book" aria-pressed="${P.book !== false}">Page view</button><button class="tool ${P.uk ? "on" : ""}" id="tg-uk" aria-pressed="${!!P.uk}">New words</button><button class="tool" id="fsdn" aria-label="Smaller text">A−</button><button class="tool" id="fsup" aria-label="Larger text">A+</button>
+        <button class="tool ${P.book !== false ? "on" : ""}" id="tg-book" aria-pressed="${P.book !== false}">Page view</button><button class="tool ${P.uk ? "on" : ""}" id="tg-uk" aria-pressed="${!!P.uk}">New words</button><button class="tool" id="tg-font" aria-label="Arabic font: ${(P.font || "naskh") === "naskh" ? "clear Naskh" : "Amiri"}. Tap to change">${(P.font || "naskh") === "naskh" ? "Font: clear" : "Font: Amiri"}</button><button class="tool" id="fsdn" aria-label="Smaller text">A−</button><button class="tool" id="fsup" aria-label="Larger text">A+</button>
         ${AUD.on?`<button class="tool" id="rate">${P.rate}× speed</button>`:""}</div>
       ${S.dictUsed && hlEntries().length ? "" : `<p class="small muted" style="margin:0 0 8px">Tip: tap a word to look it up. Press and hold, then select words to highlight them or add a note. Pin a sticky note to any page.</p>`}${typeof stickyHtml === "function" ? stickyHtml(b.id, i) : ""}${P.book !== false
       ? `<article class="paper ${READ_TURN ? "turn-" + READ_TURN : ""} fs${P.size}" aria-label="Page ${i+1} of ${T.sections.length}"><p class="pp-run">${esc(b.title)}${s.parent ? ` · <span class="${hasAr(s.parent) ? "ar" : ""}">${esc(s.parent)}</span>` : ""}</p>${paras}<p class="pp-num">${(i+1).toLocaleString()}</p></article>`
@@ -2707,6 +2727,7 @@ function bindRead(b, i){
   const th = $("#tg-h"); if (th) th.onclick = () => { S.harakat = S.harakat === false; save(); $("#app").innerHTML = readView(b, i); bindRead(b, i);
     }; const te = $("#tg-e"); if (te) te.onclick = tg("english");
   const redraw = () => { $("#app").innerHTML = readView(b, i); bindRead(b, i); if (AUD.on) markPara(AUD.j); };
+  const tf = $("#tg-font"); if (tf) tf.onclick = () => { S.readPrefs.font = (S.readPrefs.font || "naskh") === "naskh" ? "amiri" : "naskh"; save(); redraw(); };
   $("#fsdn").onclick = () => { S.readPrefs.size = Math.max(0, S.readPrefs.size-1); save(); redraw(); };
   $("#fsup").onclick = () => { S.readPrefs.size = Math.min(5, S.readPrefs.size+1); save(); redraw(); };
   const rt = $("#rate"); if (rt) rt.onclick = () => { const r = [0.8,1,1.2,1.5]; S.readPrefs.rate = r[(r.indexOf(S.readPrefs.rate)+1) % r.length]; save(); redraw(); speakFrom(b, i, AUD.j); };
@@ -3291,6 +3312,7 @@ let GUIDES = null, SALAWAT = null;
 const loadGuides = async () => GUIDES || (GUIDES = await fetch("data/guides.json").then(r => r.json()).catch(() => []));
 const loadSalawat = async () => SALAWAT || (SALAWAT = await fetch("data/salawat.json").then(r => r.json()).catch(() => null));
 const TOOL_ICON = {
+  quran:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41 41 17M41 41 7 17" stroke="#8B5A2B" stroke-width="3.2" stroke-linecap="round"/><path d="M5 41h38" stroke="#6B4320" stroke-width="2.4" stroke-linecap="round"/><path d="M24 15c-5-3-11-3.5-17-2v15c6-1.5 12-1 17 2z" fill="#1E6B45"/><path d="M24 15c5-3 11-3.5 17-2v15c-6-1.5-12-1-17 2z" fill="#2A7F55"/><path d="M24 17c-4.2-2.4-9-2.8-14-1.8v10.6c5-.9 9.8-.5 14 1.9zM24 17c4.2-2.4 9-2.8 14-1.8v10.6c-5-.9-9.8-.5-14 1.9z" fill="#FFF8E7"/><path d="M12.5 19.5c2.8-.5 5.6-.3 8 .7M12.5 22.3c2.8-.5 5.6-.3 8 .7M27.5 20.2c2.4-1 5.2-1.2 8-.7M27.5 23c2.4-1 5.2-1.2 8-.7" stroke="#C9A227" stroke-width="1.1" stroke-linecap="round"/><path d="M24 15v15" stroke="#C9A227" stroke-width="1.2"/><circle cx="24" cy="9" r="2.4" fill="#C9A227"/></svg>',
   tree:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 6v6M5 17v-5h14v5M12 12v5"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 15.2 7 18l1.2-5.6L4 8.6 9.6 8z"/></svg>',
   qibla:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
@@ -3308,7 +3330,7 @@ function toolsView(){
   const row = (go, ico, t, s) => `<button class="item tool" ${go}><span class="sr-ico">${TOOL_ICON[ico]}</span><span style="min-width:0"><span class="t">${t}</span><br><span class="s">${s}</span></span><span aria-hidden="true">›</span></button>`;
   return shell(`<div class="spread"><h1>Tools</h1><button class="linkbtn small" id="hmedit">Choose home shortcuts</button></div><p class="muted" style="margin:0 0 14px">Daily worship, guides and calculators. They all work without internet.</p>
     <p class="label">Daily worship</p><div class="stack">
-      ${row('data-go="quran"', "book", "The Qur'an", "Indo-Pak script with tajweed colours, recitation and translation")}
+      ${row('data-go="quran"', "quran", "The Qur'an", "Indo-Pak script with tajweed colours, recitation and translation")}
       ${row('data-go="salawat"', "salawat", "Salawat", "Send blessings on the Prophet ﷺ, with a counter for each")}
       ${row('data-dua="daily"', "book", "Daily du'as", "Daily du'as, the du'as of the Prophets عليهم السلام and more")}
       ${row('data-go="dalail"', "book", "Dala'il al-Khayrat", "Imam al-Jazuli's daily portion of salawat")}
@@ -4196,7 +4218,7 @@ function bindMyWords(app){
 
 /* ---- Home shortcuts: the user chooses which tools appear on the home page, and in what order ---- */
 const HOME_TOOLS = [
-  ["quran", 'data-go="quran"', () => `<span class="ar">ق</span>`, "The Qur'an", () => { const q = S.qr; return q && typeof QS_NAMES !== "undefined" ? `Continue ${QS_NAMES[q.s - 1]} ${q.s}:${q.a}` : "Read and listen, with tajweed colours"; }],
+  ["quran", 'data-go="quran"', () => `<span class="qtile">${TOOL_ICON.quran}</span>`, "The Qur'an", () => { const q = S.qr; return q && typeof QS_NAMES !== "undefined" ? `Continue ${QS_NAMES[q.s - 1]} ${q.s}:${q.a}` : "Read and listen, with tajweed colours"; }],
   ["salawat", 'data-go="salawat"', () => `<span class="ar">ص</span>`, "Salawat", () => "Blessings upon the Prophet ﷺ"],
   ["dalail", 'data-go="dalail"', () => `<span class="ar">د</span>`, "Dala'il al-Khayrat", () => `Part ${typeof dalailToday === "function" ? dalailToday() : 1} of 7 today`],
   ["duas", 'data-dua="daily"', () => (typeof GICO !== "undefined" && GICO.daily) || TOOL_ICON.book, "Daily du'as", () => "Morning, evening and every day"],
@@ -6986,7 +7008,9 @@ const qMarks = h => h.replace(/\u08E2/g, '<span class="q-alt" title="Some schola
 function quranView(){
   if (!QDATA) { loadQuran().then(() => { if (view.name === "quran") render(); }).catch(() => { if (view.name === "quran") { $("#app").innerHTML = shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1>The Qur'an</h1><p class="muted">The Qur'an needs an internet connection the first time it opens. After that it works offline.</p><button class="btn" id="qretry">Try again</button>`); $("#qretry").onclick = () => render(); } });
     return shell(`<div class="done-screen" style="min-height:60vh"><div style="width:64px">${ICON.logo}</div><p class="muted">Opening the Qur'an…</p></div>`); }
-  const q = QR(), s = Math.min(114, Math.max(1, +view.s || q.s)), M = QDATA.meta.s[s - 1], A = QDATA.ar[s - 1], E = QDATA.en[s - 1];
+  const q = QR();
+  if (!q.tr) return qPagedView();
+  const s = Math.min(114, Math.max(1, +view.s || q.s)), M = QDATA.meta.s[s - 1], A = QDATA.ar[s - 1], E = QDATA.en[s - 1];
   const ruku = new Set(QDATA.meta.ruku[s - 1]), sajda = new Set(QDATA.meta.sajda.filter(([x]) => x === s).map(([, a]) => a));
   const bm = new Set(q.bm.map(b => b.join(":")));
   const ayah = (a) => { const t = A[a - 1], last = true;
@@ -7037,7 +7061,11 @@ function qAudioGo(){
   if (!QA) return; const { s, a } = QA, au = QA.au;
   au.src = qAudioURL(s, a, QA.k); au.play().catch(() => {});
   document.querySelectorAll(".qa.playing, .q-row.playing").forEach(e => e.classList.remove("playing"));
-  const el = document.getElementById("qa-" + a); if (el && view.name === "quran" && (+view.s || QR().s) === s) { el.classList.add("playing"); el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  if (view.name === "quran" && !QR().tr) {
+    let el = document.getElementById(`qa-${s}-${a}`);
+    if (!el) { const q = QR(); q.s = s; q.a = a; QPG = null; render(); el = document.getElementById(`qa-${s}-${a}`); }
+    if (el) { el.classList.add("playing"); if (QPG && QPG.pageOf && QPG.pageOf(el) !== QPG.page) QPG.goToEl(el); }
+  } else { const el = document.getElementById("qa-" + a); if (el && view.name === "quran" && (+view.s || QR().s) === s) { el.classList.add("playing"); el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } }
   const N = QDATA.meta.s[s - 1][4]; if (a < N) { QA.pre.src = qAudioURL(s, a + 1, 0); QA.pre.preload = "auto"; }
   au.onended = () => { if (!QA) return; { const q = QR(); q.n = (q.n || 0) + 1; save(); }
     if (QA.rep) return qAudioGo();
@@ -7079,7 +7107,7 @@ function qSheet(html, bind){
 }
 function qVerseMenu(s, a){
   const q = QR(), on = q.bm.some(([x, y]) => x === s && y === a);
-  document.querySelectorAll(".qa.sel").forEach(e => e.classList.remove("sel")); document.getElementById("qa-" + a)?.classList.add("sel");
+  document.querySelectorAll(".qa.sel").forEach(e => e.classList.remove("sel")); (document.getElementById(`qa-${s}-${a}`) || document.getElementById("qa-" + a))?.classList.add("sel");
   qSheet(`<p class="q-sheet-k">${esc(QS_NAMES[s - 1])} ${s}:${a}</p>
     <p class="q-sheet-ar" lang="ar" dir="rtl">${q.tj ? tajweed(QDATA.ar[s - 1][a - 1], true) : esc(QDATA.ar[s - 1][a - 1])}</p>
     <p class="q-sheet-en">${esc(QDATA.en[s - 1][a - 1])}<span class="small muted" style="display:block;margin-top:4px">Pickthall</span></p>
@@ -7091,7 +7119,7 @@ function qVerseMenu(s, a){
     (d, close) => d.querySelectorAll("[data-qact]").forEach(b => b.onclick = () => { const k = b.dataset.qact; close();
       if (k === "from") qPlayFrom(s, a, false);
       if (k === "one") qPlayFrom(s, a, true);
-      if (k === "bm") { if (on) q.bm = q.bm.filter(([x, y]) => !(x === s && y === a)); else q.bm.unshift([s, a, Date.now()]); save(); document.getElementById("qa-" + a)?.classList.toggle("bm", !on); toast(on ? "Bookmark removed" : "Bookmarked"); }
+      if (k === "bm") { if (on) q.bm = q.bm.filter(([x, y]) => !(x === s && y === a)); else q.bm.unshift([s, a, Date.now()]); save(); (document.getElementById(`qa-${s}-${a}`) || document.getElementById("qa-" + a))?.classList.toggle("bm", !on); toast(on ? "Bookmark removed" : "Bookmarked"); }
       if (k === "share") { const t = `${QDATA.ar[s - 1][a - 1]}\n\n"${QDATA.en[s - 1][a - 1]}" (Qur'an ${s}:${a}, Pickthall)\n\n${APP_URL}`;
         (navigator.share ? navigator.share({ text: t }).catch(() => {}) : navigator.clipboard.writeText(t).then(() => toast("Copied")).catch(() => {})); }
     }));
@@ -7124,11 +7152,13 @@ function qLegend(){
     <button class="btn ghost" data-go-qd style="margin-top:10px">Learn to read in the Qa'idah</button>`, (d, close) => { const b = d.querySelector("[data-go-qd]"); if (b) b.onclick = () => { close(); go({ name: "qaida" }); }; });
 }
 function qOpen(s, a){
-  const q = QR(); q.s = s; q.a = a || 1; save();
+  const q = QR(); q.s = s; q.a = a || 1; save(); QPG = null;
+  if (!q.tr) { go({ name: "quran", s, head: (a || 1) === 1, flash: (a || 1) > 1 ? 1 : 0, t: Date.now() }); return; }
   go({ name: "quran", s }); setTimeout(() => { const el = document.getElementById("qa-" + (a || 1)); if (el && a > 1) { el.scrollIntoView({ block: "center" }); el.classList.add("sel"); setTimeout(() => el.classList.remove("sel"), 1600); } else window.scrollTo(0, 0); }, 60);
 }
 function bindQuran(app){
   if (!QDATA) return;
+  if (!QR().tr) return bindQuranPaged(app);
   const q = QR(), s = +view.s || q.s;
   app.querySelectorAll("[data-qa]").forEach(el => { const open = () => { q.s = s; q.a = +el.dataset.qa; save(); qVerseMenu(s, +el.dataset.qa); };
     el.onclick = open; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }; });
@@ -7136,13 +7166,94 @@ function bindQuran(app){
   const t = (id, f) => { const b = app.querySelector(id); if (b) b.onclick = f; };
   t("#qgo", () => qGoTo("s")); t("#qbmk", qBookmarks); t("#qleg", qLegend);
   t("#qtj", () => { q.tj = !q.tj; save(); const y = window.scrollY; render(); window.scrollTo(0, y); });
-  t("#qtr", () => { q.tr = !q.tr; save(); render(); setTimeout(() => document.getElementById("qa-" + q.a)?.scrollIntoView({ block: "center" }), 40); });
+  t("#qtr", () => { q.tr = !q.tr; save(); QPG = null; render(); });
   t("#qsz", () => { q.size = q.size % 4 + 1; save(); const y = window.scrollY; render(); window.scrollTo(0, y); });
   app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { qAudioStop(); go({ name: b.dataset.go }); });
   qBar();
   if (QA && QA.s === s) document.getElementById("qa-" + QA.a)?.classList.add("playing");
 }
 
+/* ---- the muṣḥaf: fixed pages of 13 (or 15) lines, swiped like a printed copy, one juz at a time ---- */
+let QPG = null;   // { j, page, pages }
+function qJuzRange(j){ const J = QDATA.meta.juz, [s0, a0] = J[j - 1], end = J[j] || [115, 1]; return { s0, a0, s1: end[0], a1: end[1] }; }
+function qPagedView(){
+  const q = QR(), j = qJuzOf(q.s, q.a), R = qJuzRange(j), N = q.lines || 13;
+  const vw = Math.min(window.innerWidth, 620), vh = window.innerHeight;
+  const W = Math.round(vw - 28), H = Math.max(300, vh - 58 - 50 - 26), lh = Math.floor(H / N);
+  const fs = Math.min(lh / 1.9, W / 9.2);
+  let html = "";
+  for (let s = R.s0; s <= Math.min(R.s1, 114); s++) {
+    const A = QDATA.ar[s - 1], from = s === R.s0 ? R.a0 : 1, to = s === R.s1 ? R.a1 - 1 : A.length; if (from > to) continue;
+    if (from === 1) {
+      const M = QDATA.meta.s[s - 1];
+      html += `<div class="qm-head" id="qs-${s}"><span class="qm-hn">${arDigits(M[4])}</span><span class="qm-ht" lang="ar">${esc(M[2])}</span><span class="qm-hn">${arDigits(s)}</span></div>`;
+      if (s !== 1 && s !== 9) html += `<div class="qm-basm">${q.tj ? tajweed("بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِ", true) : "بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِ"}</div>`;
+    }
+    const ruku = new Set(QDATA.meta.ruku[s - 1]), sajda = new Set(QDATA.meta.sajda.filter(([x]) => x === s).map(([, a]) => a)), bm = new Set(q.bm.map(b => b.join(":")));
+    html += `<span class="qm-run">`;
+    for (let a = from; a <= to; a++) {
+      const t = A[a - 1];
+      html += `<span class="qa ${bm.has(s + ":" + a) ? "bm" : ""}" data-qs="${s}" data-qa="${a}" id="qa-${s}-${a}" role="button" tabindex="0">${q.tj ? tajweed(t, true) : qMarks(esc(t))}${sajda.has(a) && !(s === 22 && a === 77) ? `<span class="q-sajda">۩</span>` : ""}<span class="q-end">${arDigits(a)}</span>${ruku.has(a) ? `<span class="q-ruku">ع</span>` : ""}</span> `;
+    }
+    html += `</span>`;
+  }
+  return `<div class="qm-wrap">
+    <header class="q-top"><button class="x" id="qclose" aria-label="Close the Qur'an">${ICON.back}</button>
+      <button class="q-title" id="qgo" aria-label="Go to a surah, juz or page"><b id="qm-sname">${esc(QS_NAMES[q.s - 1])}</b><span id="qm-sub">Juz ${j}</span></button>
+      <div class="q-tools"><button class="q-tb ${q.tj ? "on" : ""}" id="qtj" aria-pressed="${q.tj}" aria-label="Tajweed colours">${QICON.tj}</button><button class="q-tb" id="qtr" aria-pressed="false" aria-label="Show the translation">${QICON.tr}</button><button class="q-tb" id="qlines" aria-label="Lines per page: ${N}">${N}</button><button class="q-tb" id="qbmk" aria-label="Bookmarks">${QICON.bm}</button></div></header>
+    <div class="qm-stage"><div class="qm-frame" style="width:${W + 12}px;height:${lh * N + 12}px">
+      <div class="qm-vp" id="qmvp" style="width:${W}px;height:${lh * N}px"><div class="qm-flow" id="qmflow" dir="rtl" lang="ar" style="height:${lh * N}px;column-width:${W}px;column-gap:40px;line-height:${lh}px;font-size:${fs}px;--lh:${lh}px">${html}</div></div></div></div>
+    <footer class="qm-foot"><button class="q-tb" id="qmnext" aria-label="Next page">‹</button><span id="qm-pg" aria-live="polite"></span><button class="q-tb" id="qmprev" aria-label="Previous page">›</button></footer>
+    <div class="q-bar" id="qbar" hidden></div></div>`;
+}
+let _qFontOK = false;
+function bindQuranPaged(app){
+  const q = QR(), vp = app.querySelector("#qmvp"), flow = app.querySelector("#qmflow"); if (!vp) return;
+  if (!_qFontOK && document.fonts && document.fonts.load) {   // pages are measured in the Indo-Pak font, so lay them out again once it has loaded
+    _qFontOK = true; document.fonts.load('30px "IndoPak"', "بسم").then(() => document.fonts.ready).then(() => { if (view.name === "quran" && !QR().tr) { QPG = null; render(); } }).catch(() => {}); }
+  const step = vp.clientWidth + 40, j = qJuzOf(q.s, q.a);
+  const pages = () => Math.max(1, Math.round((flow.scrollWidth + 40) / step));
+  const pageOfEl = el => { const fr = flow.getBoundingClientRect(), er = el.getBoundingClientRect(); return Math.max(0, Math.floor((fr.right - er.right - vp.scrollLeft * -1 + (-vp.scrollLeft)) / step + 1e-6)); };
+  const pageOf = el => { const fr = flow.getBoundingClientRect(), er = el.getBoundingClientRect(); return Math.max(0, Math.floor((fr.right - er.right) / step + 0.02)); };
+  const show = (n) => { const P = pages(); n = Math.max(0, Math.min(P - 1, n)); QPG = { j, page: n };
+    flow.style.transform = `translateX(${n * step}px)`;
+    const first = [...flow.querySelectorAll(".qa")].find(e => pageOf(e) === n);
+    if (first) { q.s = +first.dataset.qs; q.a = +first.dataset.qa; save(); }
+    const head = [...flow.querySelectorAll(".qm-head")].filter(h => pageOf(h) === n).pop();      // a surah starting on this page names the page
+    const sn = head ? +head.id.slice(3) : first ? +first.dataset.qs : q.s;
+    app.querySelector("#qm-sname").textContent = QS_NAMES[sn - 1];
+    app.querySelector("#qm-sub").textContent = `Juz ${j} · page ${n + 1} of ${P}`; app.querySelector("#qm-pg").textContent = `${n + 1} / ${P}`; };
+  const go = d => { const P = pages(), n = QPG.page + d;
+    if (n >= P) { if (j < 30) { const [s, a] = QDATA.meta.juz[j]; q.s = s; q.a = a; save(); QPG = { j: j + 1, page: 0, want: "first" }; render(); } return; }
+    if (n < 0) { if (j > 1) { const R = qJuzRange(j - 1); q.s = R.s0; q.a = R.a0; save(); QPG = { j: j - 1, want: "last" }; render(); } return; }
+    HAPTIC(); show(n); };
+  // where to open: a requested verse, the first or last page of the juz, or the last place read
+  let start = 0; const want = QPG && QPG.want;
+  if (want === "last") start = pages() - 1;
+  else if (want !== "first") { const el = document.getElementById(view.head ? `qs-${q.s}` : `qa-${q.s}-${q.a}`); if (el) start = pageOf(el); }
+  show(start);
+  if (view.flash) { const el = document.getElementById(`qa-${q.s}-${q.a}`); if (el) { el.classList.add("sel"); setTimeout(() => el.classList.remove("sel"), 1600); } }
+  let x0 = null, y0 = null;
+  vp.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  vp.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) { go(dx > 0 ? 1 : -1); vp.dataset.swiped = "1"; setTimeout(() => delete vp.dataset.swiped, 350); } }, { passive: true });
+  app.querySelector("#qmnext").onclick = () => go(1); app.querySelector("#qmprev").onclick = () => go(-1);
+  document.onkeydown = e => { if (view.name !== "quran" || QR().tr || document.querySelector(".q-sheet")) return; if (e.key === "ArrowLeft") go(1); if (e.key === "ArrowRight") go(-1); };
+  app.querySelectorAll(".qa").forEach(el => { const open = () => { if (vp.dataset.swiped) return; q.s = +el.dataset.qs; q.a = +el.dataset.qa; save(); qVerseMenu(q.s, q.a); };
+    el.onclick = open; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }; });
+  const t = (id, f) => { const b = app.querySelector(id); if (b) b.onclick = f; };
+  t("#qgo", () => qGoTo("s")); t("#qbmk", qBookmarks); t("#qclose", () => { qAudioStop(); go_back(); });
+  t("#qtj", () => { q.tj = !q.tj; save(); QPG = null; render(); });
+  t("#qtr", () => { q.tr = true; save(); QPG = null; go2({ name: "quran", s: q.s }); setTimeout(() => document.getElementById("qa-" + q.a)?.scrollIntoView({ block: "center" }), 60); });
+  t("#qlines", () => { q.lines = (q.lines || 13) === 13 ? 15 : 13; save(); QPG = null; render(); toast(`${q.lines} lines a page`); });
+  QPG.goToEl = el => show(pageOf(el)); QPG.pageOf = pageOf;
+  qBar(); if (QA) { const el = document.getElementById(`qa-${QA.s}-${QA.a}`); if (el) { el.classList.add("playing"); if (pageOf(el) !== QPG.page) show(pageOf(el)); } }
+}
+function go_back(){ go({ name: "tools" }); }
+function go2(v){ go(v); }
+let _qmResize = null;
+window.addEventListener("resize", () => { if (view.name !== "quran" || QR().tr) return; clearTimeout(_qmResize); _qmResize = setTimeout(() => { QPG = null; render(); }, 250); });
+
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=730f18ac87");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=b1fbe8265f");</script></body>
 </html>
