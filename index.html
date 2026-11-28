@@ -1080,6 +1080,19 @@ bdi.saw.saw-long{white-space:normal;display:inline;line-height:1.9;font-size:1.1
 .qm-flow .q-end{border-color:#1E5B3A;color:#1E5B3A}
 .qm-run{display:block;text-align:justify;text-align-last:center}
 .ti-quran svg,.qtile svg{width:100%;height:100%}
+.tj-madd6{color:#7A1F1F}.tj-madd45{color:#A0522D}.tj-madd-arid{color:#8A7A00}.tj-idgham-ng{color:#5F8C6B}.tj-silent{color:#A3A3A3}
+.tj-madd6-bg{background:#7A1F1F}.tj-madd45-bg{background:#A0522D}.tj-madd-arid-bg{background:#8A7A00}.tj-idgham-ng-bg{background:#5F8C6B}.tj-silent-bg{background:#A3A3A3}
+.q13-page{font-family:"IndoPak","Amiri",serif;color:#111;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+.q13-l{flex:none;height:var(--lh);line-height:var(--lh);display:flex;justify-content:space-between;align-items:center;gap:.16em;white-space:nowrap;overflow:hidden;padding:0 2px}
+.q13-l.q13-c{justify-content:center;gap:.32em}
+.q13-l .qa{border-radius:5px;padding:0 .02em}
+.q13-l .q13-end{display:inline-flex;align-items:center}
+.q13-l.q13-head{height:calc(var(--lh) - 6px);margin:3px 0;font-size:.8em;border-radius:999px;padding:0 8px;gap:8px}
+.q13-head .qm-ht{font-size:1.1em;line-height:1}.q13-head .qm-hn{width:1.7em;height:1.7em;font-size:.55em;line-height:1}
+.q13-in-l{animation:q13l .22s ease}.q13-in-r{animation:q13r .22s ease}
+@keyframes q13l{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}@keyframes q13r{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.q13-in-l,.q13-in-r{animation:none}}
+.qm-foot{position:relative}.q-leg-mini{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;font-size:.78rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}.q-leg-mini svg{width:16px;height:16px}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -6942,13 +6955,18 @@ const QREC = [["ar.husary", 128, "Maḥmūd Khalīl al-Ḥuṣarī"], ["ar.alafa
   ["ar.abdulbasitmurattal", 192, "ʿAbd al-Bāsiṭ ʿAbd al-Ṣamad"], ["ar.husarymujawwad", 128, "al-Ḥuṣarī (mujawwad)"], ["ar.abdurrahmaansudais", 192, "ʿAbd al-Raḥmān al-Sudays"],
   ["ar.shaatree", 128, "Abū Bakr al-Shāṭirī"], ["ar.hudhaify", 128, "ʿAlī al-Ḥudhayfī"]];
 const TJ_RULES = [
+  ["madd6", "Madd lāzim: 6 counts", "A madd sign (ٓ) followed by a shaddah or sukūn in the same word, and the letters that open some surahs (الٓمّٓ). Always held for six counts."],
+  ["madd45", "Madd wājib and jāʾiz: 4 or 5 counts", "A madd sign before a hamzah: in the same word it must be lengthened (wājib); at the end of a word before a hamzah it may be (jāʾiz). Held for four or five counts."],
+  ["madd-arid", "Madd ʿāriḍ: 2, 4 or 6 counts", "A long vowel just before the last letter of a verse, when you stop there. Held for two, four or six counts."],
   ["ghunna", "Ghunnah", "A nasal sound held for two counts, on a nūn or mīm with a shaddah."],
   ["ikhfa", "Ikhfāʾ", "A nūn sākinah or tanwīn before one of fifteen letters (ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك) is hidden: said softly through the nose, with ghunnah."],
-  ["idgham", "Idghām", "A nūn sākinah or tanwīn at the end of a word, before ي ر م ل و ن, merges into the next letter: with ghunnah before ي ن م و, without it before ل ر."],
+  ["idgham", "Idghām with ghunnah", "A nūn sākinah or tanwīn at the end of a word, before ي ن م و, merges into the next letter with ghunnah."],
+  ["idgham-ng", "Idghām without ghunnah", "A nūn sākinah or tanwīn before ل or ر merges fully into it, with no ghunnah."],
   ["iqlab", "Iqlāb", "A nūn sākinah or tanwīn before ب turns into a mīm, said with ghunnah. The small mīm in the text shows it."],
   ["ikhfa-m", "Ikhfāʾ shafawī", "A mīm sākinah before ب is said softly with the lips nearly closed, with ghunnah."],
   ["idgham-m", "Idghām shafawī", "A mīm sākinah before another mīm merges into it, with ghunnah."],
-  ["qalqala", "Qalqalah", "The letters ق ط ب ج د with a sukūn (or when you stop on them) are said with a slight bounce."]];
+  ["qalqala", "Qalqalah", "The letters ق ط ب ج د with a sukūn (or when you stop on them) are said with a slight bounce."],
+  ["silent", "Not pronounced", "Letters written but not read when joining words: the alif of al- and of hamzat al-waṣl, the lām before a sun letter, and the alif after the plural wāw."]];
 let QDATA = null;
 async function loadQuran(){
   if (QDATA) return QDATA;
@@ -6965,7 +6983,7 @@ const TJ_MARK = /[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿ]/;
 const TJ_VOW = /[َُِٖٗٞ]/, TJ_TAN = /[ًࣰٌࣱٍࣲ]/, TJ_SHAD = /ّ/, TJ_SUK = /[ْۡ]/;
 const TJ_LET = /[ء-يٱ-ۓ]/;
 function tjClusters(t){ const out = []; for (const ch of t) { if (out.length && TJ_MARK.test(ch)) out[out.length - 1].m += ch; else out.push({ b: ch, m: "" }); } return out; }
-function tajweed(t, lastOfAyah){
+function tajweed(t, lastOfAyah, sep){
   const C = tjClusters(t), cls = new Array(C.length).fill("");
   const next = (i, afterTan) => { let crossed = false;
     for (let j = i + 1; j < C.length; j++) { const c = C[j];
@@ -6995,10 +7013,32 @@ function tajweed(t, lastOfAyah){
     }
     if ("قطبجد".includes(L) && (TJ_SUK.test(M) || (lastOfAyah && i === lastLetter && !TJ_SHAD.test(M)))) cls[i] = "qalqala";
   });
+  // ---- madd (lengthening), the silent letters, and idgham without ghunnah ----
+  const isSp = i => i < 0 || i >= C.length || C[i].b === " ";
+  const nextLetter = (i, sameWord) => { for (let j = i + 1; j < C.length; j++) { if (C[j].b === " ") { if (sameWord) return null; continue; } if (TJ_LET.test(C[j].b)) return j; } return null; };
+  C.forEach((c, i) => { if (cls[i] || !TJ_LET.test(c.b)) return; const M = c.m;
+    if (/\u0653/.test(M)) {                                   // the madd sign: how long depends on what follows
+      const j = nextLetter(i, true), sp = (() => { for (let k = i + 1; k < C.length; k++) { if (C[k].b === " ") return true; if (TJ_LET.test(C[k].b)) return false; } return true; })();
+      if (j !== null && /[ءأإؤئ]/.test(C[j].b)) cls[i] = "madd45";
+      else if (j !== null && (TJ_SHAD.test(C[j].m) || TJ_SUK.test(C[j].m))) cls[i] = "madd6";
+      else if (sp) { const k = nextLetter(i, false); cls[i] = k !== null && /[ءأإؤئا]/.test(C[k].b) && /[\u064E\u064F\u0650]/.test(C[k].m || "") ? "madd45" : (k === null ? "madd6" : "madd45"); }
+      else cls[i] = "madd6";                                     // the letters at the start of surahs (الٓمّٓ and the like)
+      return; }
+    if (c.b === "ا" && !M && isSp(i - 1) && i > 0) { cls[i] = "silent"; return; }     // hamzat al-wasl inside a sentence
+    if (c.b === "ل" && !TJ_VOW.test(M) && !TJ_SUK.test(M) && !TJ_SHAD.test(M) && i > 0 && C[i - 1].b === "ا" && !C[i - 1].m) {   // the sun-letter lam
+      const j = nextLetter(i, true); if (j !== null && TJ_SHAD.test(C[j].m)) { cls[i] = "silent"; if (i > 1 && isSp(i - 2) && i - 1 > 0) cls[i - 1] = "silent"; } return; }
+    if (c.b === "ا" && !M && isSp(i + 1) && i > 0 && C[i - 1].b === "و") { cls[i] = "silent"; return; }   // the alif after waw al-jama'ah
+  });
+  // the madd before the last letter when you stop at the end of a verse (2, 4 or 6 counts)
+  if (lastOfAyah && lastLetter > 1) { let k = lastLetter - 1; while (k > 0 && !TJ_LET.test(C[k].b)) k--;
+    const P = C[k], prevVow = k > 0 ? C[k - 1].m : "";
+    if (!cls[k] && ((P.b === "ا" && !TJ_VOW.test(P.m)) || (P.b === "و" && !TJ_VOW.test(P.m) && /\u064F/.test(prevVow)) || (/[يى]/.test(P.b) && !TJ_VOW.test(P.m) && /\u0650/.test(prevVow)))) cls[k] = "madd-arid";
+    else if (/\u0670/.test(P.m) && !cls[k]) cls[k] = "madd-arid"; }
+  C.forEach((c, i) => { if (cls[i] === "idgham") { const n = next(i, false); if (n && "لر".includes(n.l)) cls[i] = "idgham-ng"; } });
   let h = "", open = "";
   C.forEach((c, i) => { const k = cls[i];
     if (k !== open) { if (open) h += "</span>"; if (k) h += `<span class="tj-${k}">`; open = k; }
-    h += esc(c.b + c.m); });
+    h += c.b === " " && sep ? sep : esc(c.b + c.m); });
   if (open) h += "</span>";
   return qMarks(h);
 }
@@ -7009,7 +7049,7 @@ function quranView(){
   if (!QDATA) { loadQuran().then(() => { if (view.name === "quran") render(); }).catch(() => { if (view.name === "quran") { $("#app").innerHTML = shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1>The Qur'an</h1><p class="muted">The Qur'an needs an internet connection the first time it opens. After that it works offline.</p><button class="btn" id="qretry">Try again</button>`); $("#qretry").onclick = () => render(); } });
     return shell(`<div class="done-screen" style="min-height:60vh"><div style="width:64px">${ICON.logo}</div><p class="muted">Opening the Qur'an…</p></div>`); }
   const q = QR();
-  if (!q.tr) return qPagedView();
+  if (!q.tr) return (q.lines || 13) === 13 ? qP13View() : qPagedView();
   const s = Math.min(114, Math.max(1, +view.s || q.s)), M = QDATA.meta.s[s - 1], A = QDATA.ar[s - 1], E = QDATA.en[s - 1];
   const ruku = new Set(QDATA.meta.ruku[s - 1]), sajda = new Set(QDATA.meta.sajda.filter(([x]) => x === s).map(([, a]) => a));
   const bm = new Set(q.bm.map(b => b.join(":")));
@@ -7061,7 +7101,10 @@ function qAudioGo(){
   if (!QA) return; const { s, a } = QA, au = QA.au;
   au.src = qAudioURL(s, a, QA.k); au.play().catch(() => {});
   document.querySelectorAll(".qa.playing, .q-row.playing").forEach(e => e.classList.remove("playing"));
-  if (view.name === "quran" && !QR().tr) {
+  if (view.name === "quran" && !QR().tr && (QR().lines || 13) === 13 && P13) {
+    if (!Q13 || p13PageOf(s, a) !== Q13.page) { Q13 = { page: p13PageOf(s, a) }; render(); }
+    document.querySelectorAll(`#q13p .qa[data-qs="${s}"][data-qa="${a}"]`).forEach(e => e.classList.add("playing"));
+  } else if (view.name === "quran" && !QR().tr) {
     let el = document.getElementById(`qa-${s}-${a}`);
     if (!el) { const q = QR(); q.s = s; q.a = a; QPG = null; render(); el = document.getElementById(`qa-${s}-${a}`); }
     if (el) { el.classList.add("playing"); if (QPG && QPG.pageOf && QPG.pageOf(el) !== QPG.page) QPG.goToEl(el); }
@@ -7131,13 +7174,16 @@ function qGoTo(tab){
   let body = "";
   if (tab === "s") body = `<input class="q-find" id="qfind" type="search" placeholder="Find a surah, e.g. Yasin or 36" aria-label="Find a surah"><div class="stack q-list" id="qslist">${QDATA.meta.s.map((m, i) => `<button class="item q-si" data-qs="${i + 1}" data-k="${norm(QS_NAMES[i] + " " + m[0] + " " + m[1] + " " + (i + 1))}"><span class="q-num">${i + 1}</span><span style="flex:1;min-width:0"><span class="t">${esc(QS_NAMES[i])}</span><span class="s" style="display:block">${esc(m[1])} · ${m[4]} verses</span></span><span class="ar q-si-ar" lang="ar">${esc(m[2].replace(/^سُوْرَةُ\s*/, ""))}</span></button>`).join("")}</div>`;
   if (tab === "j") body = `<div class="q-grid">${QDATA.meta.juz.map(([s, a], i) => `<button class="q-cell" data-qj="${s}:${a}"><b>${i + 1}</b><span>${esc(QS_NAMES[s - 1])} ${a}</span></button>`).join("")}</div>`;
-  if (tab === "p") body = `<label class="small muted" for="qpage">Page of the Madani muṣḥaf (1 to 604)</label><div class="row" style="gap:8px;margin-top:6px"><input id="qpage" type="number" min="1" max="604" inputmode="numeric" class="q-find" style="flex:1" value="${qPageOf(+view.s || q.s, q.a)}"><button class="btn" id="qpgo" style="width:auto">Go</button></div>`;
+  const m13 = (q.lines || 13) === 13 && P13, NP = m13 ? P13.n : 604, curP = m13 ? (Q13 ? Q13.page : p13PageOf(q.s, q.a)) : qPageOf(+view.s || q.s, q.a);
+  if (tab === "p") body = `<label class="small muted" for="qpage">${m13 ? "Page of the 13-line muṣḥaf" : "Page of the Madani muṣḥaf"} (1 to ${NP})</label><div class="row" style="gap:8px;margin-top:6px"><input id="qpage" type="number" min="1" max="${NP}" inputmode="numeric" class="q-find" style="flex:1" value="${curP}"><button class="btn" id="qpgo" style="width:auto">Go</button></div>`;
   qSheet(`<h2>Go to</h2>${tabs}${body}`, (d, close) => {
     d.querySelectorAll("[data-qtab]").forEach(b => b.onclick = () => { close(); qGoTo(b.dataset.qtab); });
     d.querySelectorAll("[data-qs]").forEach(b => b.onclick = () => { close(); qOpen(+b.dataset.qs, 1); });
     d.querySelectorAll("[data-qj]").forEach(b => b.onclick = () => { close(); const [s, a] = b.dataset.qj.split(":").map(Number); qOpen(s, a); });
     const f = d.querySelector("#qfind"); if (f) f.oninput = () => { const v = norm(f.value).trim(); d.querySelectorAll(".q-si").forEach(x => x.hidden = v && !x.dataset.k.includes(v)); };
-    const pg = d.querySelector("#qpgo"); if (pg) pg.onclick = () => { const n = Math.min(604, Math.max(1, +d.querySelector("#qpage").value || 1)), [s, a] = QDATA.meta.page[n - 1]; close(); qOpen(s, a); };
+    const pg = d.querySelector("#qpgo"); if (pg) pg.onclick = () => { const n = Math.min(NP, Math.max(1, +d.querySelector("#qpage").value || 1)); close();
+      if (m13) { Q13 = { page: n }; const f = locSA(P13.first[n] || 1001001); q.s = f[0]; q.a = f[1]; save(); go({ name: "quran", s: f[0], t: Date.now() }); return; }
+      const [s, a] = QDATA.meta.page[n - 1]; qOpen(s, a); };
   });
 }
 function qBookmarks(){
@@ -7149,16 +7195,17 @@ function qBookmarks(){
 function qLegend(){
   qSheet(`<h2>Tajweed colours</h2><p class="small muted" style="margin:0 0 10px">The coloured letter shows where a rule applies. Learn each rule properly with a teacher; the colours are a reminder.</p>
     <div class="q-leg">${TJ_RULES.map(([k, n, d]) => `<div class="q-leg-row"><span class="q-leg-dot tj-${k}-bg"></span><div><b class="tj-${k}">${n}</b><p>${d}</p></div></div>`).join("")}</div>
-    <button class="btn ghost" data-go-qd style="margin-top:10px">Learn to read in the Qa'idah</button>`, (d, close) => { const b = d.querySelector("[data-go-qd]"); if (b) b.onclick = () => { close(); go({ name: "qaida" }); }; });
+    <button class="btn ghost" data-go-qd style="margin-top:10px">Learn to read in the Qa'idah</button>
+    <p class="small muted" style="margin:12px 0 0">Text: King Fahd Complex, Indo-Pak script. The 13-line pages follow the Taj Company muṣḥaf, using the page layout published by the Quranic Universal Library (QUL). English: Pickthall (1930).</p>`, (d, close) => { const b = d.querySelector("[data-go-qd]"); if (b) b.onclick = () => { close(); go({ name: "qaida" }); }; });
 }
 function qOpen(s, a){
-  const q = QR(); q.s = s; q.a = a || 1; save(); QPG = null;
+  const q = QR(); q.s = s; q.a = a || 1; save(); QPG = null; Q13 = null;
   if (!q.tr) { go({ name: "quran", s, head: (a || 1) === 1, flash: (a || 1) > 1 ? 1 : 0, t: Date.now() }); return; }
   go({ name: "quran", s }); setTimeout(() => { const el = document.getElementById("qa-" + (a || 1)); if (el && a > 1) { el.scrollIntoView({ block: "center" }); el.classList.add("sel"); setTimeout(() => el.classList.remove("sel"), 1600); } else window.scrollTo(0, 0); }, 60);
 }
 function bindQuran(app){
   if (!QDATA) return;
-  if (!QR().tr) return bindQuranPaged(app);
+  if (!QR().tr) return (QR().lines || 13) === 13 ? bindQ13(app) : bindQuranPaged(app);
   const q = QR(), s = +view.s || q.s;
   app.querySelectorAll("[data-qa]").forEach(el => { const open = () => { q.s = s; q.a = +el.dataset.qa; save(); qVerseMenu(s, +el.dataset.qa); };
     el.onclick = open; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }; });
@@ -7245,7 +7292,7 @@ function bindQuranPaged(app){
   t("#qgo", () => qGoTo("s")); t("#qbmk", qBookmarks); t("#qclose", () => { qAudioStop(); go_back(); });
   t("#qtj", () => { q.tj = !q.tj; save(); QPG = null; render(); });
   t("#qtr", () => { q.tr = true; save(); QPG = null; go2({ name: "quran", s: q.s }); setTimeout(() => document.getElementById("qa-" + q.a)?.scrollIntoView({ block: "center" }), 60); });
-  t("#qlines", () => { q.lines = (q.lines || 13) === 13 ? 15 : 13; save(); QPG = null; render(); toast(`${q.lines} lines a page`); });
+  t("#qlines", () => { q.lines = 13; save(); QPG = null; Q13 = null; render(); toast("The 13-line muṣḥaf"); });
   QPG.goToEl = el => show(pageOf(el)); QPG.pageOf = pageOf;
   qBar(); if (QA) { const el = document.getElementById(`qa-${QA.s}-${QA.a}`); if (el) { el.classList.add("playing"); if (pageOf(el) !== QPG.page) show(pageOf(el)); } }
 }
@@ -7254,6 +7301,92 @@ function go2(v){ go(v); }
 let _qmResize = null;
 window.addEventListener("resize", () => { if (view.name !== "quran" || QR().tr) return; clearTimeout(_qmResize); _qmResize = setTimeout(() => { QPG = null; render(); }, 250); });
 
+/* ---- the 13-line muṣḥaf: the printed Taj Company pages, line for line ---- */
+let P13 = null, Q13 = null;    // layout; { page }
+async function loadP13(){ if (P13) return P13; const d = await fetchJSON("data/quran/p13.json"); const pages = [];
+  d.l.forEach(l => { (pages[l[0]] = pages[l[0]] || []).push(l); });
+  const first = []; for (let p = 1; p <= d.n; p++) { const t = pages[p].find(l => l[0] && l[1] === 0 && l[4]); first[p] = t ? t[4] : 0; }
+  return (P13 = { n: d.n, pages, first, c: d.c }); }
+const locSA = x => [Math.floor(x / 1e6), Math.floor(x / 1e3) % 1e3, x % 1e3];
+function p13PageOf(s, a){ const F = P13.first, key = s * 1e6 + a * 1e3 + 1; let lo = 1, hi = P13.n;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (F[m] && F[m] <= key) lo = m; else hi = m - 1; } return lo; }
+const _q13w = {};
+function q13Words(s, a){                   // our words of a verse, each with its tajweed colours, in the layout's numbering
+  const q = QR(), k = s + ":" + a + (q.tj ? "t" : "");
+  if (!_q13w[k]) { const t = QDATA.ar[s - 1][a - 1]; _q13w[k] = (q.tj ? tajweed(t, true, "\u0001") : qMarks(esc(t)).replace(/ /g, "\u0001")).split("\u0001").map(w => w.includes("࣢") ? qMarks(w) : w); }
+  return _q13w[k];
+}
+function q13Line(l){
+  const [, type, centred, surah, from, to] = l, q = QR();
+  if (type === 1) { const M = QDATA.meta.s[surah - 1]; return `<div class="q13-l qm-head q13-head" id="qs-${surah}"><span class="qm-hn">${arDigits(M[4])}</span><span class="qm-ht" lang="ar">${esc(M[2])}</span><span class="qm-hn">${arDigits(surah)}</span></div>`; }
+  if (type === 2) return `<div class="q13-l q13-c q13-basm"><span>${q.tj ? tajweed("بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِ", true) : "بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِ"}</span></div>`;
+  let [s, a, p] = locSA(from); const [s2, a2, p2] = locSA(to), out = [], bm = new Set(q.bm.map(b => b[0] + ":" + b[1]));
+  const sajda = new Set(QDATA.meta.sajda.map(([x, y]) => x + ":" + y));
+  for (let guard = 0; guard < 80; guard++) {
+    const W = q13Words(s, a), n = P13.c[s + ":" + a] ?? W.length, cls = `qa${bm.has(s + ":" + a) ? " bm" : ""}`;
+    const lastP = (s === s2 && a === a2) ? p2 : n + 1;
+    // the layout numbers words its own way in a few verses: share our words out in proportion
+    const map = i => n === W.length ? i - 1 : Math.round((i - 1) * W.length / n);
+    for (let i = p; i <= lastP; i++) {
+      if (i <= n) { const j0 = map(i), j1 = i === n ? W.length : map(i + 1), w = W.slice(j0, j1).join(" "); if (w) out.push(`<span class="${cls}" data-qs="${s}" data-qa="${a}">${w}</span>`); }
+      else out.push(`<span class="${cls} q13-end" data-qs="${s}" data-qa="${a}">${sajda.has(s + ":" + a) && !(s === 22 && a === 77) ? `<span class="q-sajda">۩</span>` : ""}<span class="q-end">${arDigits(a)}</span>${QDATA.meta.ruku[s - 1].includes(a) ? `<span class="q-ruku">ع</span>` : ""}</span>`);
+    }
+    if (s === s2 && a === a2) break;
+    if (a < QDATA.meta.s[s - 1][4]) a++; else { s++; a = 1; } p = 1;
+  }
+  return `<div class="q13-l ${centred ? "q13-c" : ""}">${out.join("")}</div>`;
+}
+function qP13View(){
+  if (!P13) { loadP13().then(() => { if (view.name === "quran") render(); }).catch(() => { const q = QR(); q.lines = 15; save(); if (view.name === "quran") render(); });
+    return `<div class="qm-wrap"><div class="done-screen" style="min-height:60vh"><p class="muted">Opening the muṣḥaf…</p></div></div>`; }
+  const q = QR(); if (!Q13 || !Q13.page) Q13 = { page: p13PageOf(q.s, q.a) };
+  const pg = Q13.page, j = qJuzOf(...locSA(P13.first[pg] || 1001001).slice(0, 2));
+  const vw = Math.min(window.innerWidth, 620), vh = window.innerHeight, W = Math.round(vw - 28), H = Math.max(320, vh - 58 - 50 - 26), lh = Math.floor(H / 13);
+  const fs = Math.min(lh / 1.75, W / 8.6);
+  const head = P13.pages[pg].find(l => l[1] === 1), first = locSA(P13.first[pg] || 1001001);
+  const sname = head ? head[3] : first[0];
+  return `<div class="qm-wrap">
+    <header class="q-top"><button class="x" id="qclose" aria-label="Close the Qur'an">${ICON.back}</button>
+      <button class="q-title" id="qgo" aria-label="Go to a surah, juz or page"><b>${esc(QS_NAMES[sname - 1])}</b><span>Juz ${j} · page ${pg} of ${P13.n}</span></button>
+      <div class="q-tools"><button class="q-tb ${q.tj ? "on" : ""}" id="qtj" aria-pressed="${q.tj}" aria-label="Tajweed colours">${QICON.tj}</button><button class="q-tb" id="qtr" aria-label="Show the translation">${QICON.tr}</button><button class="q-tb q-lines" id="qlines" aria-label="Lines on a page: 13. Tap for 15">13</button><button class="q-tb" id="qbmk" aria-label="Bookmarks">${QICON.bm}</button></div></header>
+    <div class="qm-stage"><div class="qm-frame" style="width:${W + 12}px;height:${lh * 13 + 12}px">
+      <div class="q13-page" id="q13p" dir="rtl" lang="ar" style="width:${W}px;height:${lh * 13}px;--lh:${lh}px;font-size:${fs.toFixed(1)}px">${P13.pages[pg].map(q13Line).join("")}</div></div></div>
+    <footer class="qm-foot"><button class="q-tb" id="qmnext" aria-label="Next page">‹</button><span aria-live="polite">${pg} / ${P13.n}</span><button class="q-tb" id="qmprev" aria-label="Previous page">›</button>${q.tj ? `<button class="q-leg-mini" id="qleg">${QICON.tj} Colours</button>` : ""}</footer>
+    <div class="q-bar" id="qbar" hidden></div></div>`;
+}
+function bindQ13(app){
+  if (!P13) return; const q = QR(), page = app.querySelector("#q13p"); if (!page) return;
+  // a line too long for this screen is drawn a little smaller, so every line keeps its words
+  const base = parseFloat(page.style.fontSize);
+  const fit = () => { const L = [...page.querySelectorAll(".q13-l:not(.q13-head)")]; page.style.fontSize = base + "px"; L.forEach(l => l.style.fontSize = "");
+    // one size for the page, set so most lines fit as they are; the few longer lines are drawn a touch smaller
+    const r = L.map(l => Math.min(1, l.clientWidth / Math.max(1, l.scrollWidth))).sort((a, b) => a - b), k = r[Math.floor(r.length * 0.3)] || 1;
+    page.style.fontSize = (base * k).toFixed(2) + "px";
+    L.forEach(l => { const sw = l.scrollWidth, cw = l.clientWidth; if (sw > cw + 1) l.style.fontSize = (parseFloat(getComputedStyle(l).fontSize) * cw / sw * 0.99).toFixed(2) + "px"; }); };
+  fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  const first = locSA(P13.first[Q13.page] || 1001001); if (!view.flash) { q.s = first[0]; q.a = first[1]; save(); }
+  const turn = d => { const n = Q13.page + d; if (n < 1 || n > P13.n) return; Q13.page = n; const f = locSA(P13.first[n] || 1001001); q.s = f[0]; q.a = f[1]; save(); HAPTIC();
+    page.classList.remove("q13-in-l", "q13-in-r"); render(); const np = document.getElementById("q13p"); if (np) np.classList.add(d > 0 ? "q13-in-l" : "q13-in-r"); };
+  let x0 = null, y0 = null;
+  page.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  page.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) { page.dataset.swiped = "1"; turn(dx > 0 ? 1 : -1); } }, { passive: true });
+  app.querySelector("#qmnext").onclick = () => turn(1); app.querySelector("#qmprev").onclick = () => turn(-1);
+  document.onkeydown = e => { if (view.name !== "quran" || QR().tr || document.querySelector(".q-sheet")) return; if (e.key === "ArrowLeft") turn(1); if (e.key === "ArrowRight") turn(-1); };
+  const mark = (s, a, c, on) => page.querySelectorAll(`.qa[data-qs="${s}"][data-qa="${a}"]`).forEach(e => e.classList.toggle(c, on));
+  page.querySelectorAll(".qa").forEach(el => { el.tabIndex = -1; el.onclick = () => { if (page.dataset.swiped) return; const s = +el.dataset.qs, a = +el.dataset.qa; q.s = s; q.a = a; save();
+    page.querySelectorAll(".qa.sel").forEach(e => e.classList.remove("sel")); mark(s, a, "sel", true); qVerseMenu(s, a); }; });
+  page.querySelectorAll(".q13-end").forEach(el => { el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", `Verse ${el.dataset.qs}:${el.dataset.qa}`); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  if (view.flash) { const [s, a] = [q.s, q.a]; mark(s, a, "sel", true); setTimeout(() => mark(s, a, "sel", false), 1600); view.flash = 0; }
+  const t = (id, f) => { const b = app.querySelector(id); if (b) b.onclick = f; };
+  t("#qgo", () => qGoTo("s")); t("#qbmk", qBookmarks); t("#qleg", qLegend); t("#qclose", () => { qAudioStop(); go_back(); });
+  t("#qtj", () => { q.tj = !q.tj; save(); render(); });
+  t("#qtr", () => { q.tr = true; save(); Q13 = null; go2({ name: "quran", s: q.s }); setTimeout(() => document.getElementById("qa-" + q.a)?.scrollIntoView({ block: "center" }), 60); });
+  t("#qlines", () => { q.lines = 15; save(); QPG = null; render(); toast("15 lines a page, flowing. Tap again for the 13-line muṣḥaf."); });
+  qBar(); if (QA) mark(QA.s, QA.a, "playing", true);
+}
+window.addEventListener("resize", () => { if (view.name === "quran" && !QR().tr && (QR().lines || 13) === 13 && P13) { clearTimeout(_qmResize); _qmResize = setTimeout(() => render(), 250); } });
+
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=b1fbe8265f");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=0fa2eff915");</script></body>
 </html>
