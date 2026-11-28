@@ -1093,6 +1093,24 @@ bdi.saw.saw-long{white-space:normal;display:inline;line-height:1.9;font-size:1.1
 @keyframes q13l{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}@keyframes q13r{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.q13-in-l,.q13-in-r{animation:none}}
 .qm-foot{position:relative}.q-leg-mini{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;font-size:.78rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}.q-leg-mini svg{width:16px;height:16px}
+.q13-short{justify-content:center;align-items:center}
+.q13-orn{width:86%;padding:calc(var(--lh)*.35) 5%;border:3px double #B8962E;border-radius:22px;outline:1px solid #DCC77A;outline-offset:5px;background:radial-gradient(ellipse at center,#FFFDF5 55%,#FBF4DE 100%)}
+.q13-orn .q13-l{padding:0}
+.q-index{margin-top:10px;max-height:62vh;overflow-y:auto;overscroll-behavior:contain}
+.q-ix-h{position:sticky;top:0;z-index:1;background:var(--surface);padding:10px 4px 6px;font-size:.78rem;font-weight:700;color:#1F6B47;border-bottom:1px solid var(--line)}
+.q-ix{display:flex;align-items:center;gap:12px;width:100%;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.q-ix:hover,.q-ix:focus-visible{background:color-mix(in srgb,#1F6B47 6%,transparent)}
+.q-ix.cur{background:color-mix(in srgb,#C9A227 14%,transparent)}
+.q-star{position:relative;flex:none;width:38px;height:38px;display:grid;place-items:center}
+.q-star svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#B8962E;stroke-width:1.6}
+.q-star b{position:relative;font-size:.78rem;font-variant-numeric:tabular-nums}
+.q-ix-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.q-ix-t b{font-size:.96rem;font-weight:600}
+.q-ix-t span{font-size:.75rem;color:var(--muted)}
+.q-ix-ar{font-family:"IndoPak","Amiri",serif;font-size:1.25rem;color:#1F6B47;white-space:nowrap}
+.q-ix-p{flex:none;min-width:2.4em;text-align:right;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme:dark){.q-ix-h,.q-ix-ar{color:#7FCBA4}}
+:root[data-theme=dark] .q-ix-h,:root[data-theme=dark] .q-ix-ar{color:#7FCBA4}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -7167,20 +7185,28 @@ function qVerseMenu(s, a){
         (navigator.share ? navigator.share({ text: t }).catch(() => {}) : navigator.clipboard.writeText(t).then(() => toast("Copied")).catch(() => {})); }
     }));
 }
+// search key: no spaces, marks or dashes, and common spellings folded (Yaseen, Yasin, Yā Sīn all match)
+const qSq = x => norm(x).toLowerCase().replace(/^(al|an|ar|as|at|ad|az|ash|adh)[-\s]/, "").replace(/[^a-z0-9\u0621-\u064a]/g, "").replace(/ee|ii/g, "i").replace(/aa/g, "a").replace(/oo|uu|ou/g, "u").replace(/(.)\1/g, "$1").replace(/(.)h$/, "$1");
 function qGoTo(tab){
   tab = tab || "s";
   const q = QR(), filt = (view.qf || "").toLowerCase();
   const tabs = `<div class="seg" role="tablist">${[["s", "Surah"], ["j", "Juz"], ["p", "Page"]].map(([k, l]) => `<button role="tab" class="${tab === k ? "on" : ""}" aria-selected="${tab === k}" data-qtab="${k}">${l}</button>`).join("")}</div>`;
   let body = "";
-  if (tab === "s") body = `<input class="q-find" id="qfind" type="search" placeholder="Find a surah, e.g. Yasin or 36" aria-label="Find a surah"><div class="stack q-list" id="qslist">${QDATA.meta.s.map((m, i) => `<button class="item q-si" data-qs="${i + 1}" data-k="${norm(QS_NAMES[i] + " " + m[0] + " " + m[1] + " " + (i + 1))}"><span class="q-num">${i + 1}</span><span style="flex:1;min-width:0"><span class="t">${esc(QS_NAMES[i])}</span><span class="s" style="display:block">${esc(m[1])} · ${m[4]} verses</span></span><span class="ar q-si-ar" lang="ar">${esc(m[2].replace(/^سُوْرَةُ\s*/, ""))}</span></button>`).join("")}</div>`;
-  if (tab === "j") body = `<div class="q-grid">${QDATA.meta.juz.map(([s, a], i) => `<button class="q-cell" data-qj="${s}:${a}"><b>${i + 1}</b><span>${esc(QS_NAMES[s - 1])} ${a}</span></button>`).join("")}</div>`;
+
+
   const m13 = (q.lines || 13) === 13 && P13, NP = m13 ? P13.n : 604, curP = m13 ? (Q13 ? Q13.page : p13PageOf(q.s, q.a)) : qPageOf(+view.s || q.s, q.a);
+  const pageOf = (s2, a2) => m13 ? p13PageOf(s2, a2) : qPageOf(s2, a2), star = n => `<span class="q-star" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 2l5.2 5.6 7.5-.3-.3 7.5L38 20l-5.6 5.2.3 7.5-7.5-.3L20 38l-5.2-5.6-7.5.3.3-7.5L2 20l5.6-5.2-.3-7.5 7.5.3z"/></svg><b>${n}</b></span>`;
+  const curL = m13 ? locSA(P13.first[curP] || 1001001) : [+view.s || q.s, q.a], curS = curL[0];
+  if (tab === "s") { let lastJ = 0; body = `<input class="q-find" id="qfind" type="search" placeholder="Find a surah, e.g. Yasin or 36" aria-label="Find a surah"><div class="q-index" id="qslist">${QDATA.meta.s.map((m, i) => { const jz = qJuzOf(i + 1, 1), hd = jz !== lastJ ? `<div class="q-ix-h" data-jh="${jz}">Juz ${jz}</div>` : ""; lastJ = jz;
+    return hd + `<button class="q-ix q-si${i + 1 === curS ? " cur" : ""}" data-qs="${i + 1}" data-j="${jz}" data-k="${qSq(QS_NAMES[i]) + "|" + qSq(m[0]) + "|" + qSq(m[1]) + "|" + qSq(m[2]) + "|" + (i + 1) + "|"}">${star(i + 1)}<span class="q-ix-t"><b>${esc(QS_NAMES[i])}</b><span>${m[3] === "Mecca" ? "Makkī" : "Madanī"} · ${m[4]} verses</span></span><span class="q-ix-ar" lang="ar" dir="rtl">${esc(m[2].replace(/^سُوْرَةُ\s*/, ""))}</span><span class="q-ix-p">${pageOf(i + 1, 1)}</span></button>`; }).join("")}</div>`; }
+  if (tab === "j") { const cj = qJuzOf(curL[0], curL[1]); body = `<div class="q-index">${QDATA.meta.juz.map(([s2, a2], i) => `<button class="q-ix${i + 1 === cj ? " cur" : ""}" data-qj="${s2}:${a2}">${star(i + 1)}<span class="q-ix-t"><b>Juz ${i + 1}</b><span>${esc(QS_NAMES[s2 - 1])} ${s2}:${a2}</span></span><span class="q-ix-ar" lang="ar" dir="rtl">${esc(QDATA.ar[s2 - 1][a2 - 1].split(/\s+/).slice(0, 2).join(" "))}</span><span class="q-ix-p">${pageOf(s2, a2)}</span></button>`).join("")}</div>`; }
   if (tab === "p") body = `<label class="small muted" for="qpage">${m13 ? "Page of the 13-line muṣḥaf" : "Page of the Madani muṣḥaf"} (1 to ${NP})</label><div class="row" style="gap:8px;margin-top:6px"><input id="qpage" type="number" min="1" max="${NP}" inputmode="numeric" class="q-find" style="flex:1" value="${curP}"><button class="btn" id="qpgo" style="width:auto">Go</button></div>`;
-  qSheet(`<h2>Go to</h2>${tabs}${body}`, (d, close) => {
+  qSheet(`<h2>Contents</h2>${tabs}${body}`, (d, close) => {
     d.querySelectorAll("[data-qtab]").forEach(b => b.onclick = () => { close(); qGoTo(b.dataset.qtab); });
     d.querySelectorAll("[data-qs]").forEach(b => b.onclick = () => { close(); qOpen(+b.dataset.qs, 1); });
     d.querySelectorAll("[data-qj]").forEach(b => b.onclick = () => { close(); const [s, a] = b.dataset.qj.split(":").map(Number); qOpen(s, a); });
-    const f = d.querySelector("#qfind"); if (f) f.oninput = () => { const v = norm(f.value).trim(); d.querySelectorAll(".q-si").forEach(x => x.hidden = v && !x.dataset.k.includes(v)); };
+    const f = d.querySelector("#qfind"); if (f) f.oninput = () => { const v = qSq(f.value); d.querySelectorAll(".q-si").forEach(x => x.hidden = v && !(/^\d+$/.test(v) ? x.dataset.k.includes("|" + v + "|") : x.dataset.k.includes(v))); d.querySelectorAll(".q-ix-h").forEach(h => h.hidden = !d.querySelector(`.q-si[data-j="${h.dataset.jh}"]:not([hidden])`)); };
+    const cur = d.querySelector(".q-ix.cur"); if (cur) cur.scrollIntoView({ block: "center" });
     const pg = d.querySelector("#qpgo"); if (pg) pg.onclick = () => { const n = Math.min(NP, Math.max(1, +d.querySelector("#qpage").value || 1)); close();
       if (m13) { Q13 = { page: n }; const f = locSA(P13.first[n] || 1001001); q.s = f[0]; q.a = f[1]; save(); go({ name: "quran", s: f[0], t: Date.now() }); return; }
       const [s, a] = QDATA.meta.page[n - 1]; qOpen(s, a); };
@@ -7350,7 +7376,7 @@ function qP13View(){
       <button class="q-title" id="qgo" aria-label="Go to a surah, juz or page"><b>${esc(QS_NAMES[sname - 1])}</b><span>Juz ${j} · page ${pg} of ${P13.n}</span></button>
       <div class="q-tools"><button class="q-tb ${q.tj ? "on" : ""}" id="qtj" aria-pressed="${q.tj}" aria-label="Tajweed colours">${QICON.tj}</button><button class="q-tb" id="qtr" aria-label="Show the translation">${QICON.tr}</button><button class="q-tb q-lines" id="qlines" aria-label="Lines on a page: 13. Tap for 15">13</button><button class="q-tb" id="qbmk" aria-label="Bookmarks">${QICON.bm}</button></div></header>
     <div class="qm-stage"><div class="qm-frame" style="width:${W + 12}px;height:${lh * 13 + 12}px">
-      <div class="q13-page" id="q13p" dir="rtl" lang="ar" style="width:${W}px;height:${lh * 13}px;--lh:${lh}px;font-size:${fs.toFixed(1)}px">${P13.pages[pg].map(q13Line).join("")}</div></div></div>
+      <div class="q13-page${P13.pages[pg].length < 13 ? " q13-short" : ""}" id="q13p" dir="rtl" lang="ar" style="width:${W}px;height:${lh * 13}px;--lh:${lh}px;font-size:${fs.toFixed(1)}px">${P13.pages[pg].length < 13 ? `<div class="q13-orn">${P13.pages[pg].map(q13Line).join("")}</div>` : P13.pages[pg].map(q13Line).join("")}</div></div></div>
     <footer class="qm-foot"><button class="q-tb" id="qmnext" aria-label="Next page">‹</button><span aria-live="polite">${pg} / ${P13.n}</span><button class="q-tb" id="qmprev" aria-label="Previous page">›</button>${q.tj ? `<button class="q-leg-mini" id="qleg">${QICON.tj} Colours</button>` : ""}</footer>
     <div class="q-bar" id="qbar" hidden></div></div>`;
 }
@@ -7388,5 +7414,5 @@ function bindQ13(app){
 window.addEventListener("resize", () => { if (view.name === "quran" && !QR().tr && (QR().lines || 13) === 13 && P13) { clearTimeout(_qmResize); _qmResize = setTimeout(() => render(), 250); } });
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=6aef4d6b47");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=d9068274a4");</script></body>
 </html>
