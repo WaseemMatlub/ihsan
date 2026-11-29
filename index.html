@@ -1159,6 +1159,33 @@ bdi.saw.saw-long{white-space:normal;display:inline;line-height:1.9;font-size:1.1
 .mx-head .mx-hs{font-size:.9em}
 .mx-run{font-size:11.5px}
 .mx-run .mx-r1{flex:0 1 auto;min-width:0;overflow:hidden}
+.qsd-row{align-items:center}
+.qsd-ar{flex:none;width:4.4em;font-family:var(--arabic);font-size:1rem;line-height:1.3;color:var(--brand);text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.qsd-ar[lang=tr]{font-family:inherit;font-size:.72rem;font-style:italic}
+.qsd-arh{font-family:var(--arabic);font-size:calc(1.35rem * var(--arz,1));margin:0 0 6px;color:var(--brand)}
+.qsd-arh[lang=tr]{font-family:inherit;font-size:1rem;font-style:italic}
+.qsd-ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.qsd-tg{display:flex;gap:6px}
+.qsd-card{margin-top:12px}
+.qsd-h{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 6px;text-align:center;font-size:1rem}
+.qsd-h span{font-family:var(--arabic);font-size:1.25rem;color:var(--brand)}
+.qsd-h small{font-size:.78rem;color:var(--muted);font-weight:500}
+.qsd-v{position:relative;padding:12px 0 12px;border-bottom:1px solid var(--line)}
+.qsd-v:last-child{border-bottom:0}
+.qsd-n{position:absolute;left:0;top:12px;font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.qsd-pair{display:grid;width:100%;box-sizing:border-box;grid-template-columns:1fr 1fr;column-gap:1.2em;row-gap:2px;padding:0 0 0 1.4em}
+.qsd-pair span{text-align:justify;text-align-last:justify}
+.qsd-ar.qsd-pair,.qsd-pair.qsd-ar,.qsd-pair.qsd-ur{font-family:var(--arabic);font-size:calc(1.32rem * var(--arz,1));line-height:2.05}
+.qsd-pair.qsd-ur{line-height:2.2}
+.qsd-pair.qsd-tr{grid-template-columns:1fr;font-size:calc(1.02rem * var(--arz,1));line-height:1.55;font-weight:600}
+.qsd-pair.qsd-tr span{text-align:left;text-align-last:auto}
+.qsd-pair.qsd-tr span+span{padding-left:1.4em}
+.qsd-rd{margin:4px 0 0 1.4em;font-size:.86rem;font-style:italic;color:var(--ink)}
+.qsd-en{margin:4px 0 0 1.4em;font-size:.9rem;color:var(--muted);line-height:1.5}
+.qsd-ref{display:block;width:100%;box-sizing:border-box;margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand) 8%,transparent)}
+.qsd-ref .qsd-pair{padding:0}.qsd-ref .qsd-en{margin-left:0}
+@media (max-width:420px){.qsd-pair.qsd-ar,.qsd-pair.qsd-ur{grid-template-columns:1fr}.qsd-pair.qsd-ar span,.qsd-pair.qsd-ur span{text-align:right;text-align-last:auto}.qsd-pair.qsd-ar span+span,.qsd-pair.qsd-ur span+span{padding-right:1.6em}}
+.qsd-arl{display:block;font-family:var(--arabic);font-size:1.05rem;line-height:1.6;color:var(--brand);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qsd-arl[lang=tr]{font-family:inherit;font-size:.82rem;font-style:italic;text-align:left}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -1645,7 +1672,7 @@ if (streakGap() > 2 || (streakGap() === 2 && S.frozeWk === weekId(today()))) { i
 // a streak lives while you do something each day; one missed day a week is forgiven
 const liveStreak = () => { const g = streakGap(); return g <= 1 || (g === 2 && S.frozeWk !== weekId(today())) ? S.streak : 0; };
 // a minute with the Qur'an, a book, du'as, salawat or dhikr keeps the streak, as well as lessons and flashcards
-const STREAK_VIEWS = new Set(["quran", "read", "duas", "guide", "story", "dalail", "salawat", "tasbih", "qaida", "stories", "unit"]);
+const STREAK_VIEWS = new Set(["quran", "qasaid", "read", "duas", "guide", "story", "dalail", "salawat", "tasbih", "qaida", "stories", "unit"]);
 let _stT = null;
 function streakTimer(){ clearTimeout(_stT); if (streakToday() || !STREAK_VIEWS.has(view.name)) return; const v = view.name;
   _stT = setTimeout(() => { if (view.name === v && !streakToday() && document.visibilityState === "visible") { touchDay(1); toast(`Day ${S.streak} of your streak. May Allah make it constant.`); if (typeof appBadge === "function") appBadge(); } }, 45000); }
@@ -3413,6 +3440,7 @@ function toolsView(){
       ${row('data-go="salawat"', "salawat", "Salawat", "Send blessings on the Prophet ﷺ, with a counter for each")}
       ${row('data-dua="daily"', "book", "Daily du'as", "Daily du'as, the du'as of the Prophets عليهم السلام and more")}
       ${row('data-go="dalail"', "book", "Dala'il al-Khayrat", "Imam al-Jazuli's daily portion of salawat")}
+      ${row('data-go="qasaid"', "book", "Qasida Collection", "Qasidas, naʿts and mevlid in praise of the Prophet ﷺ, with English")}
       ${row('data-go="tasbih"', "beads", "Tasbih counter", "Tap to count your dhikr, with a target and a gentle buzz")}</div>
     <p class="label">Study</p><div class="stack">
       ${row('data-go="stories"', "book", "Stories", "The Prophet ﷺ, the Prophets عليهم السلام and the awliya, from the classical books")}
@@ -4017,6 +4045,7 @@ function bindTasbih(){
 }
 function toolsRender(app){
   if (view.name === "dalail") { app.innerHTML = dalailView(view.n, view.x); return true; }
+  if (view.name === "qasaid") { app.innerHTML = qasaidView(view.id); return true; }
   if (view.name === "duas") { app.innerHTML = duasView(view.sec); return true; }
   if (view.name === "tools") app.innerHTML = toolsView();
   else if (view.name === "guide") app.innerHTML = guideView(view.id);
@@ -4038,6 +4067,7 @@ function toolsRender(app){
   return true;
 }
 function toolsBind(app){
+  if (view.name === "qasaid") bindQasaid(app);
   app.querySelectorAll("[data-dua]").forEach(b => b.onclick = () => { go({ name:"duas", sec:b.dataset.dua }); });
   app.querySelectorAll("[data-hizb]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-disabled")) return toast("This part is being typed in. Coming soon."); go({ name:"dalail", n:+b.dataset.hizb }); window.scrollTo(0,0); });
   app.querySelectorAll("[data-dlx]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-disabled")) return toast("This section is being typed in from a printed edition. Coming soon."); go({ name:"dalail", x:b.dataset.dlx }); });
@@ -7483,6 +7513,38 @@ function bindQ13(app){
 }
 window.addEventListener("resize", () => { if (view.name === "quran" && !QR().tr && (QR().lines || 13) === 13 && P13) { clearTimeout(_qmResize); _qmResize = setTimeout(() => render(), 250); } });
 
+// ===== Qasida Collection: Arabic qasidas, Urdu naʿts and Turkish mevlid, with English =====
+let QSD = null;
+const loadQasaid = async () => QSD || (QSD = await fetchJSON("data/qasaid.json"));
+function qsdOpts(){ const o = S.qsd || (S.qsd = { en: true, rd: true }); return o; }
+function qasaidView(id){
+  if (!QSD) { loadQasaid().then(() => { if (view.name === "qasaid") render(); }).catch(() => {}); return shell(`<p class="muted">Opening the collection…</p>`); }
+  const P = QSD.poems;
+  if (!id) return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1 style="margin-bottom:4px">Qasida Collection</h1>
+    <p class="muted" style="margin:0 0 14px">Poems in praise of the Prophet ﷺ to read and recite, each with an English translation.</p>
+    ${QSD.langs.map(([l, name]) => { const ps = P.filter(p => p.lang === l); return ps.length ? `<p class="label">${esc(name)}</p><div class="stack">${ps.map(p => `<button class="item qsd-row" data-qsd="${p.id}"><span style="flex:1;min-width:0"><span class="t">${esc(p.t)}</span><br><span class="qsd-arl" lang="${p.lang === "tr" ? "tr" : p.lang}" dir="${p.lang === "tr" ? "ltr" : "rtl"}">${esc(p.ar)}</span><span class="s">${esc(p.by)}${p.hon ? ` <bdi class="hon" lang="ar">${p.hon}</bdi>` : ""} · ${p.parts.reduce((n, x) => n + x.v.length, 0)} verses</span></span><span aria-hidden="true">›</span></button>`).join("")}</div>` : ""; }).join("")}
+    <p class="small muted" style="margin-top:18px">Every poem here was written centuries ago and is free to share. The English is our own and is checked by our teachers.</p>`);
+  const p = P.find(x => x.id === id); if (!p) return shell(`<button class="back" data-go="qasaid">${ICON.back} Qasida Collection</button><p class="muted">This poem isn't in the collection.</p>`);
+  const o = qsdOpts(), rtl = p.lang !== "tr", lang = p.lang === "tr" ? "tr" : p.lang;
+  let n = 0;
+  const verse = v => { n++; return `<div class="qsd-v" id="qv${n}"><span class="qsd-n" aria-hidden="true">${n}</span>
+      <div class="qsd-pair qsd-${p.lang}" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}"><span>${esc(v[0])}<b hidden> ، </b></span><span>${esc(v[1])}</span></div>
+      ${tlOn() && v[2] ? `<p class="qsd-rd">${esc(v[2])}</p>` : ""}${o.en ? `<p class="qsd-en">${esc(v[3])}</p>` : ""}</div>`; };
+  const ref = p.refrain ? `<div class="qsd-ref"><div class="qsd-pair qsd-${p.lang}" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}"><span>${esc(p.refrain[0])}<b hidden> ، </b></span><span>${esc(p.refrain[1])}</span></div>${o.en ? `<p class="qsd-en">${esc(p.refrain[2])}</p>` : ""}</div>` : "";
+  return shell(`<button class="back" data-go="qasaid">${ICON.back} Qasida Collection</button>
+    <h1 style="margin-bottom:2px">${esc(p.t)}</h1><p class="qsd-arh" lang="${lang}" dir="${rtl ? "rtl" : "ltr"}">${esc(p.ar)}</p>
+    <p class="small muted" style="margin:0 0 8px">${esc(p.by)}${p.hon ? ` <bdi class="hon" lang="ar">${p.hon}</bdi>` : ""}${p.d ? ` (${esc(p.d)})` : ""}${p.sub ? ` · ${esc(p.sub)}` : ""}</p>
+    <p class="small" style="margin:0 0 12px">${esc(p.intro)}</p>
+    <div class="qsd-ctl">${p.lang === "tr" ? arSizeCtl().replace(tlSwitch(), "").replace("Arabic size", "Text size") : arSizeCtl()}<div class="qsd-tg"><button class="chip ${o.en ? "on" : ""}" id="qsden" aria-pressed="${o.en}">English</button></div></div>
+    ${p.refrain ? `<p class="small muted" style="margin:6px 0 0">Refrain, sung between the verses:</p>${ref}` : ""}
+    ${p.parts.map(x => `<section class="card pad qsd-card">${x.h ? `<h2 class="qsd-h"><span lang="${lang}" dir="${rtl ? "rtl" : "ltr"}">${esc(x.h)}</span>${x.hen ? `<small>${esc(x.hen)}</small>` : ""}</h2>` : ""}${x.v.map(verse).join("")}</section>`).join("")}`);
+}
+function bindQasaid(app){
+  app.querySelectorAll("[data-qsd]").forEach(b => b.onclick = () => go({ name: "qasaid", id: b.dataset.qsd }));
+  const t = (sel, k) => { const b = app.querySelector(sel); if (b) b.onclick = () => { qsdOpts()[k] = !qsdOpts()[k]; save(); render(); }; };
+  t("#qsden", "en"); bindArSize();
+}
+
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=5f2febd8b0");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=2c2f116dcc");</script></body>
 </html>
