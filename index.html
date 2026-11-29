@@ -4966,7 +4966,7 @@ function todayCard(){
           due || Object.keys(S.rv||{}).length ? `id="rvgo"` : "")}
       <li class="${t.practice ? "ok" : ""}"><div class="td-row td-sal"><button class="td-main" data-go="salawat">${pic(art(["oasis", "dome", "gold", 0]), t.practice)}
         <span class="td-m"><b>Salawat</b><span class="td-s" id="td-sals">${salSub()}</span></span></button>
-        <button class="td-quick sal-ring" data-salq aria-label="Send one salawat. ${salToday()} today" style="--p:${Math.min(1, salToday() / SAL_DAILY)}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rg-bg"/><circle cx="24" cy="24" r="21" class="rg-fg" pathLength="100"/></svg><b id="td-salc">${salToday() || "+1"}</b></button></div></li>
+        <button class="td-quick sal-ring" data-salq aria-label="Send one salawat. ${salToday()} today" style="--p:${Math.min(1, salToday() / SAL_DAILY)}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rg-bg"/><circle cx="24" cy="24" r="21" class="rg-fg" pathLength="100"/></svg><b id="td-salc">${salToday() || "Tap"}</b></button></div></li>
     </ol></section>`;
 }
 document.addEventListener("click", e => { if (e.target.closest("#rvgo")) startReview();
@@ -7653,5 +7653,5 @@ function bindQasaid(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=1361258928");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=3b8ffe383a");</script></body>
 </html>
