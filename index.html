@@ -752,7 +752,7 @@ nav.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .td-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
 .td-head h2{margin:0;font-size:1.25rem}.td-date{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
 .td-all .td-date{color:var(--brand);font-weight:600}
-.td-ring{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center}.td-ring svg{position:absolute;inset:0}.td-ring b{font-size:.78rem;font-variant-numeric:tabular-nums}
+.td-quick.td-ring{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center}.td-ring svg{position:absolute;inset:0}.td-ring b{font-size:.78rem;font-variant-numeric:tabular-nums}
 .td-bar{display:none}
 .td-pic{position:relative;flex:none;width:52px;height:52px;border-radius:14px;overflow:visible}
 .td-pic img{width:52px;height:52px;border-radius:14px;object-fit:cover;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
@@ -1196,6 +1196,20 @@ a.qref{color:var(--brand);text-decoration:underline;text-decoration-thickness:1p
 .mf-ar summary{cursor:pointer;color:var(--muted)}
 .sr-ico:has(svg[data-full]){background:none;overflow:hidden}.sr-ico svg[data-full]{width:100%;height:100%}
 .qsd-row{display:flex;width:100%;text-align:left}.qsd-tx{display:block;flex:1 1 auto;width:100%;min-width:0}.qsd-tx .t,.qsd-tx .s{white-space:normal}
+.sr-ico.sr-art{width:46px;height:46px;border-radius:12px;background:none;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}.sr-ico.sr-art img{width:100%;height:100%;object-fit:cover;display:block}.item.tool:has(.sr-art),.item.tool:has(svg[data-full]){grid-template-columns:46px 1fr auto}.sr-ico:has(svg[data-full]){width:46px;height:46px;border-radius:12px}
+.nw{white-space:nowrap}
+.td-quick.sal-ring{position:relative;flex:none;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--brand) 9%,var(--surface));color:var(--brand);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sal-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.sal-ring .rg-bg{fill:none;stroke:color-mix(in srgb,var(--brand) 16%,transparent);stroke-width:3.5}
+.sal-ring .rg-fg{fill:none;stroke:#C9A227;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:calc(var(--p,0) * 100) 100;transition:stroke-dasharray .35s ease}
+.td-quick.sal-ring b{position:relative;color:var(--brand);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.sal-ring:active{transform:scale(.94)}
+.sal-ring.pop b{animation:tdpop .32s ease}
+@keyframes tdpop{40%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.td-ring.pop b{animation:none}.td-ring .rg-fg{transition:none}}
+.td-list li .td-quick.sal-ring b,.td-list li.ok .td-quick.sal-ring b{color:var(--ink)}
+.welcome #ob-next,.welcome #begin{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.16),0 -10px 0 8px color-mix(in srgb,var(--bg,#FBF8F1) 0%,transparent)}
+@media (max-height:740px){.ob-logo{width:96px;margin:0 auto 8px}}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -1891,6 +1905,7 @@ const ARCH = (w=170) => `<svg class="arch" viewBox="0 0 200 240" width="${w}" ar
   <path class="ob-star" d="M100.0 72.0 L105.0 88.0 L119.8 80.2 L112.0 95.0 L128.0 100.0 L112.0 105.0 L119.8 119.8 L105.0 112.0 L100.0 128.0 L95.0 112.0 L80.2 119.8 L88.0 105.0 L72.0 100.0 L88.0 95.0 L80.2 80.2 L95.0 88.0Z" fill="#E2C27A"/>
   <text x="100" y="186" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="25" fill="#E2C27A" direction="rtl">دار الصديق</text><text x="100" y="214" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="19" fill="#E2C27A" direction="rtl">الأكبر</text></svg>`;
 let OB = { step:1 };
+let RD_MORE = false;   // the reader's Display options, folded away until asked for
 function welcomeView(){
   const dots = `<div class="ob-dots" aria-hidden="true">${[1,2,3].map(k => `<i class="${k===OB.step?"on":""}"></i>`).join("")}</div>`;
   if (OB.step === 1) return `<div class="welcome"><div class="welcome-in"><div class="ob-logo">${ICON.logo.replace('width="56" height="56"', 'width="132" height="132"')}</div>
@@ -2695,9 +2710,10 @@ function readView(b, i){
       ${hasAr(s.h)?`<h2 class="ar" style="text-align:right;font-size:1.5rem;margin:4px 0 2px">${esc(s.h)}</h2>`:`<h2 style="font-size:1.25rem;margin:4px 0 2px">${esc(s.h)}</h2>`}${s.he?`<p class="muted" style="margin:0 0 8px">${esc(s.he)}</p>`:""}
       <div class="tools" style="margin:6px 0 10px">${enBook ? "" : `<button class="tool listen ${AUD.on?"on":""}" id="listen">${AUD.on?ICON.pause+" Pause":ICON.play+" Listen"}</button>`}
         ${/[\u064B-\u0652]/.test(ar.join(" ").slice(0, 400)) ? `<button class="tool ${tlOn()?"on":""}" id="tg-tl" aria-pressed="${tlOn()}">Aa Transliteration</button>` : ""}${s.en?`<button class="tool ${P.english?"on":""}" id="tg-e">EN English</button>`:""}
-        <button class="tool ${P.book !== false ? "on" : ""}" id="tg-book" aria-pressed="${P.book !== false}">Page view</button><button class="tool ${P.uk ? "on" : ""}" id="tg-uk" aria-pressed="${!!P.uk}">New words</button><button class="tool" id="tg-font" aria-label="Arabic font: ${(P.font || "naskh") === "naskh" ? "clear Naskh" : "Amiri"}. Tap to change">${(P.font || "naskh") === "naskh" ? "Font: clear" : "Font: Amiri"}</button><button class="tool" id="fsdn" aria-label="Smaller text">A−</button><button class="tool" id="fsup" aria-label="Larger text">A+</button>
+        <button class="tool ${RD_MORE ? "on" : ""}" id="tg-more" aria-expanded="${RD_MORE}" aria-controls="rd-more">${ICON.gear ? ICON.gear.replace("<svg", '<svg width="15" height="15"') : ""} Display</button></div>
+      <div class="tools rd-more" id="rd-more" style="margin:-4px 0 10px" ${RD_MORE ? "" : "hidden"}><button class="tool ${P.book !== false ? "on" : ""}" id="tg-book" aria-pressed="${P.book !== false}">Page view</button><button class="tool ${P.uk ? "on" : ""}" id="tg-uk" aria-pressed="${!!P.uk}">New words</button><button class="tool" id="tg-font" aria-label="Arabic font: ${(P.font || "naskh") === "naskh" ? "clear Naskh" : "Amiri"}. Tap to change">${(P.font || "naskh") === "naskh" ? "Font: clear" : "Font: Amiri"}</button><button class="tool" id="fsdn" aria-label="Smaller text">A−</button><button class="tool" id="fsup" aria-label="Larger text">A+</button>
         ${AUD.on?`<button class="tool" id="rate">${P.rate}× speed</button>`:""}</div>
-      ${S.dictUsed && hlEntries().length ? "" : `<p class="small muted" style="margin:0 0 8px">Tip: tap a word to look it up. Press and hold, then select words to highlight them or add a note. Pin a sticky note to any page.</p>`}${typeof stickyHtml === "function" ? stickyHtml(b.id, i) : ""}${P.book !== false
+      ${(S.dictUsed && hlEntries().length) || (S.rdTips || 0) > 12 ? "" : `<p class="small muted" style="margin:0 0 8px">Tip: tap a word to look it up. Press and hold, then select words to highlight them or add a note. Pin a sticky note to any page.</p>`}${typeof stickyHtml === "function" ? stickyHtml(b.id, i) : ""}${P.book !== false
       ? `<article class="paper ${READ_TURN ? "turn-" + READ_TURN : ""} fs${P.size}" aria-label="Page ${i+1} of ${T.sections.length}"><p class="pp-run">${esc(b.title)}${s.parent ? ` · <span class="${hasAr(s.parent) ? "ar" : ""}">${esc(s.parent)}</span>` : ""}</p>${paras}<p class="pp-num">${(i+1).toLocaleString()}</p></article>`
       : `<div class="card fs${P.size}">${paras}</div>`}${toolRow(key,false)}</div>
     ${P.book !== false ? `<div class="pfoot pbook"><input type="range" id="rslide" min="1" max="${T.sections.length}" value="${i+1}" aria-label="Go to page"><div class="pb-row">
@@ -2841,6 +2857,7 @@ async function showLookup(word, ctx){
 }
 let READ_TURN = "";
 function bindRead(b, i){
+  if ((S.rdTips || 0) <= 12) S.rdTips = (S.rdTips || 0) + 1;
   setTimeout(() => { READ_TURN = ""; }, 0);
   const T = TEXTS[b.file]; bindTools($("#app"), () => { $("#app").innerHTML = readView(b, i); bindRead(b, i); });
   $("#app").querySelectorAll(".ar-read").forEach(p => p.onclick = e => { if (String(getSelection()) || e.target.closest("mark.hl")) return; const w = wordAt(e.clientX, e.clientY); const pj = p.closest(".para"); if (normAr(w).length >= 2) showLookup(w, { b:b.id, i, j: pj ? +pj.dataset.pj : null }); });
@@ -2857,6 +2874,7 @@ function bindRead(b, i){
   if ($("#listen")) $("#listen").onclick = () => { if (AUD.on) { stopAudio(); redraw(); } else { AUD.on = true; redraw(); speakFrom(b, i, 0); } };
   $("#rquit").onclick = () => { stopAudio(); if (!refBack()) go({ name:"book", id:b.id }); };
   $("#rprev").onclick = () => { stopAudio(); READ_TURN = "back"; if (i > 0) openRead(b.id, i-1); };
+  const tmo = $("#tg-more"); if (tmo) tmo.onclick = () => { RD_MORE = !RD_MORE; const r = $("#rd-more"); if (r) r.hidden = !RD_MORE; tmo.classList.toggle("on", RD_MORE); tmo.setAttribute("aria-expanded", RD_MORE); };
   const tbk = $("#tg-book"); if (tbk) tbk.onclick = () => { S.readPrefs.book = S.readPrefs.book === false; save(); redraw(); };
   const tuk = $("#tg-uk"); if (tuk) tuk.onclick = () => { S.readPrefs.uk = !S.readPrefs.uk; save(); redraw(); if (S.readPrefs.uk) toast("Words you haven't marked as known are underlined. Tap one to look it up."); };
   if (S.readPrefs.uk && typeof markUnknown === "function") markUnknown($("#app"));
@@ -3450,7 +3468,8 @@ const TOOL_ICON = {
   salawat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
 };
 function toolsView(){
-  const row = (go, ico, t, s) => `<button class="item tool" ${go}><span class="sr-ico">${TOOL_ICON[ico]}</span><span style="min-width:0"><span class="t">${t}</span><br><span class="s">${s}</span></span><span aria-hidden="true">›</span></button>`;
+  const row = (go, ico, t, s) => { const k = (go.match(/="([^"]+)"/) || [])[1], art = ico === "quran" ? "" : toolArt(k);
+    return `<button class="item tool" ${go}><span class="sr-ico${art ? " sr-art" : ""}">${art || TOOL_ICON[ico]}</span><span style="min-width:0"><span class="t">${t}</span><br><span class="s">${s}</span></span><span aria-hidden="true">›</span></button>`; };
   return shell(`<div class="spread"><h1>Tools</h1><button class="linkbtn small" id="hmedit">Choose home shortcuts</button></div><p class="muted" style="margin:0 0 14px">Daily worship, guides and calculators. They all work without internet.</p>
     <p class="label">Daily worship</p><div class="stack">
       ${row('data-go="quran"', "quran", "The Qur'an", "Indo-Pak script with tajweed colours, recitation and translation")}
@@ -4372,6 +4391,10 @@ const HOME_ART = { salawat: ["oasis", "dome", "gold", 0], dalail: ["study", "mus
   cards: ["study", "scrollsTied", "day", 0], tools: ["study", "map", "day", 0], mywords: ["study", "inkpot", "day", 0], mycards: ["study", "lawh", "dusk", 1], stories: ["desert", "palmMasjid", "gold", 0], qibla: ["masjid", "compass", "day", 0], qada: ["home", "calendar", "day", 0],
   zakat: ["market", "coins", "day", 0], inherit: ["study", "scale", "day", 0], dict: ["home", "bookcase", "day", 0], glossary: ["study", "bookStack", "day", 0], wudu: ["masjid", "ewer", "day", 0],
   salah: ["masjid", "rug", "day", 0], umrah: ["hijaz", "kaaba", "dusk", 0], family: ["garden", "tree", "day", 0], prophets: ["sea", "ark", "gold", 0] };
+// pictures for the Tools list, drawn by the same illustrator as the home tiles
+const TOOL_ART = { ...{}, daily: ["masjid", "mishkat", "night", 0], qasaid: ["oasis", "daff", "dusk", 0], ghusl: ["home", "jug", "day", 0], lineage: ["desert", "tree", "gold", 0],
+  hajj: ["hijaz", "tents", "day", 0], umrah: ["hijaz", "kaaba", "dusk", 0], qaida: ["study", "rahl", "day", 0] };
+const toolArt = k => { const e = TOOL_ART[k] || (typeof HOME_ART !== "undefined" && HOME_ART[k]); return e && typeof artURI === "function" ? `<img src="${artURI(e)}" alt="" decoding="async">` : ""; };
 const homeArt = id => HOME_ART[id] && typeof artURI === "function" ? `<img class="hm-img" src="${artURI(HOME_ART[id])}" alt="" decoding="async">` : "";
 const HOME_DEFAULT = ["quran", "salawat", "dalail", "duas", "tasbih", "cards"];
 if (S.homeTiles && !S.qrTile) { if (!S.homeTiles.includes("quran")) S.homeTiles.unshift("quran"); S.qrTile = 1; save(); }
@@ -4949,12 +4972,13 @@ function todayCard(){
           due ? "From lessons you finished. Coming back to them is what makes them stick." : (Object.keys(S.rv||{}).length ? (rvOk ? "Done for today. Tap for a quick mix of ten." : "Nothing due. Tap for a quick mix of ten from your lessons.") : "Questions from lessons you finish come back here."),
           due || Object.keys(S.rv||{}).length ? `id="rvgo"` : "")}
       <li class="${t.practice ? "ok" : ""}"><div class="td-row td-sal"><button class="td-main" data-go="salawat">${pic(art(["oasis", "dome", "gold", 0]), t.practice)}
-        <span class="td-m"><b>Salawat upon the Prophet ﷺ</b><span class="td-s">${salToday() ? `${salToday()} sent today. Tap ﷺ for one more.` : "Tap ﷺ to send one, or open for many more"}</span></span></button>
-        <button class="td-quick" data-salq aria-label="Send one salawat. ${salToday()} today"><span class="ar" lang="ar">ﷺ</span><b id="td-salc">${salToday() || "+1"}</b></button></div></li>
+        <span class="td-m"><b>Salawat</b><span class="td-s" id="td-sals">${salSub()}</span></span></button>
+        <button class="td-quick sal-ring" data-salq aria-label="Send one salawat. ${salToday()} today" style="--p:${Math.min(1, salToday() / SAL_DAILY)}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rg-bg"/><circle cx="24" cy="24" r="21" class="rg-fg" pathLength="100"/></svg><b id="td-salc">${salToday() || "+1"}</b></button></div></li>
     </ol></section>`;
 }
 document.addEventListener("click", e => { if (e.target.closest("#rvgo")) startReview();
   const q = e.target.closest("[data-salq]"); if (!q) return; salAdd("short"); const c = document.getElementById("td-salc"); if (c) c.textContent = salToday();
+  q.style.setProperty("--p", Math.min(1, salToday() / SAL_DAILY)); q.classList.remove("pop"); void q.offsetWidth; q.classList.add("pop"); const sb = document.getElementById("td-sals"); if (sb) sb.textContent = salSub();
   q.setAttribute("aria-label", `Send one salawat. ${salToday()} today`); q.classList.remove("pulse"); void q.offsetWidth; q.classList.add("pulse");
   const li = q.closest("li"); if (li && !li.classList.contains("ok")) setTimeout(() => render(), 350); });
 
@@ -5331,6 +5355,10 @@ document.addEventListener("click", e => {
   if (l) { const x = ASK_TOPIC.L[+l.dataset.askl]; if (x) startLearn(x.u.id, x.k); return; }
   const x = ASK_TOPIC.H[+h.dataset.askh], b = x && LIBRARY.find(y => y.file === x.bid); if (b) openRead(b.id, x.i);
 });
+
+// the Learn page's salawat row: a ring that fills toward a hundred a day
+const SAL_DAILY = 100;
+const salSub = () => { const n = salToday(); return !n ? "Send blessings on the Prophet ﷺ. Tap the circle to send one" : n >= SAL_DAILY ? `${n} sent today. Mā shā' Allāh!` : `${n} of ${SAL_DAILY} today. Tap the circle for one more`; };
 
 // ---- tappable words: any glossary term in lessons, questions, explanations and notes opens its meaning
 const GLOSS_MORE = [
@@ -7632,5 +7660,5 @@ function bindQasaid(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=648a0d9f89");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=ca7f224149");</script></body>
 </html>
