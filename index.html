@@ -2166,7 +2166,7 @@ function renderSwipe(start){
   show(start); if (start) sw.scrollLeft = sw.children[start].offsetLeft - (sw.clientWidth - sw.children[start].offsetWidth) / 2;
   sw.focus({ preventScroll:true });
 }
-const LEARN_PASS = 0.7;   // share of questions to get right first time for a lesson to count as done
+const LEARN_PASS = 1;   // every question right first time for a lesson to count as done
 function finishLearn(){
   if (LS.review || LS.test) return finishSpecial();
   const { u, k, l, right } = LS, first = !learnDone(l.id), pct = right / l.checks.length;
@@ -7654,5 +7654,5 @@ function bindQasaid(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=063d45f88a");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=dac33f114d");</script></body>
 </html>
