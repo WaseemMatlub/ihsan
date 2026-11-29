@@ -2458,7 +2458,6 @@ function profileView(){
     <section class="pg-hero"><div class="pg-lv">${ringSVG((xp - lo) / (hi - lo), 92, "#E9C46A", lv, "Level")}</div>
       <div class="pg-hero-t"><span class="pg-xp"><b>${xp.toLocaleString()}</b> XP</span><span class="pg-next">${(hi - xp).toLocaleString()} XP to level ${lv + 1}</span>
         <div class="pg-streak">${ICON.flame.replace("<svg", '<svg width="18" height="18"')}<b>${liveStreak()}</b>&nbsp;day streak<span class="pg-best">Best: ${bestStreak()}</span></div></div></section>
-    <details class="card pad pg-sec pg-how"><summary><b>What keeps your streak?</b></summary><p class="small" style="margin:8px 0 0">Open the app once a day. That's all it takes: each day you come back adds one to your streak. ${streakToday() ? "Today is counted, alhamdulillah." : "Not counted yet today."} Miss a day and it starts again from one.</p></details>
     <section class="card pad pg-sec"><div class="pg-h"><h2>This week</h2></div>${weekStrip()}
       <div class="pg-stats">${stat(wkDays + "/7", "days active")}${stat(wkLessons, wkLessons === 1 ? "lesson" : "lessons")}${stat(wkXP, "XP earned")}</div></section>
     ${basicsProgress()}
@@ -7656,5 +7655,5 @@ function bindQasaid(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=68bfe2e773");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=fb7fc3a936");</script></body>
 </html>
