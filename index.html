@@ -1530,7 +1530,7 @@ const DATA = {};
 let FIXES = null;
 async function loadFixes(){ if (FIXES) return FIXES; try { const r = await fetch("data/fixes.json", { cache:"no-cache" }); FIXES = r.ok ? await r.json() : {}; } catch(e){ FIXES = {}; } return FIXES; }
 const fixAll = (list, kind) => { const F = (FIXES && FIXES[kind]) || {}; return list.map(x => F[x.id] ? { ...x, ...F[x.id] } : x).filter(x => !x.hide); };
-async function loadYear(n){ INDEX = null; await loadFixes();
+async function loadYear(n){ INDEX = null; await loadFixes(); if (!yearOf(n)) return {};
   if (DATA[n]) return DATA[n];
   const y = yearOf(n); if (!y.prepared) return (DATA[n] = {});
   const on = d => !d.opt || (S.optOn||{})[d.id];
@@ -3371,7 +3371,9 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch(e){}
 (async function init(){
   $("#app").innerHTML = `<div class="done-screen" style="min-height:60vh"><div style="width:64px">${ICON.logo}</div><p class="muted">Loading…</p></div>`;
-  try { await Promise.all(S.unlocked.map(loadYear)); }
+  // the course went from seven years to six: drop any year that no longer exists from saved progress
+  S.unlocked = [...new Set((S.unlocked || [1]).filter(n => n >= 1 && n <= YEARS.length))]; if (!S.unlocked.length) S.unlocked = [1]; save();
+  try { await Promise.all(S.unlocked.map(n => loadYear(n).catch(() => {}))); }
   catch(e){ $("#app").innerHTML = `<div class="done-screen"><p><b>Couldn't load the lessons.</b></p><p class="muted small">Check your connection and refresh the page.</p></div>`; return; }
   render();
 })();
@@ -7654,5 +7656,5 @@ function bindQasaid(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=dac33f114d");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=68bfe2e773");</script></body>
 </html>
