@@ -1885,7 +1885,7 @@ function applyTheme(){ const t = S.theme || "auto", r = document.documentElement
 function go(v){ if (typeof stopAudio === "function" && AUD.on) stopAudio(); view = v; render(); window.scrollTo(0,0); }
 function shell(inner){
   return `<header class="topbar"><button class="brandmark" data-go="home" aria-label="Dār aṣ-Ṣiddīq, go to home">${ICON.logo}<span>Dār aṣ-Ṣiddīq</span></button>
-    <div class="stats"><button class="chip iconbtn" data-go="search" aria-label="Search">${ICON.search}</button><button class="chip iconbtn" data-go="settings" aria-label="Settings">${ICON.gear}</button><button class="chip mini streak ${streakToday() ? "on" : "off"}" data-go="profile" aria-label="${liveStreak()} day streak${streakToday() ? ", done today" : ", not done yet today"}">${ICON.flame.replace("<svg",'<svg width="14" height="14"')}${liveStreak()}</button><button class="chip mini xp" data-golb="1" aria-label="${S.xp} XP, open the leaderboard">${S.xp >= 10000 ? (S.xp/1000).toFixed(0)+"k" : S.xp}<span class="xp-l" aria-hidden="true">XP</span></button></div></header>
+    <div class="stats"><button class="chip iconbtn" data-go="search" aria-label="Search">${ICON.search}</button><button class="chip iconbtn" data-go="settings" aria-label="Settings">${ICON.gear}</button><button class="chip mini streak ${streakToday() ? "on" : "off"}" data-go="profile" aria-label="${liveStreak()} day streak${streakToday() ? ", done today" : ", not done yet today"}">${ICON.flame.replace("<svg",'<svg width="14" height="14"')}${liveStreak()}</button>${S.xp ? "" : "<!--"}<button class="chip mini xp" data-golb="1" aria-label="${S.xp} XP, open the leaderboard">${S.xp >= 10000 ? (S.xp/1000).toFixed(0)+"k" : S.xp}<span class="xp-l" aria-hidden="true">XP</span></button>${S.xp ? "" : "-->"}</div></header>
     <main>${inner}</main>
     <nav class="tabs"><div class="in"><button data-go="home" ${["home","unit","duas","salawat","dalail","basics","glossary","cards","notes","lineage","family","prophets"].includes(view.name)?'aria-current="page"':""}>${ICON.home}Learn</button><button data-go="syllabus" ${["syllabus","year","spec","live"].includes(view.name)||(view.name==="book"&&!isLibBook())?'aria-current="page"':""}>${ICON.learn}Course</button><button data-go="library" ${view.name==="library"||isLibBook()?'aria-current="page"':""}>${ICON.shelf}Library</button><button data-go="tools" ${["tools","guide","qibla","qada","zakat","inherit","qaida"].includes(view.name)?'aria-current="page"':""}>${ICON.tools}Tools</button><button data-go="profile" ${view.name==="profile"?'aria-current="page"':""}>${ICON.user}Progress</button></div></nav>`;
 }
@@ -2095,10 +2095,11 @@ function refBack(){
   if (r.ls) { LS = r.ls; view = r.view; renderLearn(); return true; }
   go(r.view); setTimeout(() => window.scrollTo(0, r.y), 50); return true;
 }
-function startLearn(uid, k){
+function startLearn(uid, k, qOnly){
   const u = LEARN.find(x => x.id === uid), l = u.lessons[k];
   const checks = shuffle(l.checks.map(c => ({ kind:"mcq", q:c.q, answer:c.a, why:c.why, src:c.src, ref:c.ref, options:shuffle([c.a, ...c.w]) })));
   LS = { u, k, l, steps:[...l.cards.map((c, j) => ({ kind:"card", c, j })), ...checks, { kind:"recap" }], i:0, sel:null, answered:false, right:0 };
+  if (qOnly) LS.i = l.cards.length;   // straight back to the questions, with the cards a swipe away
   renderLearn();
 }
 function renderLearn(){
@@ -2172,8 +2173,9 @@ function finishLearn(){
   if (pct < LEARN_PASS) {   // not passed: nothing is marked done, no points; go over the cards and try again
     $("#app").innerHTML = `<div class="player"><div class="player-in"><div class="done-screen">${LS.k != null && LS.u.lessons[LS.k] === LS.l ? lessonImg(LS.u, LS.k, "done-ill") : ""}<h2>Not passed yet</h2><p class="muted">${esc(l.title)}</p>
       <div class="tiles"><div class="tile"><b>${Math.round(pct * 100)}%</b><span>Right first time</span></div><div class="tile"><b>${Math.ceil(LEARN_PASS * l.checks.length)} of ${l.checks.length}</b><span>Needed to pass</span></div></div>
-      <p class="small muted" style="margin-top:14px">Read the cards once more, then answer the questions again. The lesson is marked done when you pass.</p></div>
-      <div class="pfoot"><button class="btn" id="retryl">Go over the lesson again</button><button class="btn ghost" id="cont">Continue later</button></div></div></div>`;
+      <p class="small muted" style="margin-top:14px">${pct >= 0.5 ? "So close. " : ""}Try the questions again now, or read the cards once more first. The lesson is marked done when you pass.</p></div>
+      <div class="pfoot"><button class="btn" id="retryq">Try the questions again</button><button class="btn ghost" id="retryl">Read the cards first</button><button class="linkbtn small" id="cont" style="margin:4px auto 0;align-self:center;display:block">Continue later</button></div></div></div>`;
+    $("#retryq").onclick = () => startLearn(u.id, k, true);
     $("#retryl").onclick = () => startLearn(u.id, k);
     $("#cont").onclick = () => { S.topic = u.id; save(); LS = null; go({ name:"home" }); };
     return;
@@ -2285,7 +2287,7 @@ function syllabusView(){
       dn ? `<span class="pill ok">Done</span>` : cur ? `<span class="pill gold">Recommended</span>` : y.prepared ? `<span class="pill">Open</span>` : `<span class="pill">Soon</span>`); }).join("");
   const m = MODULES.find(x => x.name === S.spec);
   const spec = node(m ? "done" : "", 'data-spec="1"', ICON.star.replace("<svg",'<svg width="14" height="14"'), "Specialisation", m ? esc(m.name) : "One subject in depth, after the Dawrah", `<span class="pill">${m ? "Chosen" : "Open"}</span>`);
-  return shell(`<h1>Course</h1><p class="muted" style="margin:0 0 14px">The 'alimiyyah course in six years: five years of the classical texts and a final year of hadith, the Dawrah. Each year has three terms, a test at the end of each, and a plan of what you will know by the end. Study at your own pace. Nothing is locked: the path is a recommendation, and you are free to study any year or book.</p>
+  return shell(`<h1>Course</h1><p class="muted" style="margin:0 0 4px">The 'alimiyyah course in six years, ending with the Dawrah in hadith.</p><details class="more" style="margin:0 0 14px"><summary class="small">How the course works</summary><p class="small muted" style="margin:6px 0 0">Five years of the classical texts, then a final year of hadith. Each year has three terms, a test at the end of each, and a plan of what you will know by the end. Study at your own pace. Nothing is locked: the path is a recommendation, and you are free to study any year or book.</p></details>
     <ol class="tree">${fard}${years}${spec}</ol>
     ${liveBox("", "the classical books")}
     <p class="label">Extra study</p>${historyCard()}
@@ -7652,5 +7654,5 @@ function bindQasaid(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=9fba1722ca");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=063d45f88a");</script></body>
 </html>
