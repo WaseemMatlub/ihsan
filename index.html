@@ -1186,6 +1186,14 @@ bdi.saw.saw-long{white-space:normal;display:inline;line-height:1.9;font-size:1.1
 .qsd-ref .qsd-pair{padding:0}.qsd-ref .qsd-en{margin-left:0}
 @media (max-width:420px){.qsd-pair.qsd-ar,.qsd-pair.qsd-ur{grid-template-columns:1fr}.qsd-pair.qsd-ar span,.qsd-pair.qsd-ur span{text-align:right;text-align-last:auto}.qsd-pair.qsd-ar span+span,.qsd-pair.qsd-ur span+span{padding-right:1.6em}}
 .qsd-arl{display:block;font-family:var(--arabic);font-size:1.05rem;line-height:1.6;color:var(--brand);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qsd-arl[lang=tr]{font-family:inherit;font-size:.82rem;font-style:italic;text-align:left}
+a.qref{color:var(--brand);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.mx-page .qa.uk{text-decoration:underline dotted #1F6B47;text-decoration-thickness:.06em;text-underline-offset:.32em}
+.mx-page .qa.uk.learning{text-decoration-style:solid;text-decoration-color:#C9A227}
+.qt-body{font-family:var(--arabic);font-size:calc(1.12rem * var(--arz,1));line-height:2;text-align:justify;margin:10px 0;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--brand) 5%,transparent)}
+.qt-q{color:#1F6B47;font-weight:700}
+.mf-h{margin:8px 0 2px}.mf-h .ar{font-size:1.3rem;color:var(--brand)}
+.mf-en{line-height:1.6}
+.mf-ar summary{cursor:pointer;color:var(--muted)}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -2723,7 +2731,12 @@ function rootsOf(w){                                   // rough guesses at the t
   return [...out];
 }
 async function lookup(word){
-  const w = normAr(word), st = stems(w), rt = rootsOf(w), res = { lane:null, ar:null, mukhtar:null, maqayis:null };
+  const w = normAr(word), st = stems(w), rt = rootsOf(w), res = { lane:null, ar:null, mukhtar:null, maqayis:null, mufradat:null };
+  // Mufradat: try the guessed roots, and for two-letter words both readings (قُلْ is ق و ل, مَدَّ is م د د); keep up to three roots
+  const two = st.filter(x => x.length === 2), hol = two.flatMap(x => [x[0] + "و" + x[1], x[0] + "ي" + x[1]]), dbl = two.map(x => x + x[1]);
+  const cand = [...new Set(/ّ/.test(word) ? [...rt, ...dbl, ...hol, ...st] : [...hol, ...rt, ...dbl, ...st])], mf = [];
+  for (const k of cand) { if (mf.length >= 3) break; const e = await dictGet("mufradat", k); if (e && !mf.some(x => x.k === k)) mf.push({ k, e }); }
+  res.mufradat = mf.length ? mf : null;
   for (const src of ["mukhtar", "maqayis"]) for (const k of rt) { const e = await dictGet(src, k); if (e) { res[src] = { k, e }; break; } }
   for (const k of [...st, ...rt]) { const e = await dictGet("lane", k); if (e) { res.lane = { k, e }; break; } }
   for (const k of [...rt, ...st]) { const e = await dictGet("ar", k); if (e) { res.ar = { k, e }; break; } }
@@ -2810,9 +2823,11 @@ async function showLookup(word, ctx){
   const rootHtml = rr ? rootEntry(rr) : "";
   // the word's status comes first, so marking it never needs a scroll; the dictionaries fold away below
   const sect = (t, body, open) => `<details class="dsec" ${open ? "open" : ""}><summary><b>${t}</b></summary><div class="dsec-b">${body}</div></details>`;
-  const any = rootHtml || lane || ar;
+  const mf = r.mufradat ? r.mufradat.flatMap(x => x.e).map(([hw, en, arb]) => `<p class="mf-h"><span class="ar" lang="ar">${esc(hw)}</span></p>${en ? `<p class="dent mf-en">${qrefLink(esc(en.length > 900 ? en.slice(0, 900).replace(/\s+\S*$/, "") + " …" : en))}</p>` : ""}${arb ? `<details class="mf-ar"><summary class="small">The Arabic text</summary><p class="dent ar" lang="ar" style="text-align:right">${qrefLink(esc(arb))}</p></details>` : ""}`).join("") : "";
+  const mfSect = mf ? `<details class="dsec" ${ctx && ctx.quran ? "open" : ""}><summary><b>Mufradāt al-Qurʾān</b>${r.mufradat.length > 1 ? ` <span class="small muted">· ${r.mufradat.length} possible roots, the likeliest first</span>` : ""} <span class="muted small">· al-Rāghib al-Iṣfahānī <bdi class="hon" lang="ar">رحمه الله</bdi></span></summary><div class="dsec-b">${mf}</div></details>` : "";
+  const any = rootHtml || lane || ar || mf;
   box.querySelector("p.muted").outerHTML = `<div id="kwbar"></div>` + (any
-    ? (rootHtml ? sect("Root and forms", rootHtml, true) : "")
+    ? (ctx && ctx.quran ? mfSect : "") + (rootHtml ? sect("Root and forms", rootHtml, !(ctx && ctx.quran && mf)) : "") + (ctx && ctx.quran ? "" : mfSect)
       + ["mukhtar", "maqayis"].filter(k => r[k]).map(k => sect(`${CL[k][0]} <span class="muted small">· ${CL[k][1]}</span>`, classicBlock(k, r[k].k, r[k].e, CL[k]), !rootHtml && k === "mukhtar")).join("")
       + (lane ? sect("Lane's Lexicon <span class=\"muted small\">· English</span>", lane, !rootHtml && !classic) : "")
       + (!classic && r.ar ? sect("Arabic dictionary", ar, false) : "")
@@ -4167,7 +4182,8 @@ function wordBar(el, word, rr, ctx){
       <button class="kw-b ${mw ? "on" : ""}" id="kwl" aria-pressed="${!!mw}">${mw ? "✓ In My words" : "Learn it"}</button></div>
       ${mw ? `<details class="kw-edit"><summary class="small">Edit its meaning</summary><div class="mw-row"><input id="kwm" type="text" value="${esc(mw.m || "")}" aria-label="Meaning, in your own words" autocomplete="off"><button class="btn small-btn" id="kwsave">Save</button></div></details>` : ""}`;
     el.querySelector("#kwk").onclick = () => { setKnown(k, !known); HAPTIC(); draw();
-      document.querySelectorAll(".ar-read .uk").forEach(x => { if (kwKey(x.textContent) === k && !known) x.replaceWith(document.createTextNode(x.textContent)); }); };
+      document.querySelectorAll(".ar-read .uk").forEach(x => { if (kwKey(x.textContent) === k && !known) x.replaceWith(document.createTextNode(x.textContent)); });
+      document.querySelectorAll(".qa.uk").forEach(x => { if (kwKey(qWordClean(x.textContent)) === k && !known) x.classList.remove("uk", "learning"); }); };
     el.querySelector("#kwl").onclick = () => { if (mw) MW().splice(MW().indexOf(mw), 1);
       else { MW().unshift({ k, w:word, m:guess || "", r:rr ? rr.r : "", b:ctx && ctx.b, i:ctx && ctx.i, j:ctx && ctx.j, t:Date.now(), due:Date.now() }); if (known) setKnown(k, false); toast("Added to My words, to review as a flashcard"); }
       save(); HAPTIC(); draw(); };
@@ -7174,6 +7190,7 @@ function quranView(){
     <div class="q-bar" id="qbar" hidden></div></div>`;
 }
 const QICON = {
+  wm:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg>',
   tj:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="#E07B00" stroke="none"/><circle cx="16" cy="8" r="3.2" fill="#1C8DB8" stroke="none"/><circle cx="8" cy="16" r="3.2" fill="#2E9E46" stroke="none"/><circle cx="16" cy="16" r="3.2" fill="#D32F2F" stroke="none"/></svg>',
   tr:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M8.5 4v2c0 4-2 7-4.5 8.5M6 10c1.5 2 3.5 3.5 6 4"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg>',
   size:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-14 5 14M6 14h6"/><path d="M15 19l3-8 3 8M16 16.5h4"/></svg>',
@@ -7254,11 +7271,13 @@ function qVerseMenu(s, a){
       <button class="item" data-qact="from">${QICON.play}<span class="t">Play from here</span></button>
       <button class="item" data-qact="one">${QICON.play}<span class="t">Play this verse</span></button>
       <button class="item" data-qact="bm">${QICON.bm}<span class="t">${on ? "Remove bookmark" : "Bookmark this verse"}</span></button>
+      <button class="item" data-qact="tafsir">${ICON.book || QICON.tr}<span class="t">Tafsīr al-Jalālayn</span></button>
       <button class="item" data-qact="share">${ICON.share}<span class="t">Share this verse</span></button></div>`,
     (d, close) => d.querySelectorAll("[data-qact]").forEach(b => b.onclick = () => { const k = b.dataset.qact; close();
       if (k === "from") qPlayFrom(s, a, false);
       if (k === "one") qPlayFrom(s, a, true);
       if (k === "bm") { if (on) q.bm = q.bm.filter(([x, y]) => !(x === s && y === a)); else q.bm.unshift([s, a, Date.now()]); save(); (document.getElementById(`qa-${s}-${a}`) || document.getElementById("qa-" + a))?.classList.toggle("bm", !on); toast(on ? "Bookmark removed" : "Bookmarked"); }
+      if (k === "tafsir") qTafsir(s, a);
       if (k === "share") { const t = `${QDATA.ar[s - 1][a - 1]}\n\n"${QDATA.en[s - 1][a - 1]}" (Qur'an ${s}:${a}, Pickthall)\n\n${APP_URL}`;
         (navigator.share ? navigator.share({ text: t }).catch(() => {}) : navigator.clipboard.writeText(t).then(() => toast("Copied")).catch(() => {})); }
     }));
@@ -7462,7 +7481,7 @@ function qP13View(){
   return `<div class="qm-wrap mx${QBARE ? "" : " chrome"}" id="mxw">
     <header class="q-top mx-bar"><button class="x" id="qclose" aria-label="Close the Qur'an">${ICON.back}</button>
       <button class="q-title" id="qgo" aria-label="Contents: go to a surah, juz or page"><b>${esc(QS_NAMES[ss[ss.length - 1] - 1])}</b><span>Juz ${j} · page ${p13Print(pg)}</span></button>
-      <div class="q-tools"><button class="q-tb ${q.tj ? "on" : ""}" id="qtj" aria-pressed="${q.tj}" aria-label="Tajweed colours">${QICON.tj}</button><button class="q-tb" id="qtr" aria-label="Show the translation">${QICON.tr}</button><button class="q-tb q-lines" id="qlines" aria-label="Lines on a page: 13. Tap for 15">13</button><button class="q-tb" id="qbmk" aria-label="Bookmarks">${QICON.bm}</button></div></header>
+      <div class="q-tools"><button class="q-tb ${q.tj ? "on" : ""}" id="qtj" aria-pressed="${q.tj}" aria-label="Tajweed colours">${QICON.tj}</button><button class="q-tb ${q.wm ? "on" : ""}" id="qwm" aria-pressed="${!!q.wm}" aria-label="Word meanings: underline words you don't know yet">${QICON.wm}</button><button class="q-tb" id="qtr" aria-label="Show the translation">${QICON.tr}</button><button class="q-tb q-lines" id="qlines" aria-label="Lines on a page: 13. Tap for 15">13</button><button class="q-tb" id="qbmk" aria-label="Bookmarks">${QICON.bm}</button></div></header>
     <div class="mx-stage"><div class="mx-sheet${orn ? " mx-orn" : ""}" style="width:${W + 16}px">
       <div class="mx-run" dir="ltr" lang="ar"><span class="mx-r1">${runL}</span><i class="mx-ln"></i><b class="mx-pn"><span>${arDigits(p13Print(pg))}</span><i></i><span>${p13Print(pg)}</span></b><i class="mx-ln"></i><span class="mx-r2">${j} ${JUZ_AR[j - 1]} ${arDigits(j)}</span></div>
       <div class="mx-frame">${orn ? `<div class="mx-panel" aria-hidden="true"></div>` : ""}
@@ -7500,6 +7519,7 @@ function bindQ13(app){
   ["pointerup", "pointercancel", "pointerleave"].forEach(t => page.addEventListener(t, () => clearTimeout(hold)));
   page.addEventListener("contextmenu", e => { if (e.target.closest(".qa")) e.preventDefault(); });
   page.addEventListener("click", e => { if (page.dataset.swiped || held) { held = false; return; } const end = e.target.closest(".q13-end"); if (end) return open(end);
+    const uk = q.wm && e.target.closest(".qa"); if (uk) { const w = qWordClean(uk.textContent); if (w.length >= 2) return showLookup(w, { quran: [+uk.dataset.qs, +uk.dataset.qa] }); }
     QBARE = !QBARE; app.querySelector("#mxw")?.classList.toggle("chrome", !QBARE); });
   page.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target === page) { e.preventDefault(); QBARE = !QBARE; app.querySelector("#mxw")?.classList.toggle("chrome", !QBARE); } };
   page.querySelectorAll(".q13-end").forEach(el => { el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", `Verse ${el.dataset.qs}:${el.dataset.qa}`); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); open(el); } }; });
@@ -7507,11 +7527,66 @@ function bindQ13(app){
   const t = (id, f) => { const b = app.querySelector(id); if (b) b.onclick = f; };
   t("#qgo", () => qGoTo("s")); t("#qbmk", qBookmarks); t("#qleg", qLegend); t("#qclose", () => { qAudioStop(); go_back(); });
   t("#qtj", () => { q.tj = !q.tj; save(); render(); });
+  t("#qwm", () => { q.wm = !q.wm; save(); render(); if (q.wm) toast("Words you don't know yet are underlined. Tap one for its meaning from Mufradāt al-Qurʾān."); });
+  if (q.wm) { const mw = new Set(MW().map(x => x.k)); page.querySelectorAll(".qa").forEach(el => { const k = kwKey(qWordClean(el.textContent)); if (k.length >= 2 && !isKnown(k)) el.classList.add("uk", ...(mw.has(k) ? ["learning"] : [])); }); }
   t("#qtr", () => { q.tr = true; save(); Q13 = null; go2({ name: "quran", s: q.s }); setTimeout(() => document.getElementById("qa-" + q.a)?.scrollIntoView({ block: "center" }), 60); });
   t("#qlines", () => { q.lines = 15; save(); QPG = null; render(); toast("15 lines a page, flowing. Tap again for the 13-line muṣḥaf."); });
   qBar(); if (QA) mark(QA.s, QA.a, "playing", true);
 }
 window.addEventListener("resize", () => { if (view.name === "quran" && !QR().tr && (QR().lines || 13) === 13 && P13) { clearTimeout(_qmResize); _qmResize = setTimeout(() => render(), 250); } });
+
+// ===== Ayah references: any "[البقرة : 255]", "[2:255]" or "Qur'an 2:255" in the app opens that verse =====
+const QREF_AR = {"فاتحه": 1, "بقره": 2, "عمران": 3, "نسا": 4, "مايده": 5, "انعام": 6, "اعراف": 7, "انفال": 8, "توبه": 9, "يونس": 10, "هود": 11, "يوسف": 12, "رعد": 13, "ابراهيم": 14, "حجر": 15, "نحل": 16, "اسرا": 17, "كهف": 18, "مريم": 19, "طاها": 20, "انبيا": 21, "حج": 22, "مومنون": 23, "نور": 24, "فرقان": 25, "شعرا": 26, "نمل": 27, "قصص": 28, "عنكبوت": 29, "روم": 30, "لقمان": 31, "سجده": 32, "احزاب": 33, "سبا": 34, "فاطر": 35, "ياس": 36, "صافات": 37, "ص": 38, "زمر": 39, "مومن": 40, "فصلت": 41, "شوراي": 42, "شوري": 42, "زخرف": 43, "دخان": 44, "جاثيه": 45, "احقاف": 46, "محمد": 47, "فتح": 48, "حجرات": 49, "ق": 50, "ذاريات": 51, "طور": 52, "نجم": 53, "قمر": 54, "رحمان": 55, "واقعه": 56, "حديد": 57, "مجادله": 58, "حشر": 59, "ممتحنه": 60, "صف": 61, "جمعه": 62, "منافقون": 63, "تغابن": 64, "طلاق": 65, "تحريم": 66, "ملك": 67, "قلم": 68, "حاقه": 69, "معارج": 70, "نوح": 71, "جن": 72, "مزمل": 73, "مدثر": 74, "قيامه": 75, "دهر": 76, "مرسلات": 77, "نبا": 78, "نازعات": 79, "عبس": 80, "تكوير": 81, "انفطار": 82, "مطففين": 83, "انشقاق": 84, "بروج": 85, "طارق": 86, "اعلاي": 87, "اعلي": 87, "غاشيه": 88, "فجر": 89, "بلد": 90, "شمس": 91, "يل": 92, "ضحاي": 93, "ضحي": 93, "شرح": 94, "تين": 95, "علق": 96, "قدر": 97, "بينه": 98, "زلزال": 99, "عاديات": 100, "قارعه": 101, "تكاثر": 102, "عصر": 103, "همزه": 104, "فيل": 105, "قريش": 106, "ماعون": 107, "كوثر": 108, "كافرون": 109, "نصر": 110, "مسد": 111, "اخلاص": 112, "فلق": 113, "ناس": 114, "غافر": 40, "انسان": 76, "طه": 20, "يس": 36, "ليل": 92, "بنياسراييل": 17, "لهب": 111, "تبت": 111, "قتال": 47, "ملايكه": 35, "حمسجده": 41, "نشرح": 94, "انشراح": 94, "زلزله": 99, "تطفيف": 83, "دين": 107}, QREF_N = [7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6];
+const qrefSk = s => String(s).replace(/ٰ/g, "ا").replace(/[ؐ-ًؚ-ٟۖ-ۭ࣓-ࣿـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ئ/g, "ي").replace(/ؤ/g, "و").replace(/ء/g, "").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, "").replace(/^سوره/, "").replace(/ا+/g, "ا").replace(/^ال/, "");
+// English names as well: "[An-Nisāʾ: 122]", "[al-Baqarah 255]"
+const qrefLk = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^(al|an|ar|as|at|ad|az|ash|adh|ath|aal|ali)[-\s]+/, "").replace(/[^a-z]/g, "").replace(/(.)\1/g, "$1").replace(/h$/, "");
+let QREF_LAT = null;
+const qrefLat = t => { if (!QREF_LAT) { QREF_LAT = {}; (typeof QS_NAMES !== "undefined" ? QS_NAMES : []).forEach((n, i) => { QREF_LAT[qrefLk(n)] = i + 1; }); } return QREF_LAT[qrefLk(t)] || 0; };
+const qrefOk = (s, a) => s >= 1 && s <= 114 && a >= 1 && a <= QREF_N[s - 1];
+const QREF_RE = /(\[\s*([^\[\]\d:]{1,28}?)\s*[:：]\s*(\d{1,3})(?:\s*[-–]\s*\d{1,3})?\s*\])|(\[\s*(\d{1,3})\s*[:.]\s*(\d{1,3})(?:\s*[-–]\s*\d{1,3})?\s*\])|((?:Qur[ʾ'’]?an|Quran|Q\.?|Sūrah|Surah|Surat)\s+(\d{1,3})\s*:\s*(\d{1,3}))/g;
+function qrefFind(t){ const out = []; let m; QREF_RE.lastIndex = 0;
+  while ((m = QREF_RE.exec(t))) { let s, a;
+    if (m[1]) { s = QREF_AR[qrefSk(m[2])] || qrefLat(m[2]); a = +m[3]; } else if (m[4]) { s = +m[5]; a = +m[6]; } else { s = +m[8]; a = +m[9]; }
+    if (qrefOk(s, a)) out.push({ i: m.index, n: m[0].length, s, a }); }
+  return out; }
+// for HTML strings built by hand (the look-up sheet)
+function qrefLink(html){ const f = qrefFind(html); if (!f.length) return html; let o = "", last = 0;
+  f.forEach(x => { o += html.slice(last, x.i) + `<a href="#" class="qref" data-qref="${x.s}:${x.a}">${html.slice(x.i, x.i + x.n)}</a>`; last = x.i + x.n; }); return o + html.slice(last); }
+// everywhere else: turn references in the page into links, the way transliteration is added
+function qrefDecorate(root){ if (!root) return;
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => /\d/.test(n.textContent) && !n.parentNode.closest("a, button, input, textarea, .qref, .qm-wrap, script, style") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+  nodes.forEach(n => { const t = n.textContent, f = qrefFind(t); if (!f.length) return; const frag = document.createDocumentFragment(); let last = 0;
+    f.forEach(x => { frag.append(t.slice(last, x.i)); const a = document.createElement("a"); a.href = "#"; a.className = "qref"; a.dataset.qref = x.s + ":" + x.a; a.textContent = t.slice(x.i, x.i + x.n); frag.append(a); last = x.i + x.n; });
+    frag.append(t.slice(last)); n.replaceWith(frag); }); }
+(() => { let q = 0; const app = document.getElementById("app"); if (!app || typeof MutationObserver === "undefined") return;
+  new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; qrefDecorate(app); }); }).observe(app, { childList: true, subtree: true }); })();
+document.addEventListener("click", e => { const a = e.target.closest("[data-qref]"); if (!a) return; e.preventDefault(); e.stopPropagation();
+  const [s, v] = a.dataset.qref.split(":").map(Number); document.querySelectorAll(".modal, .q-sheet").forEach(m => m.remove()); qGoVerse(s, v); }, true);
+function qGoVerse(s, a){ const q = QR(); q.s = s; q.a = a; save(); QPG = null; Q13 = null; go({ name: "quran", s, a, flash: 1 }); window.scrollTo(0, 0); }
+// Indo-Pak marks off, for looking a word up
+const qWordClean = w => String(w).replace(/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿـ\u0001\s]/g, "").replace(/ی/g, "ي").replace(/ک/g, "ك").replace(/ہ/g, "ه");
+
+// ===== Tafsīr al-Jalālayn for a verse, with the translation; any word can be looked up =====
+const QTAF = {};
+async function qTafsir(s, a){
+  const q = QR();
+  if (!QTAF[s]) { try { QTAF[s] = await fetchJSON(`data/quran/jalalayn/${s}.json`); } catch (e) { return toast("The tafsir needs a connection the first time it's opened."); } }
+  const key = Object.keys(QTAF[s]).find(k => { const [x, y] = k.split("-").map(Number); return a >= x && a <= y; });
+  const [x, y] = key ? key.split("-").map(Number) : [a, a];
+  const vs = []; for (let i = x; i <= y; i++) vs.push(i);
+  const body = key ? qrefLink(esc(QTAF[s][key])).replace(/\{([^}]*)\}/g, '<span class="qt-q">$1</span>') : "";
+  qSheet(`<p class="q-sheet-k">${esc(QS_NAMES[s - 1])} ${s}:${x}${y > x ? "–" + y : ""} · Tafsīr al-Jalālayn</p>
+    ${vs.map(v => `<p class="q-sheet-ar" lang="ar" dir="rtl">${q.tj ? tajweed(QDATA.ar[s - 1][v - 1], true) : esc(QDATA.ar[s - 1][v - 1])} <span class="q-end">${arDigits(v)}</span></p><p class="q-sheet-en">${esc(QDATA.en[s - 1][v - 1])}</p>`).join("")}
+    <p class="small muted" style="margin:0 0 4px">Pickthall's translation. Below, the commentary of Imam Jalāl al-Dīn al-Maḥallī and Imam Jalāl al-Dīn al-Suyūṭī <bdi class="hon" lang="ar">رحمهما الله</bdi>. Tap any word to look it up.</p>
+    ${body ? `<div class="qt-body ar" lang="ar" dir="rtl">${body}</div>` : `<p class="muted">No commentary is given for this verse.</p>`}
+    <div class="btnrow"><button class="btn ghost" id="qtprev" ${x <= 1 && s <= 1 ? "disabled" : ""}>‹ Previous</button><button class="btn" id="qtnext">Next ›</button></div>`,
+  (d, close) => {
+    d.querySelector(".qt-body")?.addEventListener("click", e => { if (e.target.closest("[data-qref]")) return; const w = wordAt(e.clientX, e.clientY); if (normAr(w).length >= 2) showLookup(w, { quran: [s, a] }); });
+    d.querySelector("#qtprev").onclick = () => { const p = x > 1 ? [s, x - 1] : s > 1 ? [s - 1, QDATA.meta.s[s - 2][4]] : null; if (p) qTafsir(p[0], p[1]); };
+    d.querySelector("#qtnext").onclick = () => { const n = y < QDATA.meta.s[s - 1][4] ? [s, y + 1] : s < 114 ? [s + 1, 1] : null; if (n) qTafsir(n[0], n[1]); };
+  });
+}
 
 // ===== Qasida Collection: Arabic qasidas, Urdu naʿts and Turkish mevlid, with English =====
 let QSD = null;
@@ -7546,5 +7621,5 @@ function bindQasaid(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=2c2f116dcc");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=e964f2ac6d");</script></body>
 </html>
