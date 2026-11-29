@@ -1678,20 +1678,19 @@ async function saveOffline(n, btn){
 }
 function touchDay(xp){ if (S.lb && S.lb.on) S.lb.pending = (S.lb.pending||0) + xp; setTimeout(() => lbSubmit(), 1500);
  const t = today(), adv = S.lastDay !== t;
- if (adv) { if (S.lastDay === t-1) S.streak++;
-   else if (S.lastDay === t-2 && S.streak && S.frozeWk !== weekId(t)) { S.frozeWk = weekId(t); S.streak++; setTimeout(() => toast("Streak kept: one missed day each week is forgiven."), 600); }
-   else S.streak = 1; }
+ if (adv) { if (S.lastDay === t-1) S.streak++; else S.streak = 1; }   // a missed day starts the streak again
  S.lastDay = t; S.xp += xp; S.days[t] = (S.days[t]||0) + xp; save(); if (adv) remindProgress(); return adv; }
 function weekId(t){ return Math.floor((t + 3) / 7); }
 const streakGap = () => S.lastDay === null ? 99 : today() - S.lastDay;
-if (streakGap() > 2 || (streakGap() === 2 && S.frozeWk === weekId(today()))) { if (S.streak) { S.streak = 0; save(); } }
-// a streak lives while you do something each day; one missed day a week is forgiven
-const liveStreak = () => { const g = streakGap(); return g <= 1 || (g === 2 && S.frozeWk !== weekId(today())) ? S.streak : 0; };
-// a minute with the Qur'an, a book, du'as, salawat or dhikr keeps the streak, as well as lessons and flashcards
-const STREAK_VIEWS = new Set(["quran", "qasaid", "read", "duas", "guide", "story", "dalail", "salawat", "tasbih", "qaida", "stories", "unit"]);
+if (streakGap() > 1) { if (S.streak) { S.streak = 0; save(); } }
+// a streak lives while you open the app every day; a missed day resets it
+const liveStreak = () => streakGap() <= 1 ? S.streak : 0;
+// opening the app on a day keeps the streak: coming back each day is what counts
 let _stT = null;
-function streakTimer(){ clearTimeout(_stT); if (streakToday() || !STREAK_VIEWS.has(view.name)) return; const v = view.name;
-  _stT = setTimeout(() => { if (view.name === v && !streakToday() && document.visibilityState === "visible") { touchDay(1); toast(`Day ${S.streak} of your streak. May Allah make it constant.`); if (typeof appBadge === "function") appBadge(); } }, 45000); }
+function streakTimer(){ clearTimeout(_stT); if (!S.welcomed || streakToday()) return;
+  _stT = setTimeout(() => { if (!S.welcomed || streakToday() || document.visibilityState !== "visible") return; touchDay(1);
+    toast(S.streak > 1 ? `Day ${S.streak} of your streak. May Allah make it constant.` : "Your streak has started. Come back tomorrow to keep it going."); if (typeof appBadge === "function") appBadge(); }, 1200); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && typeof render === "function" && S.welcomed && !streakToday()) streakTimer(); });
 const streakToday = () => S.lastDay === today();
 
 /* ======================= SPACED REPETITION ======================= */
@@ -2457,7 +2456,7 @@ function profileView(){
     <section class="pg-hero"><div class="pg-lv">${ringSVG((xp - lo) / (hi - lo), 92, "#E9C46A", lv, "Level")}</div>
       <div class="pg-hero-t"><span class="pg-xp"><b>${xp.toLocaleString()}</b> XP</span><span class="pg-next">${(hi - xp).toLocaleString()} XP to level ${lv + 1}</span>
         <div class="pg-streak">${ICON.flame.replace("<svg", '<svg width="18" height="18"')}<b>${liveStreak()}</b>&nbsp;day streak<span class="pg-best">Best: ${bestStreak()}</span></div></div></section>
-    <details class="card pad pg-sec pg-how"><summary><b>What keeps your streak?</b></summary><p class="small" style="margin:8px 0 0">Do something for your deen each day: a lesson, your flashcards, or a minute with the Qur'an, a book, the du'as, salawat or the tasbih. ${streakToday() ? "Today is done, alhamdulillah." : "Nothing yet today."} One missed day each week is forgiven, so a busy day won't break it.</p></details>
+    <details class="card pad pg-sec pg-how"><summary><b>What keeps your streak?</b></summary><p class="small" style="margin:8px 0 0">Open the app once a day. That's all it takes: each day you come back adds one to your streak. ${streakToday() ? "Today is counted, alhamdulillah." : "Not counted yet today."} Miss a day and it starts again from one.</p></details>
     <section class="card pad pg-sec"><div class="pg-h"><h2>This week</h2></div>${weekStrip()}
       <div class="pg-stats">${stat(wkDays + "/7", "days active")}${stat(wkLessons, wkLessons === 1 ? "lesson" : "lessons")}${stat(wkXP, "XP earned")}</div></section>
     ${basicsProgress()}
@@ -2485,7 +2484,7 @@ function settingsView(){
     <div class="seg" role="radiogroup" aria-label="Appearance">${[["auto","Automatic"],["light","Light"],["dark","Dark"]].map(([k,l]) => `<button role="radio" aria-checked="${th===k}" class="${th===k?"on":""}" data-theme="${k}">${l}</button>`).join("")}</div>
     <p class="label">Study</p>
     <div class="setlist">
-      ${row("remind","Streak reminder","A notification at 8pm if you haven't studied yet that day", toggle("remind", !!S.remind))}
+      ${row("remind","Streak reminder","A notification at 8pm if you haven't opened the app yet that day", toggle("remind", !!S.remind))}
       ${row("tlset","Show transliteration","Arabic also written in English letters, under the Arabic", toggle("tlset", !!S.tl))}
       ${row("clang","Question and answer language","Applies to every Q&A deck. More languages are planned", `<select id="clang"><option value="" ${!S.cardLang?"selected":""}>As written</option><option value="en" ${S.cardLang==="en"?"selected":""}>English</option><option value="ar" ${S.cardLang==="ar"?"selected":""}>العربية</option></select>`)}
       ${row("npd","New flashcards a day","Across all subjects", `<select id="npd">${[5,10,15,20,30,50].map(n=>`<option ${n===S.newPerDay?"selected":""}>${n}</option>`).join("")}</select>`)}
@@ -3345,7 +3344,7 @@ function render(){ appBadge(); checkUnlock(); streakTimer(); if (typeof hlHideBa
   app.querySelectorAll("[data-off]").forEach(b => b.onclick = () => saveOffline(+b.dataset.off, b));
   const ob = document.getElementById("off-basics-btn"); if (ob) ob.onclick = () => saveBasicsOffline(ob);
   const rm = $("#remind"); if (rm) rm.onchange = async () => { rm.disabled = true;
-    if (rm.checked) { const err = await remindOn(); if (err) { rm.checked = false; toast(err); } else toast("Reminder on: 8pm, if you haven't studied yet"); }
+    if (rm.checked) { const err = await remindOn(); if (err) { rm.checked = false; toast(err); } else toast("Reminder on: 8pm, if you haven't opened the app yet"); }
     else { await remindOff(); toast("Reminder off"); } rm.disabled = false; };
   const tl = $("#tl"); if (tl) tl.onchange = () => { S.translit = tl.value; save(); toast("Saved"); };
   const ag = $("#advgrades"); if (ag) ag.onchange = () => { S.advancedGrades = ag.checked; save(); };
@@ -7653,5 +7652,5 @@ function bindQasaid(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=3b8ffe383a");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=9fba1722ca");</script></body>
 </html>
