@@ -1231,6 +1231,45 @@ a.qref{color:var(--brand);text-decoration:underline;text-decoration-thickness:1p
 .am-h2 summary{cursor:pointer;color:var(--brand);font-weight:600}
 .am-ar{font-family:var(--arabic);font-size:calc(1.12rem * var(--arz,1));line-height:2;margin:6px 0 4px;text-align:right}
 .am-rem{margin:4px 0 0;padding-left:1.2em;line-height:1.7}
+/* flashcards: one outlined card on a warm paper background, revealed in place */
+.fc-player{background:#ECE8E3}
+@media (prefers-color-scheme:dark){.fc-player{background:var(--bg)}}
+:root[data-theme=dark] .fc-player{background:var(--bg)}
+:root[data-theme=light] .fc-player{background:#ECE8E3}
+.fc-body{display:flex;flex-direction:column;justify-content:center;min-height:62vh}
+.fc-k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#7A756E;text-align:center;margin:0 0 10px}
+.fc{position:relative;border:1.3px solid #6F6B66;border-radius:22px;background:transparent;min-height:300px;padding:44px 22px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fc.rev{cursor:default}
+.fc:not(.rev):active{transform:scale(.99)}
+.fc-corner{position:absolute;top:16px;right:18px}
+.fc-tap{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#6F6B66}
+.fc-info{width:30px;height:30px;border-radius:50%;border:1.3px solid #6F6B66;background:none;color:#4A4743;display:grid;place-items:center;font:600 .9rem/1 Georgia,serif;font-style:italic;cursor:pointer;padding:0}
+.fc-info svg{width:16px;height:16px}
+.fc-ar{font-family:var(--arabic);font-size:calc(3.2rem * var(--arz,1));line-height:1.6;color:#1A1A1A}
+.fc-ar.sm{font-size:calc(1.9rem * var(--arz,1));color:#8A857E;line-height:1.4}
+.fc-mean{font-size:1.75rem;font-weight:500;line-height:1.25;color:#1A1A1A;letter-spacing:-.01em}
+.fc-tl{font-style:italic;color:#7A756E;font-size:1.05rem}
+.fc-q{font-size:1.2rem;line-height:1.55;margin:0;color:#1A1A1A}
+.fc-q.ar{font-family:var(--arabic);font-size:calc(1.5rem * var(--arz,1));line-height:1.9;text-align:right;width:100%}
+.fc-back{width:100%;border-top:1px solid #C9C4BD;padding-top:14px;margin-top:4px;text-align:left;color:#1A1A1A}
+.fc-deeper,.fc-reveal{display:block;margin:16px auto 0;background:none;border:0;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:#6F6B66;cursor:pointer;padding:10px 14px}
+.fc-reveal{font-size:.9rem;margin:0 auto}
+.fc-foot{background:transparent;border:0;box-shadow:none}
+.fc-grades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fc-grades.two{grid-template-columns:1fr 1fr}
+.fc-g{border:1.3px solid #6F6B66;border-radius:14px;background:transparent;padding:14px 4px 10px;font-size:1rem;color:#3A3835;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.fc-g span{font-size:.66rem;color:#8A857E}
+.fc-g:active{background:rgba(0,0,0,.05)}
+.fc-player .phead .bar{background:rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){.fc,.fc-g,.fc-info{border-color:#8A857E}.fc-ar,.fc-mean,.fc-q,.fc-back{color:var(--ink)}.fc-g{color:var(--ink)}}
+:root[data-theme=dark] .fc,:root[data-theme=dark] .fc-g{border-color:#8A857E}
+:root[data-theme=dark] .fc-ar,:root[data-theme=dark] .fc-mean,:root[data-theme=dark] .fc-q,:root[data-theme=dark] .fc-g,:root[data-theme=dark] .fc-back{color:var(--ink)}
+.fc-player .tools{justify-content:center;gap:6px;margin-top:14px}
+.fc-player .tools .tool{background:transparent;border:1px solid #B9B3AB;color:#5E5A55;font-size:.78rem;padding:6px 11px;min-height:0;box-shadow:none}
+.fc-player .tools .tool svg{width:14px;height:14px}
+.fc-player .tools .tool[data-tlbtn]{display:none}
+.fc-player .tools .tool.on{border-color:var(--brand);color:var(--brand)}
+.fc-player .tools .tool span,.fc-player .tools .tool{font-size:.78rem!important;font-weight:500}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -3064,24 +3103,42 @@ function cardBack(c){
     ${c.aw||c.ai?`<p class="review-note">Awaiting a teacher's check</p>`:""}
     ${c.ex?`<div class="ayah">${escQ(c.ex)}</div>`:""}${c.exr?`<div class="ref">${esc(c.exr)}</div>`:""}</div>`;
 }
+// one outlined card: the front, and after a tap the answer on the same card
+function studyCardHTML(c, d, shown){
+  const v = viewCard(c), esc = c.deck === "quran" ? escQ : window.escH, big = v.fa && v.f.length < 24 && !v.ba;
+  const word = big && !/\s/.test(v.f.trim()) && typeof showLookup === "function";
+  const head = shown ? (word ? `<button class="fc-corner fc-info" id="fcinfo" aria-label="More about this word">${ICON.info || "i"}</button>` : "") : `<span class="fc-corner fc-tap" aria-hidden="true">Tap to reveal</span>`;
+  let body;
+  if (big) body = shown
+    ? `<div class="fc-ar sm" lang="ar" dir="rtl">${esc(v.f)}</div><div class="fc-mean">${esc(v.b)}</div>${typeof tlWord === "function" ? `<div class="fc-tl">${esc(String(tlWord(v.f.trim(), false) || "").toLowerCase())}</div>` : ""}`
+    : `<div class="fc-ar" lang="ar" dir="rtl">${esc(v.f)}</div>`;
+  else { const back = shown ? cardBack(c).replace(/^<div class="card answer" style="margin-top:12px">/, '<div class="fc-back">') : "";
+    body = `<p class="fc-q ${v.fa ? "ar" : ""}" ${v.fa ? 'lang="ar" dir="rtl"' : ""}>${esc(v.f)}</p>${back}`; }
+  return `<div class="fc-k">${esc(d.title)}${v.g ? ` · ${esc(v.g)}` : ""}</div>
+    <div class="fc ${shown ? "rev" : ""} ${big ? "fc-big" : ""}" id="fc" ${shown ? "" : 'role="button" tabindex="0" aria-label="Tap to reveal the answer"'}>${head}${body}${v.s ? `<span class="pill" style="margin-top:10px">${esc(v.s)}</span>` : ""}</div>
+    ${shown && word ? `<button class="fc-deeper" id="fcdeep">Explore deeper ›</button>` : ""}`;
+}
 function renderStudy(){
   const c = Q.q[Q.i]; if (!c) return finishStudy();
   const st = S.cards[c.id], d = Q.deckById[c.deck];
   const simple = !S.advancedGrades;
-  const foot = !Q.shown ? `<div class="pfoot"><button class="btn" id="show">Show answer</button></div>`
-    : simple ? `<div class="pfoot"><div class="grades two"><button class="grade g0" data-g="0">↻ Redo<span>see it again soon</span></button><button class="grade g2" data-g="2">✓ Got it<span>${st && st.ivl >= 1 ? `next check in ${ivlLabel(st,2)}` : "tick it off"}</span></button></div></div>`
-    : `<div class="pfoot"><div class="grades">${["Again","Hard","Good","Easy"].map((l,g)=>`<button class="grade g${g}" data-g="${g}">${l}<span>${ivlLabel(st,g)}</span></button>`).join("")}</div></div>`;
-  $("#app").innerHTML = `<div class="player"><div class="player-in"><div class="phead"><button class="x" id="quit" aria-label="Stop studying">${ICON.x}</button><div class="bar"><i style="width:${Q.done/Q.total*100}%"></i></div><span class="count">${Q.q.length-Q.i} left</span></div>
-    <div class="pbody">${cardFront(c,d)}${Q.shown?cardBack(c):""}${toolRow(keyCard(c), !st || st.ivl < MASTER_IVL)}</div>${foot}</div></div>`;
+  const foot = !Q.shown ? `<div class="pfoot fc-foot"><button class="fc-reveal" id="show">Tap to reveal</button></div>`
+    : simple ? `<div class="pfoot fc-foot"><div class="fc-grades two"><button class="fc-g" data-g="0">Again<span>see it again soon</span></button><button class="fc-g" data-g="2">Got it<span>${st && st.ivl >= 1 ? `next in ${ivlLabel(st,2)}` : "tick it off"}</span></button></div></div>`
+    : `<div class="pfoot fc-foot"><div class="fc-grades">${["Again","Hard","Good","Easy"].map((l,g)=>`<button class="fc-g" data-g="${g}">${l}<span>${ivlLabel(st,g)}</span></button>`).join("")}</div></div>`;
+  $("#app").innerHTML = `<div class="player fc-player"><div class="player-in"><div class="phead"><button class="x" id="quit" aria-label="Stop studying">${ICON.x}</button><div class="bar"><i style="width:${Q.done/Q.total*100}%"></i></div><span class="count">${Q.q.length-Q.i} left</span></div>
+    <div class="pbody fc-body">${studyCardHTML(c, d, Q.shown)}${toolRow(keyCard(c), !st || st.ivl < MASTER_IVL)}</div>${foot}</div></div>`;
   bindTools($("#app"), renderStudy);
   const kn = $("#know"); if (kn) kn.onclick = () => knowCard(c);
-  const sh = $("#show"); if (sh) sh.onclick = () => { Q.shown = true; renderStudy(); };
+  const reveal = () => { if (!Q.shown) { Q.shown = true; renderStudy(); } };
+  const sh = $("#show"); if (sh) sh.onclick = reveal;
+  const fc = $("#fc"); if (fc && !Q.shown) { fc.onclick = reveal; fc.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); } }; }
+  const look = () => showLookup(viewCard(c).f.trim(), {}); const fi = $("#fcinfo"), fd = $("#fcdeep"); if (fi) fi.onclick = look; if (fd) fd.onclick = look;
   document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => grade(+b.dataset.g));
   $("#quit").onclick = () => { Q = null; touchDay(0); render(); };
 }
 function knowCard(c){
   if (!S.cards[c.id]){ const t = today(); S.newDone[t] = S.newDone[t]||{}; S.newDone[t][c.deck] = (S.newDone[t][c.deck]||0) + 1; }
-  S.cards[c.id] = { ivl:21, ease:2.6, reps:1, lapses:0, due:today()+21, known:true };
+  S.cards[c.id] = { ivl:21, ease:2.6, reps:1, lapses:0, due:today()+21, known:true }; deckKnow(c, true);
   Q.q = Q.q.filter((x, j) => j <= Q.i || x.id !== c.id); Q.done++; Q.i++; Q.shown = false; save();
   toast("Marked as known. It returns in 3 weeks for a quick check"); renderStudy();
 }
@@ -3089,6 +3146,7 @@ function grade(g){
   const c = Q.q[Q.i], prev = S.cards[c.id];
   if (!prev){ const t = today(); S.newDone[t] = S.newDone[t]||{}; S.newDone[t][c.deck] = (S.newDone[t][c.deck]||0) + 1; }
   const { s, wasReview } = schedule(prev, g); S.cards[c.id] = s;
+  if (g >= 2) deckKnow(c, true); else if (g === 0 && prev && prev.ivl >= 1) deckKnow(c, false);   // vocabulary cards tick words off in the books
   if (wasReview){ S.log.push(g >= 1 ? 1 : 0); if (S.log.length > 1000) S.log = S.log.slice(-600); }
   if (s.ivl === 0){ Q.q.splice(Math.min(Q.q.length, Q.i + 4), 0, c); Q.total++; }
   Q.done++; Q.i++; Q.shown = false; Q.xp++; S.xp++; S.days[today()] = (S.days[today()]||0) + 1; save(); renderStudy();
@@ -3395,6 +3453,7 @@ try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", appl
   S.unlocked = [...new Set((S.unlocked || [1]).filter(n => n >= 1 && n <= YEARS.length))]; if (!S.unlocked.length) S.unlocked = [1]; save();
   try { await Promise.all(S.unlocked.map(n => loadYear(n).catch(() => {}))); }
   catch(e){ $("#app").innerHTML = `<div class="done-screen"><p><b>Couldn't load the lessons.</b></p><p class="muted small">Check your connection and refresh the page.</p></div>`; return; }
+  try { syncDeckKnown(); } catch(e){}
   render();
 })();
 
@@ -4202,7 +4261,15 @@ const KW = () => (S.known = S.known || {});
 // very common particles and pronouns count as known from the start
 const KW_BASE = new Set("في من على إلى عن أن إن ما لا لم لن قد ثم أو أم بل هو هي هم هما أنا نحن أنت هذا هذه ذلك تلك الذي التي الذين كان كل بعض مع عند إذا إذ حتى لو لأن فإن وإن ولا وما ومن وفي وهو وهي قال الله يا له لها لهم به بها فيه فيها منه منها عليه عليها أنه إنه أي إلا لكن كما إنما أما أيضا غير بين بعد قبل كذلك وقد فقد ولم فلا وإذا وكان".split(" ").map(w => w.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي")));
 const kwKey = w => normAr(w).replace(/\s/g, "");
-const isKnown = k => KW_BASE.has(k) || !!KW()[k];
+const isKnown = k => KW_BASE.has(k) || !!KW()[k] || !!(S.knownDeck || {})[k];
+// words learnt in the app's own flashcard decks count as known in the books: a single Arabic word on the front,
+// answered right at least once. The common prefixes (al-, wa-, bi-, fa-, li-) are counted too, so الكتاب and وكتب match.
+const DECK_PRE = ["", "ال", "و", "وال", "ف", "فال", "ب", "بال", "ل", "لل", "ك"];
+function deckWordKey(c){ if (!c || !c.fa || !c.f) return ""; const w = String(c.f).trim(); if (/[\s\/،,()]/.test(w) || w.length > 24) return ""; const k = kwKey(w).replace(/[^ء-ي]/g, ""); return k.length >= 2 ? k : ""; }
+function deckKnow(c, on){ const k = deckWordKey(c); if (!k) return; const D = (S.knownDeck = S.knownDeck || {});
+  DECK_PRE.forEach(p => { const x = (k.startsWith("ال") && p.endsWith("ل") ? p.slice(0, -1) : p) + k; if (on) D[x] = 1; else delete D[x]; }); }
+// bring in everything already learnt before this was added
+function syncDeckKnown(){ const before = Object.keys(S.knownDeck || {}).length; for (const d of allDecks()) { if (!d.cards) continue; for (const c of d.cards) { const st = S.cards[c.id]; if (st && (st.ivl >= 1 || st.known)) deckKnow(c, true); } } const n = Object.keys(S.knownDeck || {}).length - before; if (n) save(); return n; }
 function setKnown(k, on){ if (on) KW()[k] = 1; else delete KW()[k]; save(); }
 function markUnknown(root){
   const W = /[ء-يٱ][ء-يٱً-ٰٟ]*/g, inMW = new Set(MW().map(x => x.k));
@@ -4234,7 +4301,7 @@ function wordBar(el, word, rr, ctx){
 const VOCAB = {};
 async function loadVocab(file){ if (VOCAB[file]) return VOCAB[file]; try { const r = await fetch(`data/vocab/${file}.json`); VOCAB[file] = r.ok ? await r.json() : null; } catch(e){ VOCAB[file] = null; } return VOCAB[file]; }
 const bwGoal = (b, V) => Math.min(V.w.length, Math.max(100, ((S.bwGoal || {})[b.file]) || Math.min(1200, V.w.length)));
-function vocabStats(V, N){ const inMW = new Set(MW().map(x => x.k)); let known = 0, learning = 0; const W = N ? V.w.slice(0, N) : V.w;
+function vocabStats(V, N){ try { syncDeckKnown(); } catch(e){} const inMW = new Set(MW().map(x => x.k)); let known = 0, learning = 0; const W = N ? V.w.slice(0, N) : V.w;
   for (const [k, , n] of W) { if (isKnown(k)) known += n; else if (inMW.has(k)) learning += n; }
   const next = W.filter(([k]) => !isKnown(k) && !inMW.has(k));
   return { known, learning, pct: known / V.total, pctL: (known + learning) / V.total, next }; }
@@ -7741,5 +7808,5 @@ function bindAmal(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=af2728b1c3");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=9ad50e1dde");</script></body>
 </html>
