@@ -1288,6 +1288,8 @@ a.qref{color:var(--brand);text-decoration:underline;text-decoration-thickness:1p
 .pl-w.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .pl-foot{position:sticky;bottom:calc(var(--navh,64px) + 8px);display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--surface);box-shadow:0 4px 18px rgba(0,0,0,.12)}
 .vp-pace{display:flex;gap:8px}.vp-pace .choice{flex:1;padding:8px 6px;text-align:center}
+.fb-btn{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;font-family:var(--sans,inherit)}
+.fb-body{font-size:1.2rem;line-height:2.05;text-align:justify}.fb-body p{margin:0 0 .8em}.fb-h{font-size:1.15rem;margin:1em 0 .4em;color:var(--accent,#1f6f5c)}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -2780,12 +2782,33 @@ function textView(b){
     <p class="label">Contents</p>${toc}
     <p class="small muted" style="margin-top:14px">${T.ai?"The harakat and English are awaiting a teacher's check. ":T.ai_harakat?"The harakat were added by computer and are awaiting a teacher's check. ":""}${hasEn(b)?"":"Arabic text from the OpenITI corpus; English will be added."}</p>`);
 }
+/* Fatḥ al-Bārī: Imam Ibn Ḥajar's commentary on each hadith of Ṣaḥīḥ al-Bukhārī, by the hadith's number (data/sharh/fath/<n/100>.json) */
+const FATH = {};
+const bukhNo = (s, j) => { const m = s.en && s.en[j] && /^Bukhari (\d+)/.exec(s.en[j]); return m ? +m[1] : 0; };
+const fathBtn = (b, s, j) => b.file === "bukhari" && bukhNo(s, j) ? `<button class="linkbtn small fb-btn" data-fath="${bukhNo(s, j)}">${ICON.book ? ICON.book.replace("<svg", '<svg width="15" height="15"') : ""} Commentary: Fatḥ al-Bārī</button>` : "";
+async function fathGet(n){ const k = Math.floor(n / 100);
+  if (!FATH[k]) FATH[k] = await fetchJSON(`data/sharh/fath/${k}.json`);
+  return FATH[k]; }
+async function openFath(n){
+  let d; try { d = await fathGet(n); } catch (e) { return toast("The commentary needs a connection the first time it's opened."); }
+  let m = n, t = d[n];
+  if (!t) { for (m = n - 1; m >= Math.max(1, n - 40); m--) { const dd = await fathGet(m).catch(() => ({})); if (dd[m]) { t = dd[m]; break; } } }
+  const body = t ? t.split("\n").map(p => p.startsWith("## ") ? `<h3 class="fb-h">${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join("") : "";
+  qSheet(`<p class="q-sheet-k">Ṣaḥīḥ al-Bukhārī ${n} · Fatḥ al-Bārī</p>
+    <p class="small muted" style="margin:0 0 8px">The commentary of Imam Ibn Ḥajar al-ʿAsqalānī <bdi class="hon" lang="ar">رحمه الله</bdi>. ${t && m !== n ? `In the printed edition his commentary on this hadith comes together with hadith ${m}, shown here. ` : ""}Tap any word to look it up.</p>
+    ${body ? `<div class="fb-body ar" lang="ar" dir="rtl">${body}</div>` : `<p class="muted">Ibn Ḥajar explains this narration where it first appears in the book.</p>`}
+    <div class="btnrow"><button class="btn ghost" id="fbprev" ${n <= 1 ? "disabled" : ""}>‹ Hadith ${n - 1}</button><button class="btn" id="fbnext" ${n >= 7563 ? "disabled" : ""}>Hadith ${n + 1} ›</button></div>`,
+  (el) => {
+    el.querySelector(".fb-body")?.addEventListener("click", e => { const w = wordAt(e.clientX, e.clientY); if (normAr(w).length >= 2) showLookup(w, {}); });
+    el.querySelector("#fbprev").onclick = () => openFath(n - 1); el.querySelector("#fbnext").onclick = () => openFath(n + 1);
+  });
+}
 function readView(b, i){
   const T = TEXTS[b.file]; if (!T) return `<p class="muted">Loading…</p>`;
   const s = T.sections[i], P = S.readPrefs = Object.assign({ harakat:true, english:true, size:2, rate:1 }, S.readPrefs||{}), key = `t|${b.id}|${i}`;
   const ar = s.v || s.p;   // esc() removes harakat when they're switched off, but never inside ayat
   const enBook = !hasAr(ar.slice(0, 3).join(" "));
-  const paras = ar.map((t,j) => enBook ? `<div class="para" data-pj="${j}"><p class="en-read en-only" dir="ltr">${esc(t)}</p></div>` : `<div class="para" data-pj="${j}"><p class="ar-read">${esc(t)}</p>${tlLine(t, "tl-read")}${P.english && s.en && s.en[j] ? `<p class="en-read">${esc(s.en[j])}</p>` : ""}</div>`).join("");
+  const paras = ar.map((t,j) => enBook ? `<div class="para" data-pj="${j}"><p class="en-read en-only" dir="ltr">${esc(t)}</p></div>` : `<div class="para" data-pj="${j}"><p class="ar-read">${esc(t)}</p>${tlLine(t, "tl-read")}${P.english && s.en && s.en[j] ? `<p class="en-read">${esc(s.en[j])}</p>` : ""}${fathBtn(b, s, j)}</div>`).join("");
   return `<div class="player"><div class="player-in"><div class="phead"><button class="x" id="rquit" aria-label="Close">${ICON.x}</button><div class="bar"><i style="width:${(i+1)/T.sections.length*100}%;background:${b.color}"></i></div><span class="count">${i+1}/${T.sections.length}</span></div>
     <div class="pbody reader rf-${P.font || "naskh"}"><div class="kicker">${esc(b.title)}${s.parent?` · <span class="${hasAr(s.parent)?"ar":""}">${esc(s.parent)}</span>`:""}</div>
       ${hasAr(s.h)?`<h2 class="ar" style="text-align:right;font-size:1.5rem;margin:4px 0 2px">${esc(s.h)}</h2>`:`<h2 style="font-size:1.25rem;margin:4px 0 2px">${esc(s.h)}</h2>`}${s.he?`<p class="muted" style="margin:0 0 8px">${esc(s.he)}</p>`:""}
@@ -2938,6 +2961,7 @@ async function showLookup(word, ctx){
 }
 let READ_TURN = "";
 function bindRead(b, i){
+  app.querySelectorAll("[data-fath]").forEach(x => x.onclick = e => { e.stopPropagation(); openFath(+x.dataset.fath); });
   if ((S.rdTips || 0) <= 12) S.rdTips = (S.rdTips || 0) + 1;
   setTimeout(() => { READ_TURN = ""; }, 0);
   const T = TEXTS[b.file]; bindTools($("#app"), () => { $("#app").innerHTML = readView(b, i); bindRead(b, i); });
@@ -7901,5 +7925,5 @@ function bindAmal(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=82e5f98276");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=14bb71e025");</script></body>
 </html>
