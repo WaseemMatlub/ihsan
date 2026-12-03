@@ -1301,6 +1301,11 @@ a.qref{color:var(--brand);text-decoration:underline;text-decoration-thickness:1p
 .mx-rib{position:absolute;top:-2px;right:22px;width:22px;height:46px;border:0;padding:0;background:#C62828;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);z-index:3;box-shadow:none;cursor:pointer}
 .mx-sheet{position:relative}
 .q-bmrow{display:flex!important;align-items:center;gap:12px;text-align:left}.q-bmi,.q-bmi svg{color:#C62828!important;flex:0 0 auto;display:flex}
+.fc-pl{margin-top:8px;font-family:"Amiri",serif;font-size:1.25rem;color:#333}.fc-pl span{font-family:var(--sans,inherit);font-size:.72rem;color:#777;margin-left:6px}
+.fc-ex{margin-top:14px;padding-top:12px;border-top:1px solid #eee;width:100%}.fc-ex .ar{font-family:"IndoPak","Amiri",serif;font-size:1.2rem;line-height:2;margin:0;text-align:center}.fc-exr{font-size:.82rem;color:#666;margin:6px 0 0;line-height:1.5}
+.fc-hit{background:#FFF1C9;color:inherit;border-radius:4px;padding:0 2px}
+.tech-e{padding:12px 0;border-bottom:1px solid var(--line,#eee)}.tech-h{margin:0;font-size:1.35rem;font-family:"Amiri",serif}.tech-src{margin:2px 0 6px;font-size:.8rem;color:#777}.tech-src .pill{font-size:.7rem;padding:1px 7px;margin-left:4px}
+.tech-d{margin:0;font-family:"Amiri",serif;font-size:1.12rem;line-height:1.95;text-align:right}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -1433,7 +1438,7 @@ nav.tabs .in{grid-template-columns:repeat(4,1fr)}
 <script>
 "use strict";
 /* ============================ SYLLABUS ============================ */
-const META = {"decks": {"hidaya1": 6454, "burda": 336, "proofs": 228, "nuqaya": 2519, "qatr": 1875, "poetry": 4971, "ajr": 150, "hidaya3": 6490, "roots": 1000, "themed": 6012, "iqtisad": 1413, "mufradat": 1630, "msa2": 3372, "ghawth": 232, "mercy": 770, "quran": 500, "fard_aqeedah": 57, "jalalayn_amma": 527, "fard_zakat": 92, "hidaya2": 5901, "qushayri": 578, "msa1": 3400, "fard_halal": 50, "verbs1": 700, "tajwid": 80, "fard_salah": 432, "mughni": 751, "quduri": 2441, "seerah1": 74, "qasaid": 4090, "jalalayn": 6121, "philosophy": 3699, "izzi": 471, "fard_words": 231, "alfiyya": 1257, "nouns1k": 694, "bina": 241, "naqsh": 1391, "fard_tahara": 206, "mantiq": 54, "kanz": 1433, "verbs2": 700, "nur": 1083, "history": 52, "hidaya4": 6376, "fuqaha": 3548, "shamail_qa": 49, "ithaf": 311, "sharhizzi": 2488, "nasafiyyah": 1401, "sirr": 536, "fard_sawm": 74}, "lines": {"irab": 78, "tahawiyya": 108, "jazariyya": 108, "signs2": 179, "arbain": 137, "signs": 83, "jawhara": 142, "juz_amma": 527, "majalla": 99, "bayquniyya": 34, "umm": 57}, "texts": {"tahawiyya_full": 11, "mukhtar": 154, "ayyuha": 5, "lubb": 32, "burda": 17, "bidaya": 48, "radd": 2967, "nuzha": 72, "shamail": 58, "fusul": 95, "ghunya": 400, "qatr": 92, "ibnmajah": 1424, "ihya": 997, "abudawud": 1882, "mabsut": 2650, "milal": 256, "kafiya": 103, "kashf": 156, "riyad": 373, "adhkar": 365, "fiqh_akbar": 27, "maraqi": 92, "muwatta": 703, "nawawi_seerah": 17, "iqtisad": 63, "usul_sarakhsi": 242, "azhari": 33, "jazariyya": 19, "miatamil": 61, "tuhfa": 217, "nuryaqin": 246, "nasafi": 561, "risala": 105, "maqamat": 60, "tirmidhi": 2265, "maqayis": 206, "arbain": 45, "tawdih": 117, "ajurrumiyya": 25, "shifa": 185, "mughni": 138, "quduri": 119, "manar": 4, "jalalayn": 252, "isaghuji": 36, "muslim": 758, "tarifat": 59, "alfiyya": 82, "talkhis": 33, "jawhara": 12, "husn_maqsid": 4, "tamhid": 49, "hikam": 19, "qut": 492, "qisas": 173, "hidayatnahw": 325, "tabyin": 885, "kanz": 200, "mukhtasar_maani": 73, "baydawi": 3458, "mizan_usul": 148, "hidaya": 456, "tarikh_khulafa": 190, "nihaya_fitan": 431, "nahwmir": 144, "sharh_maani": 597, "nasai": 2514, "mishkat": 847, "taarruf": 60, "nur_idah": 263, "usul_shashi": 103, "fitan": 131, "badai": 1738, "majalla": 74, "ikhtiyar": 1049, "bayquniyya": 1, "tadhkira": 356, "shatibiyya": 77, "tajrid": 243, "tibyan": 25, "umm": 6, "bukhari": 780, "munqidh": 16, "ibnhisham": 2164}, "textsAudio": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": false, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": false, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": false, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": false, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsAi": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": true, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": true, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": true, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsEn": {"tahawiyya_full": true, "mukhtar": false, "ayyuha": false, "lubb": true, "burda": true, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": true, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": true, "tarifat": false, "alfiyya": false, "talkhis": true, "jawhara": true, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": true, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": true, "bukhari": true, "munqidh": false, "ibnhisham": false}};
+const META = {"decks": {"n_a1": 389, "hidaya1": 6454, "burda": 336, "n_a2": 414, "proofs": 228, "nuqaya": 2519, "qatr": 1875, "poetry": 4971, "ajr": 150, "hidaya3": 6490, "roots": 1000, "themed": 6012, "iqtisad": 1413, "mufradat": 1630, "msa2": 3372, "ghawth": 232, "mercy": 770, "quran": 500, "fard_aqeedah": 57, "jalalayn_amma": 527, "fard_zakat": 92, "hidaya2": 5901, "qushayri": 578, "v_a1": 200, "msa1": 3400, "fard_halal": 50, "v_a2": 250, "v_b1": 450, "verbs1": 700, "tajwid": 80, "n_b2": 558, "fard_salah": 432, "mughni": 751, "quduri": 2441, "seerah1": 74, "qasaid": 4090, "jalalayn": 6121, "philosophy": 3699, "izzi": 471, "fard_words": 231, "alfiyya": 1257, "nouns1k": 694, "bina": 241, "naqsh": 1391, "fard_tahara": 206, "v_b2": 500, "mantiq": 54, "kanz": 1433, "n_b1": 337, "verbs2": 700, "nur": 1083, "history": 52, "hidaya4": 6376, "fuqaha": 3548, "shamail_qa": 49, "ithaf": 311, "sharhizzi": 2488, "nasafiyyah": 1401, "sirr": 536, "fard_sawm": 74}, "lines": {"irab": 78, "tahawiyya": 108, "jazariyya": 108, "signs2": 179, "arbain": 137, "signs": 83, "jawhara": 142, "juz_amma": 527, "majalla": 99, "bayquniyya": 34, "umm": 57}, "texts": {"tahawiyya_full": 11, "mukhtar": 154, "ayyuha": 5, "lubb": 32, "burda": 17, "bidaya": 48, "radd": 2967, "nuzha": 72, "shamail": 58, "fusul": 95, "ghunya": 400, "qatr": 92, "ibnmajah": 1424, "ihya": 997, "abudawud": 1882, "mabsut": 2650, "milal": 256, "kafiya": 103, "kashf": 156, "riyad": 373, "adhkar": 365, "fiqh_akbar": 27, "maraqi": 92, "muwatta": 703, "nawawi_seerah": 17, "iqtisad": 63, "usul_sarakhsi": 242, "azhari": 33, "jazariyya": 19, "miatamil": 61, "tuhfa": 217, "nuryaqin": 246, "nasafi": 561, "risala": 105, "maqamat": 60, "tirmidhi": 2265, "maqayis": 206, "arbain": 45, "tawdih": 117, "ajurrumiyya": 25, "shifa": 185, "mughni": 138, "quduri": 119, "manar": 4, "jalalayn": 252, "isaghuji": 36, "muslim": 758, "tarifat": 59, "alfiyya": 82, "talkhis": 33, "jawhara": 12, "husn_maqsid": 4, "tamhid": 49, "hikam": 19, "qut": 492, "qisas": 173, "hidayatnahw": 325, "tabyin": 885, "kanz": 200, "mukhtasar_maani": 73, "baydawi": 3458, "mizan_usul": 148, "hidaya": 456, "tarikh_khulafa": 190, "nihaya_fitan": 431, "nahwmir": 144, "sharh_maani": 597, "nasai": 2514, "mishkat": 847, "taarruf": 60, "nur_idah": 263, "usul_shashi": 103, "fitan": 131, "badai": 1738, "majalla": 74, "ikhtiyar": 1049, "bayquniyya": 1, "tadhkira": 356, "shatibiyya": 77, "tajrid": 243, "tibyan": 25, "umm": 6, "bukhari": 780, "munqidh": 16, "ibnhisham": 2164}, "textsAudio": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": false, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": false, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": false, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": false, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsAi": {"tahawiyya_full": false, "mukhtar": false, "ayyuha": false, "lubb": true, "burda": false, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": true, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": false, "tarifat": false, "alfiyya": false, "talkhis": true, "jawhara": false, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": false, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": false, "bukhari": false, "munqidh": false, "ibnhisham": false}, "textsEn": {"tahawiyya_full": true, "mukhtar": false, "ayyuha": false, "lubb": true, "burda": true, "bidaya": false, "radd": false, "nuzha": false, "shamail": false, "fusul": false, "ghunya": false, "qatr": false, "ibnmajah": false, "ihya": false, "abudawud": false, "mabsut": false, "milal": true, "kafiya": false, "kashf": false, "riyad": false, "adhkar": false, "fiqh_akbar": true, "maraqi": false, "muwatta": false, "nawawi_seerah": false, "iqtisad": false, "usul_sarakhsi": false, "azhari": false, "jazariyya": true, "miatamil": false, "tuhfa": false, "nuryaqin": false, "nasafi": false, "risala": false, "maqamat": false, "tirmidhi": false, "maqayis": false, "arbain": true, "tawdih": false, "ajurrumiyya": true, "shifa": false, "mughni": false, "quduri": false, "manar": false, "jalalayn": false, "isaghuji": false, "muslim": true, "tarifat": false, "alfiyya": false, "talkhis": true, "jawhara": true, "husn_maqsid": false, "tamhid": false, "hikam": false, "qut": false, "qisas": false, "hidayatnahw": false, "tabyin": false, "kanz": false, "mukhtasar_maani": false, "baydawi": false, "mizan_usul": false, "hidaya": false, "tarikh_khulafa": false, "nihaya_fitan": false, "nahwmir": false, "sharh_maani": false, "nasai": false, "mishkat": false, "taarruf": false, "nur_idah": true, "usul_shashi": false, "fitan": false, "badai": false, "majalla": false, "ikhtiyar": false, "bayquniyya": true, "tadhkira": false, "shatibiyya": false, "tajrid": false, "tibyan": false, "umm": true, "bukhari": true, "munqidh": false, "ibnhisham": false}};
 const YEARS = [   // THE COURSE PLAN: the six-year madrasa curriculum. To move or add something, edit this list only: decks are in data/decks/<id>.json, lesson books in data/lines/<id>.json, full texts are LIBRARY ids (read:[...]). term: 1-3. opt: optional, never gates a year. planned: [subject, title] still being added.
  { n:1, hours:140, title:"Foundations", ar:"السَّنَةُ الْأُولَى", desc:"How Arabic verbs are built, the first book of nahw, everyday Arabic, the fiqh of worship from Nur al-Idah, the creed of al-Tahawi, the Forty Hadith, Ayyuha al-Walad and the life of the Prophet ﷺ.",
    outcomes:["Build any regular verb in its past, present and verbal-noun forms (Bina' al-Af'al)", "Parse a simple sentence with al-Ajurrumiyyah and its commentary", "Know the fiqh of purification, prayer and fasting from Nur al-Idah", "State the creed of Ahl al-Sunnah with al-'Aqidah al-Tahawiyyah", "Know the Forty Hadith of Imam al-Nawawi and the life of the Prophet ﷺ"],
@@ -1444,11 +1449,11 @@ const YEARS = [   // THE COURSE PLAN: the six-year madrasa curriculum. To move o
    decks:[
      { id:"bina", simple:true, term:1, title:"Bina' al-Af'al", sub:"Sarf: how Arabic verbs are built", glyph:"", color:"#B5651D", subject:"Sarf" },
      { id:"ajr", simple:true, term:1, title:"al-Tuhfah al-Saniyyah 'ala al-Ajurrumiyyah", sub:"Nahw: the first text, question by question", glyph:"", color:"#B5651D", subject:"Nahw" },
-     { id:"verbs1", term:1, vocab:1, title:"Vocabulary 1: verbs 1–700", sub:"The most used Arabic verbs, with past, present and verbal noun", glyph:"ف", color:"#B5651D", subject:"Arabic vocabulary" },
-     { id:"verbs2", term:2, vocab:2, title:"Vocabulary 2: verbs 701–1,400", sub:"The next most used verbs", glyph:"", color:"#B5651D", subject:"Arabic vocabulary" },
-     { id:"quran", term:2, vocab:3, title:"Vocabulary 3: Qur'an words", sub:"The 500 most common words of the Qur'an: about 86% of its text", glyph:"ق", color:"#8A4FA3", subject:"Arabic vocabulary" },
-     { id:"roots", term:3, vocab:4, title:"Vocabulary 4: the roots", sub:"The 1,000 roots of the Qur'an, most common first", glyph:"ج", color:"#8A4FA3", subject:"Arabic vocabulary" },
-     { id:"nouns1k", term:3, vocab:5, title:"Vocabulary 5: everyday nouns", sub:"The nouns used most across the Library and the Qur'an", glyph:"", color:"#B5651D", subject:"Arabic vocabulary" },
+     { id:"v_a1", term:1, vocab:1, title:"Vocabulary A1: verbs 1–200", sub:"The most used Arabic verbs, with past, present and verbal noun", glyph:"ف", color:"#B5651D", subject:"Arabic vocabulary" },
+     { id:"n_a1", term:1, vocab:2, title:"Vocabulary A1: nouns", sub:"Everyday nouns by topic: people, food, the body, places, time", glyph:"", color:"#B5651D", subject:"Arabic vocabulary" },
+     { id:"v_a2", term:2, vocab:3, title:"Vocabulary A2: verbs 201–450", sub:"The next most used verbs", glyph:"", color:"#B5651D", subject:"Arabic vocabulary" },
+     { id:"n_a2", term:2, vocab:4, title:"Vocabulary A2: nouns", sub:"Work, home, nature, learning and ideas, by topic", glyph:"", color:"#B5651D", subject:"Arabic vocabulary" },
+     { id:"quran", term:3, vocab:5, title:"Qur'an words", sub:"The 500 most common words of the Qur'an: about 86% of its text", glyph:"ق", color:"#8A4FA3", subject:"Arabic vocabulary" },
      { id:"themed", opt:true, title:"Arabic vocabulary by topic", sub:"6,000 everyday words grouped by subject, towards B1", glyph:"", color:"#B5651D", subject:"Arabic" },
      { id:"nur", simple:true, term:2, title:"Nur al-Idah", sub:"Imam al-Shurunbulali رحمه الله: purification, prayer, fasting", glyph:"ن", color:"#2F6E8F", subject:"Fiqh" },
      { id:"seerah1", simple:true, term:3, title:"Seerah essentials", sub:"The life of the Prophet ﷺ from birth to his ﷺ passing", glyph:"", color:"#9A6A1F", subject:"Seerah" } ],
@@ -1462,6 +1467,11 @@ const YEARS = [   // THE COURSE PLAN: the six-year madrasa curriculum. To move o
      { id:"juz_amma", type:"lines", per:5, term:3, title:"Translating Juz' 'Amma", sub:"The meaning of each ayah, from al-Nas back to al-Naba'", glyph:"", color:"#1F6F78", subject:"Qur'an translation", ask:"What does this ayah mean?", askTitle:"The ayah" } ],
    decks:[
      { id:"izzi", simple:true, term:1, title:"Tasrif al-'Izzi", sub:"Sarf: the verb patterns, question by question", glyph:"", color:"#B5651D", subject:"Sarf" },
+     { id:"v_b1", term:1, vocab:1, title:"Vocabulary B1: verbs 451–900", sub:"Verbs for reading real texts", glyph:"ف", color:"#B5651D", subject:"Arabic vocabulary" },
+     { id:"n_b1", term:1, vocab:2, title:"Vocabulary B1: nouns", sub:"People, materials, ideas, trade and media, by topic", glyph:"", color:"#B5651D", subject:"Arabic vocabulary" },
+     { id:"v_b2", term:2, vocab:3, title:"Vocabulary B2: verbs 901–1,400", sub:"The rest of the common verbs", glyph:"", color:"#B5651D", subject:"Arabic vocabulary" },
+     { id:"n_b2", term:2, vocab:4, title:"Vocabulary B2: nouns", sub:"Society, work, finance, thought and science, by topic", glyph:"", color:"#B5651D", subject:"Arabic vocabulary" },
+     { id:"roots", term:3, vocab:5, title:"The Qur'an's roots", sub:"The 1,000 roots of the Qur'an, most common first: the last step to its full vocabulary", glyph:"ج", color:"#8A4FA3", subject:"Arabic vocabulary" },
      { id:"mufradat", opt:true, title:"Mufradat al-Qur'an", sub:"Imam al-Raghib's رحمه الله root meanings, in Arabic and English", glyph:"", color:"#B5651D", subject:"Qur'anic Arabic" } ],
    read:[["t_maraqi",2], ["t_bidaya",3]],
    planned:[["Arabic", "Graded Arabic reader"], ["Aqeedah", "Al-'Aqa'id al-Nasafiyyah (the text)"]] },
@@ -2448,7 +2458,7 @@ function vocabPlan(y){   // the year's vocabulary sets in order, with the pace a
   const tot = vs.reduce((s, d) => s + deckSize(d), 0), left = vs.reduce((s, d) => s + (d.cards ? deckStats(d).nw : deckSize(d)), 0);
   const days = Math.ceil(left / Math.max(1, S.newPerDay)), mo = days / 30.4;
   return `<section class="yr-plan vp"><p class="ab-h">Vocabulary this year</p>
-    <p class="small muted" style="margin:0 0 8px">${tot.toLocaleString()} cards in five steps: verbs, Qur'an words, roots and everyday nouns. A steady pace is 15 to 20 new cards a day.</p>
+    <p class="small muted" style="margin:0 0 8px">${tot.toLocaleString()} cards in five steps, level by level (CEFR ${y.n === 1 ? "A1 and A2" : "B1 and B2"}). A steady pace is 15 to 20 new cards a day.</p>
     <div class="vp-pace">${[10, 15, 20].map(k => `<button class="choice small-btn ${S.newPerDay === k ? "on" : ""}" data-vpace="${k}">${k} a day</button>`).join("")}</div>
     <p class="small" style="margin:8px 0 0">${left ? `${left.toLocaleString()} new cards left: about <b>${days < 60 ? days + " days" : (mo < 12 ? Math.round(mo) + " months" : (mo / 12).toFixed(1) + " years")}</b> at ${S.newPerDay} a day.` : "All the vocabulary is started. Keep up the reviews."}</p></section>`; }
 function yearView(n){
@@ -2969,6 +2979,11 @@ async function showLookup(word, ctx){
   box.querySelectorAll(".rootcard [data-classic]").forEach(b => { if (r[b.dataset.classic.split("|")[0]]) { b.nextElementSibling.remove(); b.remove(); } });
   box.querySelectorAll("[data-lane]").forEach(b => b.onclick = () => laneInto(b)); box.querySelectorAll("[data-classic]").forEach(b => b.onclick = () => classicInto(b));
   if (typeof wordBar === "function") wordBar(box.querySelector("#kwbar"), word, rr, ctx);
+  if (typeof techFind === "function") techFind(word).then(T => { if (!T.length || !box.isConnected) return;
+    const html = `<details class="dsec" open><summary><b>Technical meaning</b> <span class="muted small">· the classical dictionaries of the sciences</span></summary><div class="dsec-b">${T.slice(0, 3).map(e => techEntry(e)).join("")}</div></details>`;
+    const after = box.querySelector("#kwbar"); after.insertAdjacentHTML("afterend", html);
+    box.querySelectorAll("[data-tmore]").forEach(b => b.onclick = () => { b.previousElementSibling.hidden = true; b.nextElementSibling.hidden = false; b.remove(); });
+  }).catch(() => {});
 }
 let READ_TURN = "";
 function bindRead(b, i){
@@ -3164,7 +3179,7 @@ function cardBack(c){
     ${c.ba ? `<div class="ar" style="font-size:1.3rem;line-height:1.9;text-align:right">${esc(c.b)}</div>`
       : c.b.length < 80 ? `<div style="font-size:1.2rem;font-weight:800">${esc(c.b)}</div>` : points(c.b)}
     ${c.aw||c.ai?`<p class="review-note">Awaiting a teacher's check</p>`:""}
-    ${c.ex?`<div class="ayah">${escQ(c.ex)}</div>`:""}${c.exr?`<div class="ref">${esc(c.exr)}</div>`:""}</div>`;
+    ${c.ex?`<div class="ayah">${escQ(c.ex).replace(/⟪(.*?)⟫/g, '<mark class="fc-hit">$1</mark>')}</div>`:""}${c.exr?`<div class="ref">${esc(c.exr)}</div>`:""}</div>`;
 }
 // one outlined card: the front, and after a tap the answer on the same card
 function studyCardHTML(c, d, shown){
@@ -3174,6 +3189,8 @@ function studyCardHTML(c, d, shown){
   let body;
   if (big) body = shown
     ? `<div class="fc-ar sm" lang="ar" dir="rtl">${esc(v.f)}</div><div class="fc-mean ${v.b.length > 70 ? "long" : ""}">${v.b.length > 70 ? qrefLink(esc(v.b)) : esc(v.b)}</div>${typeof tlWord === "function" ? `<div class="fc-tl">${esc(String(tlWord(v.f.trim(), false) || "").toLowerCase())}</div>` : ""}`
+      + (v.pl ? `<div class="fc-pl" lang="ar" dir="rtl"><span>plural</span> ${esc(v.pl)}</div>` : "")
+      + (v.ex ? `<div class="fc-ex"><p class="ar" lang="ar" dir="rtl">${escQ(v.ex).replace(/⟪(.*?)⟫/g, '<mark class="fc-hit">$1</mark>')}</p>${v.exr ? `<p class="fc-exr">${qrefLink(esc(v.exr))}</p>` : ""}</div>` : "")
     : `<div class="fc-ar" lang="ar" dir="rtl">${esc(v.f)}</div>`;
   else { const back = shown ? cardBack(c).replace(/^<div class="card answer" style="margin-top:12px">/, '<div class="fc-back">') : "";
     body = `<p class="fc-q ${v.fa ? "ar" : ""}" ${v.fa ? 'lang="ar" dir="rtl"' : ""}>${esc(v.f)}</p>${back}`; }
@@ -3634,6 +3651,7 @@ function toolsView(){
     <p class="label">Arabic</p><div class="stack">
       ${row('data-go="qaida"', "book", "Qa'idah", "Learn to read the Qur'an, in the Indo-Pak script")}
       ${row('data-go="dict"', "book", "Arabic dictionary", "Search by root, Arabic word or English, with every verb form")}
+      ${row('data-go="techdict"', "book", "Technical dictionaries", "Terms of fiqh, ʿaqīdah, taṣawwuf, uṣūl, grammar and logic, from the classical dictionaries")}
       ${row('data-go="glossary"', "book", "Words to know", "Every term from the lessons, explained simply")}</div>
 
     <p class="label">Prayer</p><div class="stack">
@@ -4224,6 +4242,7 @@ function toolsRender(app){
   if (view.name === "qasaid") { app.innerHTML = qasaidView(view.id); return true; }
   if (view.name === "amal") { app.innerHTML = amalView(); return true; }
   if (view.name === "placement") { app.innerHTML = placementView(); return true; }
+  if (view.name === "techdict") { app.innerHTML = techView(); return true; }
   if (view.name === "duas") { app.innerHTML = duasView(view.sec); return true; }
   if (view.name === "tools") app.innerHTML = toolsView();
   else if (view.name === "guide") app.innerHTML = guideView(view.id);
@@ -4248,6 +4267,7 @@ function toolsBind(app){
   if (view.name === "qasaid") bindQasaid(app);
   if (view.name === "amal") bindAmal(app);
   if (view.name === "placement") bindPlacement(app);
+  if (view.name === "techdict") bindTech(app);
   app.querySelectorAll("[data-dua]").forEach(b => b.onclick = () => { go({ name:"duas", sec:b.dataset.dua }); });
   app.querySelectorAll("[data-hizb]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-disabled")) return toast("This part is being typed in. Coming soon."); go({ name:"dalail", n:+b.dataset.hizb }); window.scrollTo(0,0); });
   app.querySelectorAll("[data-dlx]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-disabled")) return toast("This section is being typed in from a printed edition. Coming soon."); go({ name:"dalail", x:b.dataset.dlx }); });
@@ -4778,6 +4798,63 @@ function bindPlacement(app){
     const sv = app.querySelector("#plsave"); if (sv) { sv.disabled = !PL.sel.size; sv.textContent = sv.textContent.replace(/Save \d* ?words?/, `Save ${PL.sel.size || ""} word${PL.sel.size === 1 ? "" : "s"}`); } });
   const all = app.querySelector("#plall"); if (all) all.onclick = () => { const ks = [...app.querySelectorAll("[data-pl]")].map(b => b.dataset.pl), on = ks.every(k => PL.sel.has(k)); ks.forEach(k => on ? PL.sel.delete(k) : PL.sel.add(k)); render(); };
   const sv = app.querySelector("#plsave"); if (sv) sv.onclick = () => { const n = PL.sel.size; PL.sel.forEach(k => KW()[k] = 1); S.placed = true; save(); KF.clear(); PL.sel = new Set(); toast(`${n} word${n === 1 ? "" : "s"} counted as known in every book`); window.scrollTo(0, 0); render(); };
+}
+
+/* ---- technical dictionaries: al-Jurjānī's al-Taʿrīfāt, al-Nasafī's Ṭilbat al-Ṭalabah (Hanafi fiqh words, by root),
+   al-Qūnawī's Anīs al-Fuqahāʾ (Hanafi fiqh terms). Classical texts, Arabic only. ---- */
+const TECH_SRC = { ta: ["al-Taʿrīfāt", "al-Sayyid al-Sharīf al-Jurjānī", "رحمه الله"], ti: ["Ṭilbat al-Ṭalabah", "Imam Najm al-Dīn al-Nasafī", "رحمه الله"], an: ["Anīs al-Fuqahāʾ", "Qāsim al-Qūnawī", "رحمه الله"] };
+const TECH_SUBJ = [["all", "All"], ["fiqh", "Fiqh"], ["aqeedah", "ʿAqīdah"], ["tasawwuf", "Taṣawwuf"], ["usul", "Uṣūl"], ["hadith", "Hadith"], ["nahw", "Grammar"], ["balagha", "Balāghah"], ["mantiq", "Logic"]];
+const TECH = {};
+const techKey = t => { t = String(t).replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^ء-ي ]/g, "").trim();
+  return t.length > 4 ? t.replace(/^(وال|ال)/, "") : t; };
+async function techLoad(k){ if (!TECH[k]) TECH[k] = fetchJSON(`data/dict/tech_${k}.json`); return TECH[k]; }
+async function techFind(word){          // for a look-up: the word as a term, then its likely roots in al-Nasafī
+  const idx = await techLoad("idx"), keys = [techKey(word), ...(typeof rootsOf === "function" ? rootsOf(normAr(word)) : [])];
+  const hits = []; for (const k of keys) for (const [src, i] of (idx[k] || [])) if (!hits.some(h => h[0] === src && h[1] === i)) hits.push([src, i]);
+  const out = []; for (const [src, i] of hits.slice(0, 6)) { const E = await techLoad(src); if (E[i]) out.push([src, ...E[i]]); }
+  return out;
+}
+const techSubjTag = s => (TECH_SUBJ.find(x => x[0] === s) || [s, s])[1];
+function techEntry([src, term, def, chap, subj], long){
+  const t = def.length > 600 && !long ? def.slice(0, 600).replace(/\s+\S*$/, "") + " …" : def;
+  return `<div class="tech-e"><p class="tech-h"><span class="ar" lang="ar">${esc(src === "ti" ? term.split("").join(" ") : term)}</span></p>
+    <p class="tech-src">${esc(TECH_SRC[src][0])}${chap ? ` · <span class="ar" lang="ar">${esc(chap)}</span>` : ""}${(subj || []).filter(x => src === "ta").map(x => ` <span class="pill">${esc(techSubjTag(x))}</span>`).join("")}</p>
+    <p class="tech-d ar" lang="ar" dir="rtl">${esc(t)}</p>${t !== def ? `<button class="linkbtn small" data-tmore>Read all</button><p class="tech-d ar" lang="ar" dir="rtl" hidden>${esc(def)}</p>` : ""}</div>`;
+}
+function techView(){
+  const q = S.techQ || "", sub = S.techS || "all";
+  return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button><h1 style="margin-bottom:4px">Technical dictionaries</h1>
+    <p class="small muted" style="margin:0 0 10px">The terms of the sciences as the scholars defined them, in Arabic. Search a term, or tap any word in a book to see its technical meaning alongside the dictionary.</p>
+    <form id="tform" class="dsearch" role="search"><input id="tq" value="${esc(q)}" placeholder="e.g. التوكل, الاجتهاد, الطهارة" aria-label="Search the technical dictionaries" autocomplete="off" dir="auto"><button class="btn small-btn">Search</button></form>
+    <div class="pb-chips" style="margin:10px 0">${TECH_SUBJ.map(([k, n]) => `<button class="pb-chip ${sub === k ? "on" : ""}" data-tsub="${k}">${n}</button>`).join("")}</div>
+    <div id="tres"><p class="muted small">Loading…</p></div>
+    <details class="exbox" style="margin-top:14px"><summary><b>About these dictionaries</b></summary><div class="small" style="margin:8px 0 0;line-height:1.6">
+      ${Object.values(TECH_SRC).map(([t, a, h]) => `<p style="margin:0 0 6px"><b>${t}</b> by ${a} <bdi class="hon" lang="ar">${h}</bdi></p>`).join("")}
+      <p style="margin:0">al-Taʿrīfāt covers every science; the subject tags show where al-Jurjānī names the science himself. Ṭilbat al-Ṭalabah explains the words of the Hanafi fiqh books by their root, chapter by chapter, and Anīs al-Fuqahāʾ the terms of those books. Texts from the open OpenITI corpus; the modern editors' notes are left out.</p></div></details>`);
+}
+async function bindTech(app){
+  const box = app.querySelector("#tres"), f = app.querySelector("#tform"); if (!box) return;
+  const run = async () => {
+    const q = app.querySelector("#tq").value.trim(), sub = S.techS || "all"; S.techQ = q; save();
+    box.innerHTML = `<p class="muted small">Searching…</p>`;
+    let all; try { all = await Promise.all(["ta", "ti", "an"].map(techLoad)); } catch (e) { box.innerHTML = `<p class="muted">The dictionaries need a connection the first time they open.</p>`; return; }
+    const k = techKey(q), rows = [];
+    ["ta", "an", "ti"].forEach((src, si) => { const E = all[["ta", "ti", "an"].indexOf(src)];
+      E.forEach((e, i) => { const tk = src === "ti" ? e[0] : techKey(e[0]);
+        if (sub !== "all" && !(e[3] || []).includes(sub)) return;
+        const score = !k ? 1 : tk === k ? 3 : tk.startsWith(k) ? 2 : (k.length >= 3 && (tk.includes(k) || (src === "ti" && techKey(e[1]).includes(k)))) ? 1 : 0;
+        if (score) rows.push([score, src, ...e]); }); });
+    rows.sort((a, b) => b[0] - a[0]);
+    const shown = rows.slice(0, q ? 40 : 25);
+    box.innerHTML = (q ? `<p class="small muted" style="margin:0 0 8px">${rows.length ? `${rows.length} ${rows.length === 1 ? "entry" : "entries"}${rows.length > shown.length ? `, the closest ${shown.length} shown` : ""}` : `Nothing found for “${esc(q)}”. Try the word without al-, or its root.`}</p>`
+      : `<p class="rc-l">Try</p><div class="pb-chips" style="margin-bottom:12px">${["التوحيد", "الإيمان", "الإحسان", "التوكل", "الزهد", "الاجتهاد", "القياس", "البدعة", "الطهارة", "النية"].map(w => `<button class="pb-chip ar" data-tq="${w}">${w}</button>`).join("")}</div>`)
+      + shown.map(r => techEntry(r.slice(1))).join("");
+    box.querySelectorAll("[data-tq]").forEach(b => b.onclick = () => { app.querySelector("#tq").value = b.dataset.tq; run(); });
+    box.querySelectorAll("[data-tmore]").forEach(b => b.onclick = () => { b.previousElementSibling.hidden = true; b.nextElementSibling.hidden = false; b.remove(); });
+  };
+  f.onsubmit = e => { e.preventDefault(); run(); };
+  app.querySelectorAll("[data-tsub]").forEach(b => b.onclick = () => { S.techS = b.dataset.tsub; save(); app.querySelectorAll("[data-tsub]").forEach(x => x.classList.toggle("on", x === b)); run(); });
+  run();
 }
 
 /* ============================ Highlights and notes in the reader (Kindle-style) ============================
@@ -7956,5 +8033,5 @@ function bindAmal(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=0422103f9d");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=544b442249");</script></body>
 </html>
