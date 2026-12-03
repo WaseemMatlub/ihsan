@@ -1210,6 +1210,27 @@ a.qref{color:var(--brand);text-decoration:underline;text-decoration-thickness:1p
 .td-list li .td-quick.sal-ring b,.td-list li.ok .td-quick.sal-ring b{color:var(--ink)}
 .welcome #ob-next,.welcome #begin{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.16),0 -10px 0 8px color-mix(in srgb,var(--bg,#FBF8F1) 0%,transparent)}
 @media (max-height:740px){.ob-logo{width:96px;margin:0 auto 8px}}
+.am-head{display:flex;align-items:center;gap:14px}
+.am-ring{position:relative;flex:none;width:64px;height:64px;display:grid;place-items:center}
+.am-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.am-ring .rg-bg{fill:none;stroke:color-mix(in srgb,var(--brand) 16%,transparent);stroke-width:3.5}
+.am-ring .rg-fg{fill:none;stroke:#C9A227;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:calc(var(--p,0) * 100) 100}
+.am-ring b{position:relative;font-size:1.15rem}.am-ring small{font-size:.7rem;color:var(--muted);font-weight:500}
+.am-sec{margin-top:12px}
+.am-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 4px;font-size:1rem}
+.am-h span[lang=ar]{font-family:var(--arabic);font-size:1.1rem;color:var(--brand);font-weight:400}
+.am-it{display:flex;align-items:center;gap:12px;padding:10px 0 4px;border-top:1px solid var(--line)}
+.am-h+.am-it{border-top:0}
+.am-ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid color-mix(in srgb,var(--brand) 45%,transparent);background:none;display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
+.am-it.on .am-ck{background:var(--brand);border-color:var(--brand)}
+.am-ck svg{width:16px;height:16px}
+.am-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.am-it.on .am-tx b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent);color:var(--muted)}
+.am-go{flex:none}
+.am-h2{margin:2px 0 8px 40px}
+.am-h2 summary{cursor:pointer;color:var(--brand);font-weight:600}
+.am-ar{font-family:var(--arabic);font-size:calc(1.12rem * var(--arz,1));line-height:2;margin:6px 0 4px;text-align:right}
+.am-rem{margin:4px 0 0;padding-left:1.2em;line-height:1.7}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -3470,6 +3491,7 @@ function toolsView(){
       ${row('data-go="quran"', "quran", "The Qur'an", "Indo-Pak script with tajweed colours, recitation and translation")}
       ${row('data-go="salawat"', "salawat", "Salawat", "Send blessings on the Prophet ﷺ, with a counter for each")}
       ${row('data-dua="daily"', "book", "Daily du'as", "Daily du'as, the du'as of the Prophets عليهم السلام and more")}
+      ${row('data-go="amal"', "book", "Daily ʿamal", "Your awrād and voluntary prayers through the day, from the Book of Assistance")}
       ${row('data-go="dalail"', "book", "Dala'il al-Khayrat", "Imam al-Jazuli's daily portion of salawat")}
       ${row('data-go="qasaid"', "book", "Qasida Collection", "Qasidas, naʿts and mevlid in praise of the Prophet ﷺ, with English")}
       ${row('data-go="tasbih"', "beads", "Tasbih counter", "Tap to count your dhikr, with a target and a gentle buzz")}</div>
@@ -4077,6 +4099,7 @@ function bindTasbih(){
 function toolsRender(app){
   if (view.name === "dalail") { app.innerHTML = dalailView(view.n, view.x); return true; }
   if (view.name === "qasaid") { app.innerHTML = qasaidView(view.id); return true; }
+  if (view.name === "amal") { app.innerHTML = amalView(); return true; }
   if (view.name === "duas") { app.innerHTML = duasView(view.sec); return true; }
   if (view.name === "tools") app.innerHTML = toolsView();
   else if (view.name === "guide") app.innerHTML = guideView(view.id);
@@ -4099,6 +4122,7 @@ function toolsRender(app){
 }
 function toolsBind(app){
   if (view.name === "qasaid") bindQasaid(app);
+  if (view.name === "amal") bindAmal(app);
   app.querySelectorAll("[data-dua]").forEach(b => b.onclick = () => { go({ name:"duas", sec:b.dataset.dua }); });
   app.querySelectorAll("[data-hizb]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-disabled")) return toast("This part is being typed in. Coming soon."); go({ name:"dalail", n:+b.dataset.hizb }); window.scrollTo(0,0); });
   app.querySelectorAll("[data-dlx]").forEach(b => b.onclick = () => { if (b.getAttribute("aria-disabled")) return toast("This section is being typed in from a printed edition. Coming soon."); go({ name:"dalail", x:b.dataset.dlx }); });
@@ -4388,7 +4412,7 @@ const HOME_ART = { salawat: ["oasis", "dome", "gold", 0], dalail: ["study", "mus
   salah: ["masjid", "rug", "day", 0], umrah: ["hijaz", "kaaba", "dusk", 0], family: ["garden", "tree", "day", 0], prophets: ["sea", "ark", "gold", 0] };
 // pictures for the Tools list, drawn by the same illustrator as the home tiles
 const TOOL_ART = { ...{}, daily: ["masjid", "mishkat", "night", 0], qasaid: ["oasis", "daff", "dusk", 0], ghusl: ["home", "jug", "day", 0], lineage: ["desert", "tree", "gold", 0],
-  hajj: ["hijaz", "tents", "day", 0], umrah: ["hijaz", "kaaba", "dusk", 0], qaida: ["study", "rahl", "day", 0] };
+  hajj: ["hijaz", "tents", "day", 0], umrah: ["hijaz", "kaaba", "dusk", 0], qaida: ["study", "rahl", "day", 0], amal: ["masjid", "mishkat", "dusk", 0] };
 const toolArt = k => { const e = TOOL_ART[k] || (typeof HOME_ART !== "undefined" && HOME_ART[k]); return e && typeof artURI === "function" ? `<img src="${artURI(e)}" alt="" decoding="async">` : ""; };
 const homeArt = id => HOME_ART[id] && typeof artURI === "function" ? `<img class="hm-img" src="${artURI(HOME_ART[id])}" alt="" decoding="async">` : "";
 const HOME_DEFAULT = ["quran", "salawat", "dalail", "duas", "tasbih", "cards"];
@@ -7654,6 +7678,68 @@ function bindQasaid(app){
   t("#qsden", "en"); bindArSize();
 }
 
+// ===== Daily ʿamal: a day of awrād and voluntary prayers, set out after Imam al-Ḥaddād's Risālat al-Muʿāwanah =====
+// Each item is ticked off for today; links open the matching part of the app.
+const AMAL = [
+  { t: "Before Fajr", ar: "قَبْلَ الْفَجْر", items: [
+    { id: "tahajjud", t: "Tahajjud, or simply waking up for worship", s: "In the last third of the night, even two rak'ahs or a few minutes of du'a", lesson: "f_nafl",
+      h: { ar: "يَنْزِلُ رَبُّنَا تَبَارَكَ وَتَعَالَى كُلَّ لَيْلَةٍ إِلَى السَّمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الْآخِرُ، يَقُولُ: مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ، مَنْ يَسْأَلُنِي فَأُعْطِيَهُ، مَنْ يَسْتَغْفِرُنِي فَأَغْفِرَ لَهُ",
+        en: "The Messenger of Allah ﷺ said: \u201cOur Lord, Blessed and Exalted is He, descends every night to the lowest heaven when the last third of the night remains, and says: Who is calling on Me, that I may answer him? Who is asking of Me, that I may give him? Who is seeking My forgiveness, that I may forgive him?\u201d",
+        src: "Sahih al-Bukhari 1145, Sahih Muslim 758", note: "His descent is as befits Him, without movement, place or likeness to creation." } } ] },
+  { t: "After Fajr", ar: "بَعْدَ الْفَجْر", items: [
+    { id: "ishraq", t: "Qur'an and dhikr, sitting until Ishraq", s: "Stay after Fajr remembering Allah until the sun has risen, then pray two rak'ahs", lesson: "f_nafl",
+      h: { ar: "مَنْ صَلَّى الْغَدَاةَ فِي جَمَاعَةٍ ثُمَّ قَعَدَ يَذْكُرُ اللَّهَ حَتَّى تَطْلُعَ الشَّمْسُ، ثُمَّ صَلَّى رَكْعَتَيْنِ، كَانَتْ لَهُ كَأَجْرِ حَجَّةٍ وَعُمْرَةٍ تَامَّةٍ تَامَّةٍ تَامَّةٍ",
+        en: "\u201cWhoever prays Fajr in congregation, then sits remembering Allah until the sun has risen, then prays two rak'ahs, will have the reward of a Hajj and an 'Umrah: complete, complete, complete.\u201d", src: "Jami' al-Tirmidhi 586" } },
+    { id: "wird_m", t: "Al-Wird al-Laṭīf, morning", s: "Imam al-Ḥaddād's own morning wird", dua: "wird" } ] },
+  { t: "Mid-morning", ar: "الضُّحَى", items: [
+    { id: "duha", t: "Ṣalāt al-Ḍuḥā", s: "At least two rak'ahs, and up to eight", lesson: "f_nafl",
+      h: { ar: "يُصْبِحُ عَلَى كُلِّ سُلَامَى مِنْ أَحَدِكُمْ صَدَقَةٌ ... وَيُجْزِئُ مِنْ ذَلِكَ رَكْعَتَانِ يَرْكَعُهُمَا مِنَ الضُّحَى",
+        en: "\u201cEvery morning a charity is due on each joint of every one of you ... and two rak'ahs that a person prays at Ḍuḥā suffice for all of that.\u201d", src: "Sahih Muslim 720" } } ] },
+  { t: "After Maghrib", ar: "بَعْدَ الْمَغْرِب", items: [
+    { id: "awwabin", t: "Ṣalāt al-Awwābīn, and Qur'an", s: "Six rak'ahs after Maghrib, then some Qur'an", go: "quran",
+      h: { ar: "مَنْ صَلَّى بَعْدَ الْمَغْرِبِ سِتَّ رَكَعَاتٍ لَمْ يَتَكَلَّمْ فِيمَا بَيْنَهُنَّ بِسُوءٍ عُدِلْنَ لَهُ بِعِبَادَةِ ثِنْتَيْ عَشْرَةَ سَنَةً",
+        en: "\u201cWhoever prays six rak'ahs after Maghrib, not speaking anything bad between them, they will be equal for him to twelve years of worship.\u201d", src: "Jami' al-Tirmidhi 435", note: "Imam al-Tirmidhi graded it weak; the scholars act on such hadith for the virtue of good deeds." } },
+    { id: "wird_e", t: "Al-Wird al-Laṭīf, evening", s: "The same wird, after ʿAṣr or after Maghrib", dua: "wird" } ] },
+  { t: "After ʿIshāʾ", ar: "بَعْدَ الْعِشَاء", items: [
+    { id: "isha4", t: "Four voluntary rak'ahs", s: "After ʿIshāʾ, before you sleep",
+      h: { en: "It is reported from Companions, among them Sayyiduna ʿAbd Allāh ibn Masʿūd رضي الله عنه, that four rak'ahs after ʿIshāʾ are like four rak'ahs on Laylat al-Qadr.", src: "Reported from the Companions" } } ] },
+  { t: "Before sleeping", ar: "قَبْلَ النَّوْم", items: [
+    { id: "witr", t: "Witr, then some Qur'an", s: "If you may not wake for tahajjud, pray witr before you sleep", go: "quran",
+      h: { ar: "أَوْصَانِي خَلِيلِي بِثَلَاثٍ: صِيَامِ ثَلَاثَةِ أَيَّامٍ مِنْ كُلِّ شَهْرٍ، وَرَكْعَتَيِ الضُّحَى، وَأَنْ أُوتِرَ قَبْلَ أَنْ أَنَامَ",
+        en: "Abū Hurayrah رضي الله عنه said: \u201cMy dear friend ﷺ advised me to do three things: to fast three days of every month, to pray the two rak'ahs of Ḍuḥā, and to pray witr before I sleep.\u201d", src: "Sahih al-Bukhari 1178" } },
+    { id: "muhasaba", t: "Muḥāsabah, tawbah and istighfār", s: "Look back over your day, repent, and seek forgiveness a hundred times", tasbih: "istighfar",
+      h: { ar: "يَا أَيُّهَا النَّاسُ تُوبُوا إِلَى اللَّهِ، فَإِنِّي أَتُوبُ فِي الْيَوْمِ إِلَيْهِ مِائَةَ مَرَّةٍ",
+        en: "\u201cO people, turn to Allah in repentance, for I turn to Him a hundred times a day.\u201d", src: "Sahih Muslim 2702" } } ] },
+];
+const AMAL_REMIND = ["Establish a daily routine of worship and awrād.", "Consistency and istiqāmah matter more than how much.", "Tahajjud, Ishrāq, Ḍuḥā and Awwābīn.", "Keep presence of heart (ḥuḍūr) in worship.", "Overcome what holds you back from worship.", "Balance outward actions with inward purification.", "Build a lifelong relationship with Allah ﷻ."];
+const amalDay = () => { const t = today(); S.amal = S.amal || {}; if (!S.amal[t]) S.amal[t] = {}; return S.amal[t]; };
+const amalAll = () => AMAL.flatMap(g => g.items);
+function amalDaysKept(){ const d = S.amal || {}, n = amalAll().length; let run = 0; for (let t = today(); ; t--) { const x = d[t]; if (!x || Object.keys(x).filter(k => x[k]).length < Math.ceil(n / 2)) { if (t === today()) continue; break; } run++; } return run; }
+function amalView(){
+  const day = amalDay(), all = amalAll(), done = all.filter(i => day[i.id]).length, kept = amalDaysKept();
+  return shell(`<button class="back" data-go="tools">${ICON.back} Tools</button>
+    <h1 style="margin-bottom:2px">Daily ʿamal</h1><p class="qsd-arh" lang="ar" dir="rtl" style="margin:0 0 6px">رِسَالَةُ الْمُعَاوَنَة</p>
+    <p class="muted" style="margin:0 0 12px">A day of awrād and voluntary prayers, set out after the advice of Imam ʿAbd Allāh al-Ḥaddād <bdi class="hon" lang="ar">رحمه الله</bdi> in <i>The Book of Assistance</i>: fix your daily practices and keep to them. The Prophet ﷺ said the deeds most loved by Allah are the most constant, even if they are few (al-Bukhārī and Muslim).</p>
+    <section class="card pad am-head"><div class="am-ring" style="--p:${done / all.length}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rg-bg"/><circle cx="24" cy="24" r="21" class="rg-fg" pathLength="100"/></svg><b>${done}<small>/${all.length}</small></b></div>
+      <div><b>${done === all.length ? "All done today. Alhamdulillah." : done ? "Keep going" : "Start your day"}</b><p class="small muted" style="margin:2px 0 0">${kept ? `${kept} day${kept > 1 ? "s" : ""} in a row with at least half done.` : "Tick each one off as you do it. It resets each day."}</p></div></section>
+    ${AMAL.map(g => `<section class="card pad am-sec"><h2 class="am-h"><span>${esc(g.t)}</span><span lang="ar" dir="rtl">${g.ar}</span></h2>
+      ${g.items.map(i => `<div class="am-it ${day[i.id] ? "on" : ""}"><button class="am-ck" data-amck="${i.id}" role="checkbox" aria-checked="${!!day[i.id]}" aria-label="${esc(i.t)}">${day[i.id] ? ICON.check || "✓" : ""}</button>
+        <div class="am-tx"><b>${esc(i.t)}</b><span class="small muted">${esc(i.s)}</span></div>
+        ${i.lesson || i.go || i.dua || i.tasbih ? `<button class="chip am-go" data-amgo="${i.id}">${i.dua ? "Open" : i.tasbih ? "Count" : i.lesson ? "How to" : "Open"}</button>` : ""}</div>
+        ${i.h ? `<details class="am-h2"><summary class="small">The hadith</summary>${i.h.ar ? `<p class="am-ar" lang="ar" dir="rtl">«${i.h.ar}»</p>` : ""}<p class="small">${esc(i.h.en)}</p><p class="small muted" style="margin:2px 0 0">${esc(i.h.src)}${i.h.note ? `. ${esc(i.h.note)}` : ""}</p></details>` : ""}`).join("")}</section>`).join("")}
+    <section class="card pad am-sec"><h2 class="am-h"><span>Reminders</span></h2><ul class="am-rem">${AMAL_REMIND.map(r => `<li>${esc(r)}</li>`).join("")}</ul></section>
+    <p class="small muted" style="margin-top:14px">Arranged from the notes of Shaykh Amir Nawaz <bdi class="hon" lang="ar">حفظه الله</bdi> on the daily awrād of the Book of Assistance. Start with what you can keep up, and add more over time.</p>`);
+}
+function bindAmal(app){
+  app.querySelectorAll("[data-amck]").forEach(b => b.onclick = () => { const d = amalDay(), k = b.dataset.amck; d[k] = !d[k]; if (!d[k]) delete d[k]; save(); if (d[k] && typeof HAPTIC === "function") HAPTIC(); render(); });
+  app.querySelectorAll("[data-amgo]").forEach(b => b.onclick = async () => { const i = amalAll().find(x => x.id === b.dataset.amgo); if (!i) return;
+    if (i.lesson && !i.go) { await loadLearn(); for (const u of LEARN) { const k = u.lessons.findIndex(l => l.id === i.lesson); if (k >= 0) return startLearn(u.id, k); } }
+    if (i.go) return go({ name: i.go });
+    if (i.dua) return go({ name: "duas", sec: i.dua });
+    if (i.tasbih) return go({ name: "tasbih" });
+    if (i.lesson) { await loadLearn(); for (const u of LEARN) { const k = u.lessons.findIndex(l => l.id === i.lesson); if (k >= 0) return startLearn(u.id, k); } } });
+}
+
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=fb7fc3a936");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=af2728b1c3");</script></body>
 </html>
