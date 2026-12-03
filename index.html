@@ -7316,7 +7316,8 @@ let QDATA = null;
 async function loadQuran(){
   if (QDATA) return QDATA;
   const [ar, en, meta] = await Promise.all(["ar", "en", "meta"].map(n => fetchJSON(`data/quran/${n}.json`)));
-  return (QDATA = { ar, en, meta });
+  // the inline small-ain ruku sign duplicates the ع we draw after the verse number, and sat on the last letter like a stray vowel
+  return (QDATA = { ar: ar.map(su => su.map(v => v.replace(/\u08D6/g, ""))), en, meta });
 }
 const QR = () => (S.qr = Object.assign({ s:1, a:1, tj:true, tr:false, size:2, rec:0, bm:[] }, S.qr || {}));
 const arDigits = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
@@ -7925,5 +7926,5 @@ function bindAmal(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=7ab65f91e6");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=c77587fac0");</script></body>
 </html>
