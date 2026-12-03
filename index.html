@@ -1232,11 +1232,14 @@ a.qref{color:var(--brand);text-decoration:underline;text-decoration-thickness:1p
 .am-ar{font-family:var(--arabic);font-size:calc(1.12rem * var(--arz,1));line-height:2;margin:6px 0 4px;text-align:right}
 .am-rem{margin:4px 0 0;padding-left:1.2em;line-height:1.7}
 /* flashcards: one outlined card on a warm paper background, revealed in place */
-.fc-player{background:#ECE8E3}
+.fc-player{background:#fff}
 @media (prefers-color-scheme:dark){.fc-player{background:var(--bg)}}
 :root[data-theme=dark] .fc-player{background:var(--bg)}
-:root[data-theme=light] .fc-player{background:#ECE8E3}
-.fc-body{display:flex;flex-direction:column;justify-content:center;min-height:62vh}
+:root[data-theme=light] .fc-player{background:#fff}
+.fc-body{display:flex;flex-direction:column;justify-content:flex-start;min-height:62vh}
+.fc-body>*{flex-shrink:0}
+.fc-body>.fc-k{margin-top:auto}
+.fc-body>:last-child{margin-bottom:auto}
 .fc-k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#7A756E;text-align:center;margin:0 0 10px}
 .fc{position:relative;border:1.3px solid #6F6B66;border-radius:22px;background:transparent;min-height:300px;padding:44px 22px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fc.rev{cursor:default}
@@ -1270,6 +1273,16 @@ a.qref{color:var(--brand);text-decoration:underline;text-decoration-thickness:1p
 .fc-player .tools .tool[data-tlbtn]{display:none}
 .fc-player .tools .tool.on{border-color:var(--brand);color:var(--brand)}
 .fc-player .tools .tool span,.fc-player .tools .tool{font-size:.78rem!important;font-weight:500}
+.fc-mean.long{font-size:1.02rem;font-weight:400;line-height:1.65;text-align:left;width:100%}
+.bw-mode{margin:14px 0}
+.bw-mode .dseg{display:flex;gap:6px;flex-wrap:wrap}
+.bw-plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.bw-pi{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bw-pi.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,transparent)}
+.bw-pw{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;background:none;border:0;cursor:pointer;color:var(--ink)}
+.bw-pw .ar{font-family:var(--arabic);font-size:1.25rem}
+.bw-pk{flex:none;width:36px;border:0;border-left:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;font-size:1rem}
+.bw-pk:hover{color:var(--brand)}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -3110,7 +3123,7 @@ function studyCardHTML(c, d, shown){
   const head = shown ? (word ? `<button class="fc-corner fc-info" id="fcinfo" aria-label="More about this word">${ICON.info || "i"}</button>` : "") : `<span class="fc-corner fc-tap" aria-hidden="true">Tap to reveal</span>`;
   let body;
   if (big) body = shown
-    ? `<div class="fc-ar sm" lang="ar" dir="rtl">${esc(v.f)}</div><div class="fc-mean">${esc(v.b)}</div>${typeof tlWord === "function" ? `<div class="fc-tl">${esc(String(tlWord(v.f.trim(), false) || "").toLowerCase())}</div>` : ""}`
+    ? `<div class="fc-ar sm" lang="ar" dir="rtl">${esc(v.f)}</div><div class="fc-mean ${v.b.length > 70 ? "long" : ""}">${v.b.length > 70 ? qrefLink(esc(v.b)) : esc(v.b)}</div>${typeof tlWord === "function" ? `<div class="fc-tl">${esc(String(tlWord(v.f.trim(), false) || "").toLowerCase())}</div>` : ""}`
     : `<div class="fc-ar" lang="ar" dir="rtl">${esc(v.f)}</div>`;
   else { const back = shown ? cardBack(c).replace(/^<div class="card answer" style="margin-top:12px">/, '<div class="fc-back">') : "";
     body = `<p class="fc-q ${v.fa ? "ar" : ""}" ${v.fa ? 'lang="ar" dir="rtl"' : ""}>${esc(v.f)}</p>${back}`; }
@@ -4308,7 +4321,7 @@ function vocabStats(V, N){ try { syncDeckKnown(); } catch(e){} const inMW = new 
 let BW = null;   // sorting session
 function bookWordsView(id){
   const b = bookById(id); if (!b) return shell(`<p class="muted">Book not found.</p>`);
-  const V = VOCAB[b.file]; if (V === undefined) { loadVocab(b.file).then(render); return shell(`<p class="muted">Loading the book's words…</p>`); }
+  const V = VOCAB[b.file]; if (V === undefined || VOCAB._lib === undefined) { Promise.all([loadVocab(b.file), loadVocab("_lib")]).then(render); return shell(`<p class="muted">Loading the book's words…</p>`); }
   if (!V) return shell(`<button class="back" data-go="library">${ICON.back} Library</button><p class="muted">The word list for this book isn't available yet.</p>`);
   if (BW && BW.id === id && BW.q.length) return bwSortView(b, V);
   if (view.deck) return bwDeckView(b, V);
@@ -4320,14 +4333,24 @@ function bookWordsView(id){
     <section class="bw-meter"><div class="spread"><b>You know ${Math.round(st.pct * 100)}% of the text</b><span class="small muted">${Math.round(st.pctL * 100)}% with the words you're learning</span></div>
       <div class="bar bw-bar"><i style="width:${st.pct * 100}%"></i><i class="l" style="width:${(st.pctL - st.pct) * 100}%"></i></div>
       <p class="small muted" style="margin:8px 0 0">Counted by how often each word appears, from the ${top.toLocaleString()} most common. Very common particles count as known.</p></section>
+    <section class="bw-mode"><p class="label" style="margin:0 0 6px">Which words to study</p><div class="dseg" role="tablist" aria-label="Which words to study">${[["common", "Most common"], ["special", "Special to this book"], ["pick", "Chosen by me"]].map(([m, l]) => `<button role="tab" aria-selected="${bwMode(b) === m}" class="${bwMode(b) === m ? "on" : ""}" data-bwmode="${m}">${l}</button>`).join("")}</div>
+      <p class="small muted" style="margin:6px 2px 0">${bwMode(b) === "special" ? "Words this book uses far more than the rest of the Library, so you won't meet them again in the next book." : bwMode(b) === "pick" ? `Tap the words you want to learn below. ${bwPicked(b).length} chosen.` : "The words this book uses most."} Words you already know, or are learning from another book, are left out.</p></section>
+    ${bwMode(b) === "pick" ? bwPickList(b, V) : ""}
     <section class="card pad bw-deck"><div class="spread"><b>Flashcard deck of these words</b><span class="small muted">${dk.left.toLocaleString()} to learn</span></div>
-      <p class="small muted" style="margin:4px 0 10px">Every word in your ${top.toLocaleString()} that you don't know yet, as its own flashcard deck. New words come in 20 at a time, and words you get right come back less often.</p>
+      <p class="small muted" style="margin:4px 0 10px">${bwMode(b) === "pick" ? "The words you chose" : bwMode(b) === "special" ? `The ${top.toLocaleString()} words most special to this book` : `Every word in your ${top.toLocaleString()}`} that you don't know yet, as its own flashcard deck. New words come in 20 at a time, and words you get right come back less often.</p>
       <button class="btn" id="bwdeck" style="width:100%" ${dk.left || dk.due ? "" : "disabled"}>${dk.started ? `Study the deck${dk.due ? ` (${dk.due} due)` : ""}` : "Start the deck"}</button></section>
     ${st.next.length ? `<button class="btn ghost" id="bwgo" style="width:100%;margin-top:14px">Or sort the next 20 words by hand</button><p class="small muted" style="margin:6px 2px 0">For each word: say if you know it, or add it to My words to learn it as a flashcard.</p>
       <p class="label" style="margin-top:18px">Next most common words</p><div class="bw-chips">${st.next.slice(0, 30).map(([k, f, n]) => `<span class="bw-chip"><span class="ar" lang="ar">${esc(f)}</span><span class="small muted">${n.toLocaleString()}×</span></span>`).join("")}</div>`
       : `<div class="notice">${ICON.check}<span>You've sorted all ${top.toLocaleString()} of this book's most common words.</span></div>`}
     ${MW().length ? `<button class="btn ghost" data-go="mywords" style="width:100%;margin-top:16px">Review My words</button>` : ""}`);
 }
+let BWPN = 60;
+function bwPickList(b, V){ const P = new Set(bwPicked(b)), other = bwElsewhere(b), W = V.w.filter(([k]) => !isKnown(k) && !other.has(k));
+  return `<section class="card pad bw-pick"><div class="spread"><b>Words you don't know yet</b><span class="small muted">${W.length.toLocaleString()}</span></div>
+    <p class="small muted" style="margin:4px 0 10px">Most common first. Tap a word to add it to your deck; tap ✓ if you already know it.</p>
+    <div class="bw-plist">${W.slice(0, BWPN).map(([k, f, n]) => `<div class="bw-pi ${P.has(k) ? "on" : ""}"><button class="bw-pw" data-bwpick="${esc(k)}" aria-pressed="${P.has(k)}"><span class="ar" lang="ar">${esc(f)}</span><span class="small muted">${n}×</span></button><button class="bw-pk" data-bwknow="${esc(k)}" aria-label="I know this word">✓</button></div>`).join("")}</div>
+    ${W.length > BWPN ? `<button class="btn ghost" id="bwpmore" style="width:100%;margin-top:10px">Show more words</button>` : ""}
+    <div class="btnrow" style="margin-top:10px"><button class="linkbtn small" id="bwpall">Add all shown</button>${P.size ? `<button class="linkbtn small" id="bwpclr">Clear my choice</button>` : ""}</div></section>`; }
 function bwSortView(b, V){
   const [k, f, n] = BW.q[0], rr = BW.rr[k];
   return shell(`<button class="back" id="bwstop">${ICON.back} Words in this book</button><p class="small muted" style="margin:0 0 8px">${BW.q.length} left in this set · ${BW.done} sorted</p>
@@ -4343,6 +4366,13 @@ function bindBookWords(app){
   const go1 = app.querySelector("#bwgo"); if (go1) go1.onclick = () => { BW = { id:b.id, q:vocabStats(V, bwGoal(b, V)).next.slice(0, 20), rr:{}, done:0 }; render(); bwPrime(); };
   const rg = app.querySelector("#bwn"); if (rg) { rg.oninput = () => { const l = rg.closest(".bw-goal").querySelector("b"); l.textContent = `Words to learn: the ${(+rg.value).toLocaleString()} most common`; };
     rg.onchange = () => { (S.bwGoal = S.bwGoal || {})[b.file] = +rg.value; save(); const y = window.scrollY; render(); window.scrollTo(0, y); }; }
+  const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
+  app.querySelectorAll("[data-bwmode]").forEach(x => x.onclick = () => { (S.bwMode = S.bwMode || {})[b.file] = x.dataset.bwmode; BWD = null; save(); keep(); });
+  app.querySelectorAll("[data-bwpick]").forEach(x => x.onclick = () => { const P = bwPicked(b), k = x.dataset.bwpick, i = P.indexOf(k); if (i >= 0) P.splice(i, 1); else P.push(k); save(); HAPTIC(); keep(); });
+  app.querySelectorAll("[data-bwknow]").forEach(x => x.onclick = () => { setKnown(x.dataset.bwknow, true); HAPTIC(); keep(); });
+  const pm = app.querySelector("#bwpmore"); if (pm) pm.onclick = () => { BWPN += 60; keep(); };
+  const pa = app.querySelector("#bwpall"); if (pa) pa.onclick = () => { const P = bwPicked(b); app.querySelectorAll("[data-bwpick]").forEach(x => { if (!P.includes(x.dataset.bwpick)) P.push(x.dataset.bwpick); }); save(); keep(); };
+  const pc = app.querySelector("#bwpclr"); if (pc) pc.onclick = () => { bwPicked(b).length = 0; save(); keep(); };
   const dkb = app.querySelector("#bwdeck"); if (dkb) dkb.onclick = () => { BWD = null; go({ name:"bookwords", id:b.id, deck:1 }); };
   if (view.deck) bindBwDeck(app, b, V);
   const st = app.querySelector("#bwstop"); if (st) st.onclick = () => { BW = null; render(); };
@@ -4358,7 +4388,16 @@ function bindBookWords(app){
 /* A book's words as their own flashcard deck: the unknown words of the chosen goal, 20 new at a time, spaced review */
 let BWD = null;
 const bwDeckState = b => ((S.bwd = S.bwd || {})[b.file] = S.bwd[b.file] || {});
-function bwDeckInfo(b, V){ const st = bwDeckState(b), W = V.w.slice(0, bwGoal(b, V)).filter(([k]) => !isKnown(k)), now = Date.now();
+// which of a book's words to study: the most common, the ones special to this book, or ones you pick yourself.
+// Words already being learnt from another book or in My words are left out, so nothing is learnt twice.
+const bwMode = b => ((S.bwMode || {})[b.file]) || "common";
+const bwPicked = b => ((S.bwPick = S.bwPick || {})[b.file] = S.bwPick[b.file] || []);
+function bwElsewhere(b){ const set = new Set(MW().map(x => x.k)); for (const [f, st] of Object.entries(S.bwd || {})) if (f !== b.file) for (const [k, v] of Object.entries(st)) if (v && v[0] > 0) set.add(k); return set; }
+function bwWords(b, V){ const mode = bwMode(b), other = bwElsewhere(b), ok = ([k]) => !isKnown(k) && !other.has(k);
+  if (mode === "pick") { const P = new Set(bwPicked(b)); return V.w.filter(x => P.has(x[0]) && ok(x)); }
+  if (mode === "special") { const L = VOCAB._lib || {}; return V.w.filter(x => x[2] >= 2 && ok(x)).map(x => [x, (x[2] / V.total * 1e4) / ((L[x[0]] || 0) + 0.5)]).sort((a, c) => c[1] - a[1]).slice(0, bwGoal(b, V)).map(x => x[0]); }
+  return V.w.slice(0, bwGoal(b, V)).filter(ok); }
+function bwDeckInfo(b, V){ const st = bwDeckState(b), W = bwWords(b, V), now = Date.now();
   const started = W.some(([k]) => st[k]), due = W.filter(([k]) => st[k] && st[k][1] <= now).length, left = W.filter(([k]) => !st[k] || st[k][0] < 21).length;
   return { started, due, left, W }; }
 function bwDeckView(b, V){
@@ -4383,7 +4422,7 @@ function bindBwDeck(app, b, V){
   const lk = app.querySelector("#bwlook"); if (lk) lk.onclick = () => showLookup(BWD.q[0][1], { b:b.id });
   app.querySelectorAll("[data-bwr]").forEach(x => x.onclick = () => { const c = BWD.q.shift(), k = c[0], r = x.dataset.bwr, D = 864e5, old = st[k] || [0, 0];
     if (r === "2") { setKnown(k, true); delete st[k]; BWD.done++; }
-    else if (r === "1") { const iv = old[0] ? Math.min(120, Math.round(old[0] * 2.5)) : 1; st[k] = [iv, Date.now() + iv * D - 36e5]; BWD.done++; }
+    else if (r === "1") { const iv = old[0] ? Math.min(120, Math.round(old[0] * 2.5)) : 1; if (iv >= 21) { setKnown(k, true); delete st[k]; } else st[k] = [iv, Date.now() + iv * D - 36e5]; BWD.done++; }
     else { st[k] = [0, Date.now()]; BWD.q.splice(Math.min(BWD.q.length, 4), 0, c); }
     save(); BWD.show = false; HAPTIC(); render(); });
   bwdPrime();
@@ -7808,5 +7847,5 @@ function bindAmal(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=9ad50e1dde");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=6c59ba1036");</script></body>
 </html>
