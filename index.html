@@ -1472,6 +1472,7 @@ const YEARS = [   // THE COURSE PLAN: the six-year madrasa curriculum. To move o
      { id:"v_b2", term:2, vocab:3, title:"Vocabulary B2: verbs 901–1,400", sub:"The rest of the common verbs", glyph:"", color:"#B5651D", subject:"Arabic vocabulary" },
      { id:"n_b2", term:2, vocab:4, title:"Vocabulary B2: nouns", sub:"Society, work, finance, thought and science, by topic", glyph:"", color:"#B5651D", subject:"Arabic vocabulary" },
      { id:"roots", term:3, vocab:5, title:"The Qur'an's roots", sub:"The 1,000 roots of the Qur'an, most common first: the last step to its full vocabulary", glyph:"ج", color:"#8A4FA3", subject:"Arabic vocabulary" },
+     { id:"verbs1", opt:true, title:"Arabic verbs 1–700 in one deck", sub:"The same verbs as levels A1 to B1, for the Sarf workbook", glyph:"", color:"#B5651D", subject:"Sarf" },
      { id:"mufradat", opt:true, title:"Mufradat al-Qur'an", sub:"Imam al-Raghib's رحمه الله root meanings, in Arabic and English", glyph:"", color:"#B5651D", subject:"Qur'anic Arabic" } ],
    read:[["t_maraqi",2], ["t_bidaya",3]],
    planned:[["Arabic", "Graded Arabic reader"], ["Aqeedah", "Al-'Aqa'id al-Nasafiyyah (the text)"]] },
@@ -1658,7 +1659,7 @@ const secLen = s => s.p ? s.p.length : s.n || 0;
 const bookById = id => YEARS.flatMap(y=>y.books).find(x=>x.id===id);
 const lessonBooks = y => y.books.filter(b => b.type !== "text" && !b.fard && !b.opt);
 YEARS.forEach(y => { y.prepared = lessonBooks(y).filter(b => b.type !== "words").length + y.decks.length + (y.read || []).length > 0; y.books.forEach(b => b.year = y.n); y.decks.forEach(d => d.year = y.n); });
-const deckSize = d => d.cards ? d.cards.length : (META.decks||{})[d.id] || 0;
+const deckSize = d => !d ? 0 : d.cards ? d.cards.length : (META.decks||{})[d.id] || 0;
 const core = decks => decks.filter(d => !d.opt);
 /* What each text is, in plain English: shown first, with the classical title under it */
 const PLAIN = { nur:"Hanafi fiqh: purification, prayer, fasting", ajr:"Arabic grammar: first steps", bina:"How Arabic verbs are built", izzi:"The patterns of the Arabic verb",
@@ -8033,5 +8034,5 @@ function bindAmal(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=544b442249");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=fd898b67a6");</script></body>
 </html>
