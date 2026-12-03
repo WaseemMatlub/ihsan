@@ -1356,7 +1356,7 @@ body{letter-spacing:.003em}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111315;--surface:#181B1F;--soft:#1F2328;--line:#2B3036;--muted:#9BA2AB;--ink:#ECEEF1;--brand:#4DB58C;--brand-ink:#0B1410;--ok-soft:#1A3326;--gold-soft:#3A2F17}}
 :root[data-theme="dark"]{--bg:#111315;--surface:#181B1F;--soft:#1F2328;--line:#2B3036;--muted:#9BA2AB;--ink:#ECEEF1;--brand:#4DB58C;--brand-ink:#0B1410;--ok-soft:#1A3326;--gold-soft:#3A2F17}
 @media (prefers-color-scheme:dark){.today{box-shadow:none}.continue{box-shadow:none}}
-.topbar{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.topbar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}   /* solid: on iPhone the see-through blur smeared the header over the page below it */
 .today{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--gold);box-shadow:0 6px 18px rgba(60,50,20,.06)}
 .today .nums div{background:color-mix(in srgb,var(--gold) 9%,var(--bg))}
 .today .nums b{color:var(--brand)}
@@ -7925,5 +7925,5 @@ function bindAmal(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=14bb71e025");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=7ab65f91e6");</script></body>
 </html>
