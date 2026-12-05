@@ -1307,6 +1307,23 @@ a.qref{color:var(--brand);text-decoration:underline;text-decoration-thickness:1p
 .tech-e{padding:12px 0;border-bottom:1px solid var(--line,#eee)}.tech-h{margin:0;font-size:1.35rem;font-family:"Amiri",serif}.tech-src{margin:2px 0 6px;font-size:.8rem;color:#777}.tech-src .pill{font-size:.7rem;padding:1px 7px;margin-left:4px}
 .tech-d{margin:0;font-family:"Amiri",serif;font-size:1.12rem;line-height:1.95;text-align:right}
 .qsd-pair.one{display:block;text-align:center}
+/* simpler: calm line icons in place of pictures */
+.td-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--brand) 10%,var(--surface));color:var(--brand)}
+.td-ic svg{width:24px;height:24px}
+.hm-art .hm-fallback{display:grid;place-items:center;width:48px;height:48px;background:color-mix(in srgb,var(--brand) 10%,var(--surface));color:var(--brand)}
+.hm-art .hm-fallback svg{width:24px;height:24px}
+.hotd-en.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.hotd-en.clamp::after{content:""}
+.pg-wi{flex:0 0 40px;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 10%,var(--surface));color:var(--brand)}
+.pg-wi svg{width:22px;height:22px}
+.ms-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+.ms{text-align:center}
+.ms-pic{aspect-ratio:auto;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;overflow:visible;background:var(--soft);color:var(--muted)}
+.ms-pic svg{width:22px;height:22px}
+.ms.ok .ms-pic{background:color-mix(in srgb,var(--gold,#C8A04A) 18%,var(--surface));color:var(--gold,#B8862E)}
+.ms-d{font-size:.7rem}
+.item.tool .s{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms{align-items:center;padding:10px 6px}.ms-ok{top:-4px;right:-6px;width:18px;height:18px}.ms-ok svg{width:11px;height:11px}.ms-bar{width:100%}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
@@ -2057,7 +2074,7 @@ async function fillHome(){                    // the daily card: a hadith one da
       <div class="small muted">${esc(q.by)}, ${esc(q.src)}</div>`; box.hidden = false; return; }
   }
   const h = await hadithOfDay();
-  if (h) box.innerHTML = `<p class="label" style="margin-top:0">Hadith of the day</p><p class="hotd-en">${esc(h.e)}</p>
+  if (h) box.innerHTML = `<p class="label" style="margin-top:0">Hadith of the day</p><p class="hotd-en clamp" tabindex="0" onclick="this.classList.remove('clamp')">${esc(h.e)}</p>
     <div class="spread small muted"><span>${esc(h.r)}, ${esc(h.c)}</span><button class="linkbtn" data-read="t_bukhari|${h.i}">Read in context</button></div>`, box.hidden = false, bindReadLinks(box);
 }
 function leftToday(){ const d = new Date(), m = (24*60) - (d.getHours()*60 + d.getMinutes()); return m >= 60 ? `${Math.floor(m/60)}h ${m%60}m` : `${m} min`; }
@@ -2300,7 +2317,7 @@ function homeView(){
   const inCourse = S.start === "y1" || S.start === "place" || Object.keys(S.books||{}).some(id => !bookById(id) || bookById(id).type !== "text");
   const course = inCourse && nl ? `<button class="card simple-row" data-startlesson="${nl.b.id}|${nl.i}"><span class="sr-ico">${ICON.learn}</span>
       <span style="flex:1;min-width:0"><b>Your Course: Year ${y.n}</b><span class="small muted" style="display:block">Next: ${esc(nameOf(nl.b))}, lesson ${nl.i+1}</span></span><span class="pill brand">Continue</span></button>`
-    : `<button class="card simple-row" data-go="syllabus"><span class="sr-ico">${ICON.learn}</span><span style="flex:1"><b>Go deeper with the Course</b><span class="small muted" style="display:block">For students of knowledge: the classical books, year by year</span></span></button>`;
+    : `<button class="card simple-row" data-go="syllabus"><span class="sr-ico">${ICON.learn}</span><span style="flex:1"><b>Go deeper with the Course</b><span class="small muted" style="display:block">The classical books, year by year</span></span></button>`;
   const cardsRow = cards ? `<button class="card simple-row" data-study="all"><span class="sr-ico">${ICON.flame}</span>
       <span style="flex:1"><b>Flashcards</b><span class="small muted" style="display:block">${cards} to review, about ${Math.max(2, Math.round(cards*0.15))} min</span></span><span class="pill brand">Review</span></button>` : "";
   const last = S.lastRead && bookById(S.lastRead.id);
@@ -2328,8 +2345,7 @@ function homeView(){
         const pic = homeArt(id) || `<span class="hm-fallback">${ico()}</span>`;
         return `<button class="hm-tile hm-art" ${attr} aria-label="${esc(t.replace(/ﷺ/g, ""))}${sub ? `, ${esc(sub)}` : ""}"><span class="hm-pic" aria-hidden="true">${pic}${n ? `<i class="hm-badge">${n}</i>` : ""}</span><span class="hm-txt"><span class="hm-t">${t}</span>${sub ? `<span class="hm-s">${sub}</span>` : ""}</span></button>`; }).join("")}
     </div>
-    <div id="stday"></div>
-    ${course.replace('class="card simple-row"', 'class="card simple-row slim"')}${readRow.replace('class="card simple-row"', 'class="card simple-row slim"')}
+    ${course.replace('class="card simple-row"', 'class="card simple-row slim"')}${readRow.replace('class="card simple-row"', 'class="card simple-row slim"')}<button class="card simple-row slim" data-go="stories"><span class="sr-ico">${typeof TOOL_ICON !== "undefined" ? TOOL_ICON.book : ""}</span><span style="flex:1"><b>Stories</b><span class="small muted" style="display:block">The Prophets and the awliya</span></span></button>
     ${installCard()}`);
 }
 // Flashcards overview: every deck you study, how many are waiting in each, then start one or all
@@ -2534,6 +2550,8 @@ function ringSVG(frac, size, color, label, sub){ const r = size / 2 - 6, c = 2 *
   return `<span class="pring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/>
     <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - f)}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>
     <span class="pring-t"><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span></span>`; }
+function msIcon(t){ const I = typeof TOOL_ICON !== "undefined" ? TOOL_ICON : {};
+  return /day/i.test(t) ? ICON.flame : /salawat/i.test(t) ? I.salawat : /Remembrance/.test(t) ? I.beads : /Story/.test(t) ? I.star : /Guide/.test(t) ? ICON.share : /Course/.test(t) ? ICON.check : I.book; }
 function milestones(){
   const lessons = Object.keys(S.learn || {}).length, sal = typeof salAll === "function" ? salAll() : 0, best = bestStreak(), stories = (S.storiesRead || []).length,
     courses = Object.keys(S.cert || {}).length, cards = Object.keys(S.cards || {}).length, tb = Object.values(((S.tasbih || {}).tot) || {}).reduce((a, b) => a + b, 0);
@@ -2555,7 +2573,7 @@ function milestones(){
   return `<section class="card pad pg-sec"><div class="pg-h"><h2>Milestones</h2><span class="small muted">${got} of ${M.length}</span></div>
     <div class="ms-grid">${M.map(([t, d, v, n, art]) => { const ok = v >= n, f = Math.min(1, v / n);
       return `<div class="ms ${ok ? "ok" : ""}" aria-label="${esc(t.replace(" ﷺ", ""))}: ${ok ? "earned" : `${Math.min(v, n).toLocaleString()} of ${n.toLocaleString()}`}">
-        <span class="ms-pic"><img src="${artURI(art)}" alt="">${ok ? `<span class="ms-ok">${ICON.check.replace("<svg", '<svg width="14" height="14"')}</span>` : ""}</span>
+        <span class="ms-pic" aria-hidden="true">${msIcon(t)}${ok ? `<span class="ms-ok">${ICON.check.replace("<svg", '<svg width="14" height="14"')}</span>` : ""}</span>
         <span class="ms-t">${t}</span><span class="ms-d">${d}</span>${ok ? "" : `<span class="ms-bar"><i style="width:${Math.max(3, f * 100)}%"></i></span>`}</div>`; }).join("")}</div></section>`;
 }
 function profileView(){
@@ -2577,12 +2595,12 @@ function profileView(){
     <section class="card pad pg-sec"><div class="pg-h"><h2>Memory</h2></div>
       <div class="pg-mem">${ringSVG(ret, 88, "var(--brand)", ret === null ? "–" : Math.round(ret * 100) + "%", "")}
         <div><p class="pg-mem-t">${ret === null ? "Answer some review questions or flashcards to see this." : `You remembered <b>${Math.round(ret * 100)}%</b> of your last ${answered} answers.`}</p>
-          <p class="small muted" style="margin:4px 0 0">This is your recall rate: how often you get a question right when it comes back for review. Around 85% or more means things are sticking.</p></div></div>
+          <p class="small muted" style="margin:4px 0 0">Around 85% or more means it is sticking.</p></div></div>
       <div class="pg-stats">${stat(due, "questions to review")}${stat(seen.toLocaleString(), "flashcards started")}${stat(typeof mdCount === "function" ? mdCount() : 0, "of your own cards")}</div>
       ${due ? `<button class="btn" data-go="home" style="margin-top:12px">Review now</button>` : ""}</section>
     <section class="card pad pg-sec"><div class="pg-h"><h2>Worship</h2><span class="small muted">All time</span></div>
       <div class="pg-wor">${[["Salawat sent", sal, "salawat", ["masjid", "dome", "dusk", 0]], ["Dhikr counted", tb, "tasbih", ["home", "beads", "day", 0]], ["Dala'il days", dl, "dalail", ["study", "folio", "day", 0]], ["Stories read", st, "stories", ["desert", "camel", "dusk", 0]]]
-        .map(([l, v, g, art]) => `<button class="pg-w" data-go="${g}"><img src="${artURI(art)}" alt=""><span><b>${v.toLocaleString()}</b><small>${l}</small></span></button>`).join("")}</div></section>
+        .map(([l, v, g, art]) => `<button class="pg-w" data-go="${g}"><span class="pg-wi" aria-hidden="true">${({salawat:TOOL_ICON.salawat, tasbih:TOOL_ICON.beads, dalail:TOOL_ICON.book, stories:TOOL_ICON.star})[g] || TOOL_ICON.book}</span><span><b>${v.toLocaleString()}</b><small>${l}</small></span></button>`).join("")}</div></section>
     <section class="card pad pg-sec"><div class="pg-h"><h2>Activity</h2></div>${heatmap()}</section>
     ${milestones()}
     <section class="card lb" id="lb" hidden></section>
@@ -3628,44 +3646,39 @@ const TOOL_ICON = {
 function toolsView(){
   const row = (go, ico, t, s) => { const k = (go.match(/="([^"]+)"/) || [])[1], art = ico === "quran" ? "" : toolArt(k);
     return `<button class="item tool" ${go}><span class="sr-ico${art ? " sr-art" : ""}">${art || TOOL_ICON[ico]}</span><span style="min-width:0"><span class="t">${t}</span><br><span class="s">${s}</span></span><span aria-hidden="true">›</span></button>`; };
-  return shell(`<div class="spread"><h1>Tools</h1><button class="linkbtn small" id="hmedit">Choose home shortcuts</button></div><p class="muted" style="margin:0 0 14px">Daily worship, guides and calculators. They all work without internet.</p>
+  return shell(`<div class="spread"><h1>Tools</h1><button class="linkbtn small" id="hmedit">Home shortcuts</button></div>
     <p class="label">Daily worship</p><div class="stack">
-      ${row('data-go="quran"', "quran", "The Qur'an", "Indo-Pak script with tajweed colours, recitation and translation")}
-      ${row('data-go="salawat"', "salawat", "Salawat", "Send blessings on the Prophet ﷺ, with a counter for each")}
-      ${row('data-dua="daily"', "book", "Daily du'as", "Daily du'as, the du'as of the Prophets عليهم السلام and more")}
-      ${row('data-go="amal"', "book", "Daily ʿamal", "Your awrād and voluntary prayers through the day, from the Book of Assistance")}
-      ${row('data-go="dalail"', "book", "Dala'il al-Khayrat", "Imam al-Jazuli's daily portion of salawat")}
-      ${row('data-go="qasaid"', "book", "Qasida Collection", "Qasidas, naʿts and mevlid in praise of the Prophet ﷺ, with English")}
-      ${row('data-go="tasbih"', "beads", "Tasbih counter", "Tap to count your dhikr, with a target and a gentle buzz")}</div>
-    <p class="label">Study</p><div class="stack">
-      ${row('data-go="stories"', "book", "Stories", "The Prophet ﷺ, the Prophets عليهم السلام and the awliya, from the classical books")}
-      ${row('data-go="mycards"', "book", "My flashcards", "Make your own decks and study them")}
-      ${row('data-go="cards"', "book", "Flashcard review", "The cards from your lessons and courses")}</div>
-    <p class="label">Step-by-step guides</p><div class="stack">
-      ${row('data-guide="wudu"', "drop", "How to make wudu", "What is fard and what is sunnah, in order")}
-      ${row('data-guide="ghusl"', "drop", "How to make ghusl", "The full bath and its three obligations")}
-      ${row('data-guide="salah"', "pray", "How to pray", "Every position and what to say")}
-      ${row('data-guide="qada"', "qada", "Making up missed prayers", "The quickest valid way, from the classical books")}</div>
-    <p class="label">Seerah and the Prophets</p><div class="stack">
-      ${row('data-golin="lineage"', "tree", "The Prophet's ﷺ lineage", "From him ﷺ back to Adam عليه السلام, traced step by step")}
-      ${row('data-golin="family"', "tree", "The family of the Prophet ﷺ", "His ﷺ wives, children and grandchildren")}
-      ${row('data-golin="prophets"', "star", "The Prophets عليهم السلام", "The twenty-five in the Qur'an, and those in hadith and the classical books")}</div>
+      ${row('data-go="quran"', "quran", "The Qur'an", "Read and listen, with translation")}
+      ${row('data-go="salawat"', "salawat", "Salawat", "Send blessings on the Prophet ﷺ")}
+      ${row('data-dua="daily"', "book", "Du'as", "Morning, evening and every day")}
+      ${row('data-go="amal"', "book", "Daily ʿamal", "Your daily awrād")}
+      ${row('data-go="dalail"', "book", "Dala'il al-Khayrat", "Today's portion")}
+      ${row('data-go="qasaid"', "book", "Qasidas", "Poems in praise of the Prophet ﷺ")}
+      ${row('data-go="tasbih"', "beads", "Tasbih", "Count your dhikr")}</div>
+    <p class="label">How to</p><div class="stack">
+      ${row('data-guide="wudu"', "drop", "Wudu", "Step by step")}
+      ${row('data-guide="ghusl"', "drop", "Ghusl", "Step by step")}
+      ${row('data-guide="salah"', "pray", "Prayer", "Every position and what to say")}
+      ${row('data-guide="qada"', "qada", "Missed prayers", "How to make them up")}
+      ${row('data-guide="umrah"', "kaaba", "'Umrah", "Step by step, with the du'as")}
+      ${row('data-guide="hajj"', "kaaba", "Hajj", "Day by day, with the du'as")}</div>
+    <p class="label">Calculators</p><div class="stack">
+      ${row('data-go="qibla"', "qibla", "Qibla", "Point your phone to the Ka'bah")}
+      ${row('data-go="qada"', "qada", "Qada' tracker", "Count and track missed prayers")}
+      ${row('data-go="zakat"', "zakat", "Zakat", "Work out what you owe")}
+      ${row('data-go="inherit"', "inherit", "Inheritance", "Shares by the Hanafi school")}</div>
+    <p class="label">Read and study</p><div class="stack">
+      ${row('data-go="stories"', "book", "Stories", "The Prophets and the awliya")}
+      ${row('data-golin="lineage"', "tree", "The Prophet's ﷺ lineage", "Back to Adam عليه السلام")}
+      ${row('data-golin="family"', "tree", "The Prophet's ﷺ family", "Wives, children and grandchildren")}
+      ${row('data-golin="prophets"', "star", "The Prophets عليهم السلام", "All of them, with their stories")}
+      ${row('data-go="cards"', "book", "Flashcards", "Review your cards")}
+      ${row('data-go="mycards"', "book", "My flashcards", "Make your own")}</div>
     <p class="label">Arabic</p><div class="stack">
-      ${row('data-go="qaida"', "book", "Qa'idah", "Learn to read the Qur'an, in the Indo-Pak script")}
-      ${row('data-go="dict"', "book", "Arabic dictionary", "Search by root, Arabic word or English, with every verb form")}
-      ${row('data-go="techdict"', "book", "Technical dictionaries", "Terms of fiqh, ʿaqīdah, taṣawwuf, uṣūl, grammar and logic, from the classical dictionaries")}
-      ${row('data-go="glossary"', "book", "Words to know", "Every term from the lessons, explained simply")}</div>
-
-    <p class="label">Prayer</p><div class="stack">
-      ${row('data-go="qibla"', "qibla", "Qibla finder", "Point your phone to the Ka'bah")}
-      ${row('data-go="qada"', "qada", "Qada' prayers", "Work out missed prayers and track making them up")}</div>
-    <p class="label">Wealth</p><div class="stack">
-      ${row('data-go="zakat"', "zakat", "Zakat calculator", "Hanafi nisab, gold, silver, cash and trade goods")}
-      ${row('data-go="inherit"', "inherit", "Inheritance calculator", "Shares by the Hanafi school, from al-Quduri")}</div>
-    <p class="label">Pilgrimage</p><div class="stack">
-      ${row('data-guide="umrah"', "kaaba", "How to perform 'Umrah", "Step by step, with the du'a for each part")}
-      ${row('data-guide="hajj"', "kaaba", "How to perform Hajj", "Tamattu', day by day, with the du'as")}</div>
-
+      ${row('data-go="qaida"', "book", "Qa'idah", "Learn to read the Qur'an")}
+      ${row('data-go="dict"', "book", "Dictionary", "Arabic and English")}
+      ${row('data-go="techdict"', "book", "Technical terms", "Fiqh, ʿaqīdah, taṣawwuf and more")}
+      ${row('data-go="glossary"', "book", "Words to know", "Terms from the lessons")}</div>
 `);
 }
 
@@ -4608,8 +4621,8 @@ const HOME_ART = { salawat: ["oasis", "dome", "gold", 0], dalail: ["study", "mus
 // pictures for the Tools list, drawn by the same illustrator as the home tiles
 const TOOL_ART = { ...{}, daily: ["masjid", "mishkat", "night", 0], qasaid: ["oasis", "daff", "dusk", 0], ghusl: ["home", "jug", "day", 0], lineage: ["desert", "tree", "gold", 0],
   hajj: ["hijaz", "tents", "day", 0], umrah: ["hijaz", "kaaba", "dusk", 0], qaida: ["study", "rahl", "day", 0], amal: ["masjid", "mishkat", "dusk", 0] };
-const toolArt = k => { const e = TOOL_ART[k] || (typeof HOME_ART !== "undefined" && HOME_ART[k]); return e && typeof artURI === "function" ? `<img src="${artURI(e)}" alt="" decoding="async">` : ""; };
-const homeArt = id => HOME_ART[id] && typeof artURI === "function" ? `<img class="hm-img" src="${artURI(HOME_ART[id])}" alt="" decoding="async">` : "";
+const toolArt = k => ""; const toolArtOld = k => { const e = TOOL_ART[k] || (typeof HOME_ART !== "undefined" && HOME_ART[k]); return e && typeof artURI === "function" ? `<img src="${artURI(e)}" alt="" decoding="async">` : ""; };
+const homeArt = id => ""; const homeArtOld = id => HOME_ART[id] && typeof artURI === "function" ? `<img class="hm-img" src="${artURI(HOME_ART[id])}" alt="" decoding="async">` : "";
 const HOME_DEFAULT = ["quran", "salawat", "dalail", "duas", "tasbih", "cards"];
 if (S.homeTiles && !S.qrTile) { if (!S.homeTiles.includes("quran")) S.homeTiles.unshift("quran"); S.qrTile = 1; save(); }
 if (S.homeTiles && !S.homeTiles.includes("mycards") && !S.mcTileAdded) { const i = S.homeTiles.indexOf("cards"); S.homeTiles.splice(i < 0 ? S.homeTiles.length : i + 1, 0, "mycards"); S.mcTileAdded = 1; }
@@ -5260,11 +5273,11 @@ function todayCard(){
       <span class="td-ring" role="img" aria-label="${done} of 3 done"><svg viewBox="0 0 36 36" width="44" height="44">${ring}</svg><b>${done}/3</b></span></div>
     <ol class="td-list">
       ${l ? row(t.lesson, lessonImgOf(u, k), t.lesson ? `Next: ${esc(l.title)}` : esc(l.title), `${t.lesson ? "Today's lesson is done. " : ""}${esc(u.title)} · ${k + 1} of ${u.lessons.length} · 5 min`, `data-learn="${u.id}|${k}"`)
-          : row(true, art(["study", "bookOpen", "day", 0]), "All the basics are done", "Mā shā' Allāh. Keep reviewing, or move on to the Course.", `data-go="syllabus"`)}
-      ${row(rvOk, art(["study", "bookStack", "day", 0]), due ? `Review ${due} question${due > 1 ? "s" : ""}` : "Review",
+          : row(true, `<span class="td-ic">${IC.learn}</span>`, "All the basics are done", "Mā shā' Allāh. Keep reviewing, or move on to the Course.", `data-go="syllabus"`)}
+      ${row(rvOk, `<span class="td-ic">${IC.review}</span>`, due ? `Review ${due} question${due > 1 ? "s" : ""}` : "Review",
           due ? "From lessons you finished. Coming back to them is what makes them stick." : (Object.keys(S.rv||{}).length ? (rvOk ? "Done for today. Tap for a quick mix of ten." : "Nothing due. Tap for a quick mix of ten from your lessons.") : "Questions from lessons you finish come back here."),
           due || Object.keys(S.rv||{}).length ? `id="rvgo"` : "")}
-      <li class="${t.practice ? "ok" : ""}"><div class="td-row td-sal"><button class="td-main" data-go="salawat">${pic(art(["oasis", "dome", "gold", 0]), t.practice)}
+      <li class="${t.practice ? "ok" : ""}"><div class="td-row td-sal"><button class="td-main" data-go="salawat">${pic(`<span class="td-ic">${IC.salawat}</span>`, t.practice)}
         <span class="td-m"><b>Salawat</b><span class="td-s" id="td-sals">${salSub()}</span></span></button>
         <button class="td-quick sal-ring" data-salq aria-label="Send one salawat. ${salToday()} today" style="--p:${Math.min(1, salToday() / SAL_DAILY)}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rg-bg"/><circle cx="24" cy="24" r="21" class="rg-fg" pathLength="100"/></svg><b id="td-salc">${salToday() || "Tap"}</b></button></div></li>
     </ol></section>`;
@@ -8070,5 +8083,5 @@ function bindAmal(app){
 }
 
 </script>
-<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=2b04321b33");</script></body>
+<script>if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js?v=35c413cfb2");</script></body>
 </html>
